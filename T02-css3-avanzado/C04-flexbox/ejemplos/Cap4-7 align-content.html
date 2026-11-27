@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>align-content</title>
+
+	<style type="text/css">
+
+		.flex-container{
+			width: 250px;
+			height: 240px;
+			padding:5px;
+			margin: 10px auto;
+			background-color:#124678;
+			display: flex;
+			flex-wrap: wrap; 
+
+		}
+		.flex-item{
+			
+			width:50px;
+			background-color:#ccc;
+			margin:5px;
+		}
+		.flex-item p{
+			width:100%; 
+			text-align:center; 
+			align-self: center; 
+			margin:0; } 
+
+		.title{
+			text-align:center;
+			color:rgb(0,153,153);
+			font-family:helvetica;
+		}
+		.flex-container.flex-start{
+			align-content: flex-start;
+		}
+		.flex-container.flex-end{
+			-webkit-justify-content: flex-end;
+			-ms-flex-pack: end;
+			align-content: flex-end;
+		}
+		.flex-container.center{
+			-webkit-justify-content: center;
+			-ms-flex-pack: center;
+			align-content: center;
+		}
+		.flex-container.space-between{
+			-webkit-justify-content: space-between;
+			-ms-flex-pack: justify;
+			align-content: space-between;
+		}
+		.flex-container.space-around{
+			-webkit-justify-content: space-around;
+			-ms-flex-pack: justify;
+			align-content: space-around;
+		}
+		.flex-container.stretch{
+			-webkit-align-content: stretch;
+			-ms-flex-line-pack: stretch;
+			align-content: stretch;
+		}
+		
+		
+	
+/* ===== Estilo común del capítulo 4 (mismo aspecto que Cap4-1 Caja flex) ===== */
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background-color: #222;
+  color: white;
+}
+.title {
+  text-align: center;
+  color: rgb(0, 153, 153);
+  font-family: helvetica;
+}
+h1:not(.title), h3:not(.title) { text-align: center; font-weight: normal; }
+.flex-container {
+  background-color: transparent;
+  border: 5px dashed #777;
+  border-radius: 5px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.flex-item, .flex-item1 {
+  background-color: #F2C14E;
+  border-radius: 5px;
+  color: #222;
+  font-weight: bold;
+}
+	</style>
+</head>
+<body>
+   <h1 class="title"> Ejemplos de align-content </h1>
+   <div class="left">
+   <h1>Flex-start</h1>
+   <div class="flex-container flex-start">
+	   <div class="flex-item"><p>1</p></div>
+	   <div class="flex-item"><p>2</p></div>
+	   <div class="flex-item"><p>3</p></div>
+	   <div class="flex-item"><p>4</p></div>
+	   <div class="flex-item"><p>5</p></div>
+	   <div class="flex-item"><p>6</p></div>
+	   <div class="flex-item"><p>7</p></div>
+	   <div class="flex-item"><p>8</p></div>
+	</div>
+	<h1>Flex-end</h1>
+   <div class="flex-container flex-end">
+	   <div class="flex-item"><p>1</p></div>
+	   <div class="flex-item"><p>2</p></div>
+	   <div class="flex-item"><p>3</p></div>
+	   <div class="flex-item"><p>4</p></div>
+	   <div class="flex-item"><p>5</p></div>
+	   <div class="flex-item"><p>6</p></div>
+	   <div class="flex-item"><p>7</p></div>
+	   <div class="flex-item"><p>8</p></div>
+	</div>
+	<h1>Center</h1>
+   <div class="flex-container center">
+	   <div class="flex-item"><p>1</p></div>
+	   <div class="flex-item"><p>2</p></div>
+	   <div class="flex-item"><p>3</p></div>
+	   <div class="flex-item"><p>4</p></div>
+	   <div class="flex-item"><p>5Lorem ipsum dolor sit amet,  sed do eiusmod
+	   </p></div>
+	   <div class="flex-item"><p>6</p></div>
+	   <div class="flex-item"><p>7</p></div>
+	   <div class="flex-item"><p>8</p></div>
+	</div>
+
+	<h1>stretch</h1>
+   <div class="flex-container stretch">
+	   <div class="flex-item"><p>1</p></div>
+	   <div class="flex-item"><p>2</p></div>
+	   <div class="flex-item"><p>3</p></div>
+	   <div class="flex-item"><p>4</p></div>
+	   <div class="flex-item"><p>5</p></div>
+	   <div class="flex-item"><p>6</p></div>
+	   <div class="flex-item"><p>7</p></div>
+	   <div class="flex-item"><p>8</p></div>
+	</div>
+	
+	<h1>Space Between</h1>
+   <div class="flex-container space-between">
+	   <div class="flex-item"><p>1</p></div>
+	   <div class="flex-item"><p>2</p></div>
+	   <div class="flex-item"><p>3</p></div>
+	   <div class="flex-item"><p>Lorem ipsum dolor sit amet,  sed do eiusmod
+	   </p></div>
+	   <div class="flex-item"><p>5</p></div>
+	   <div class="flex-item"><p>6</p></div>
+	   <div class="flex-item"><p>7</p></div>
+	   <div class="flex-item"><p>8</p></div>
+	</div>
+	<h1>space-around</h1>
+   <div class="flex-container space-around">
+	   <div class="flex-item"><p>1</p></div>
+	   <div class="flex-item"><p>2</p></div>
+	   <div class="flex-item"><p>3</p></div>
+	   <div class="flex-item"><p>4</p></div>
+	   <div class="flex-item"><p>5</p></div>
+	   <div class="flex-item"><p>6</p></div>
+	   <div class="flex-item"><p>7</p></div>
+	   <div class="flex-item"><p>8</p></div>
+	</div>
+	
+
+   </div>
+
+</body>
+</html>

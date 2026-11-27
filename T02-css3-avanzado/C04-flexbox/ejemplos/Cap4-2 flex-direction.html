@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>flex-direction</title>
+
+	<style type="text/css">
+
+		.flex-container{
+			width: 250px;
+			height: 140px;
+			padding:5px;
+			margin: 10px;
+			background-color:#124678;
+			display:-webkit-flex; 
+			display: -ms-flexbox; 
+			display: flex;
+		}
+		.flex-item{
+			
+			width:50px;
+			height:50px;
+			background-color:#ccc;
+			margin:5px;
+		}
+		.flex-item p{
+			width:100%; 
+			text-align:center; 
+		 
+		}
+		
+		.title{
+			text-align:center;
+			color:rgb(0,153,153);
+			font-family:helvetica;
+		}
+
+		.flex-container.flex-row{ 
+			-webkit-flex-direction: row;
+			-ms-flex-direction: row;
+			flex-direction: row; 
+		}
+
+
+
+
+		.flex-container.row-reverse{ 
+		    -webkit-flex-direction: row-reverse;
+			-ms-flex-direction: row-reverse;
+			flex-direction: row-reverse; 
+		}
+		.flex-container.flex-column{ 
+			-webkit-flex-direction: column;
+			-ms-flex-direction: column;
+			flex-direction: column; 
+			height: 175px;}
+		
+		.flex-container.column-reverse{ 
+			-webkit-flex-direction: column-reverse;
+			-ms-flex-direction: column-reverse;
+			flex-direction: column-reverse; 
+			height: 175px;
+		}
+	
+/* ===== Estilo común del capítulo 4 (mismo aspecto que Cap4-1 Caja flex) ===== */
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  background-color: #222;
+  color: white;
+}
+.title {
+  text-align: center;
+  color: rgb(0, 153, 153);
+  font-family: helvetica;
+}
+h1:not(.title), h3:not(.title) { text-align: center; font-weight: normal; }
+.flex-container {
+  background-color: transparent;
+  border: 5px dashed #777;
+  border-radius: 5px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.flex-item, .flex-item1 {
+  background-color: #F2C14E;
+  border-radius: 5px;
+  color: #222;
+  font-weight: bold;
+}
+	</style>
+</head>
+<body>
+	<h1 class="title"> Ejemplos de la propiedad flex-direction </h1>
+	<div >
+	    <h1>row</h1>
+	    <div class="flex-container flex-row">
+	      <div class="flex-item">
+	        <p>1</p>
+	      </div>
+	      <div class="flex-item">
+	        <p>2</p>
+	      </div>
+	      <div class="flex-item">
+	        <p>3</p>
+	      </div>
+	    </div>
+	    
+	  
+
+  
+    <h1>row-reverse</h1>
+    <div class="flex-container row-reverse">
+      <div class="flex-item">
+        <p>1</p>
+      </div>
+      <div class="flex-item">
+        <p>2</p>
+      </div>
+      <div class="flex-item">
+        <p>3</p>
+      </div>
+    </div>
+  
+
+  
+    <h1>column</h1>
+    <div class="flex-container flex-column">
+      <div class="flex-item">
+        <p>1</p>
+      </div>
+      <div class="flex-item">
+        <p>2</p>
+      </div>
+      <div class="flex-item">
+        <p>3</p>
+      </div>
+    </div>
+  
+
+  
+    <h1>column-reverse</h1>
+    <div class="flex-container column-reverse">
+      <div class="flex-item">
+        <p>1</p>
+      </div>
+      <div class="flex-item">
+        <p>2</p>
+      </div>
+      <div class="flex-item">
+        <p>3</p>
+      </div>
+    </div>
+ </div>
+
+</body>
+</html>
