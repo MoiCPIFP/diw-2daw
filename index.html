@@ -23,7 +23,7 @@
       --mono: Consolas, "SF Mono", Menlo, monospace;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
     body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.5; }
     a { color: inherit; }
     .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
@@ -63,13 +63,19 @@
 
     /* ---------- Barra de navegación ---------- */
     .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .nav .wrap { display: flex; gap: 16px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; flex: 1; scrollbar-width: thin; padding-bottom: 2px; }
-    .chip { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
-    .chip:hover, .chip.activo { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
-    .chip .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; background: var(--c); }
+    .nav .wrap { display: flex; gap: 24px; align-items: center; padding-top: 12px; padding-bottom: 8px; }
+    /* Menú tipo recorrido: los capítulos como pasos unidos por una línea. Siempre cabe, sin scroll. */
+    .chips { flex: 1; min-width: 0; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .chips::before { content: ""; position: absolute; top: 15px; left: 6%; right: 6%; height: 2px; background: var(--line); }
+    .chip { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 4px 7px; border-bottom: 3px solid transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: color .15s, border-color .15s; }
+    .chip .t { overflow-wrap: break-word; }
+    .chip:hover { color: var(--ink); }
+    .chip.activo { color: var(--ink); border-bottom-color: var(--c); }
+    .chip .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--c); background: #fff; border: 2px solid var(--c); box-shadow: 0 0 0 4px #fff; transition: background .15s, color .15s, transform .15s; }
+    .chip:hover .n, .chip.activo .n { background: var(--c); color: #fff; }
+    .chip.activo .n { transform: scale(1.12); }
     .buscar { flex: none; position: relative; }
-    .buscar input { width: 220px; padding: 9px 12px 9px 34px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; background: #fff; }
+    .buscar input { width: 200px; padding: 9px 12px 9px 34px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; background: #fff; }
     .buscar input:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
     .buscar svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 
@@ -126,7 +132,11 @@
     @media (max-width: 820px) {
       .hero .wrap { grid-template-columns: 1fr; }
       .browser { display: none; }
-      .nav .wrap { flex-direction: column; align-items: stretch; }
+      .nav .wrap { flex-direction: column; align-items: stretch; gap: 12px; }
+      .chips { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px; }
+      .chips::before { display: none; }
+      .chip { font-size: 11.5px; padding-inline: 2px; }
+      .nav { position: static; }          /* en móvil no se queda fijo: ocuparía media pantalla */
       .buscar input { width: 100%; }
       .capitulo > header { grid-template-columns: auto 1fr; }
       .acciones { grid-column: 1 / -1; justify-content: flex-start; }
@@ -228,16 +238,16 @@ async function cargarDatos() {
 const RECURSOS = new Set(["img","imgs","image","images","imagen","imagenes","imágenes","css","js","script","scripts","video","videos","vídeos","audio","fonts","fuentes","assets","recursos","media","node_modules"]);
 const RE_CODIGO = /^cap(?:itulo)?[\s._-]*(\d+(?:[\s._-]+\d+)*)/i;
 
-function limpiarNombre(t) {
-  t = t.replace(/([a-záéíóúñ])([A-ZÁÉÍÓÚÑ])/g, "$1 $2").replace(/[-_]+/g, " ")
+function limpiarNombre(t, guiones = true) {
+  t = t.replace(/([a-záéíóúñ])([A-ZÁÉÍÓÚÑ])/g, "$1 $2").replace(guiones ? /[-_]+/g : /_+/g, " ")
        .split(/\s+/).filter((w) => w && !["copy", "copia"].includes(w.toLowerCase())).join(" ")
        .replace(/^[\s.-]+|[\s.-]+$/g, "").replace(/\bia\b/gi, "IA");
-  return t ? t[0].toUpperCase() + t.slice(1) : t;
+  return !t || t.split(" ")[0].includes("-") ? t : t[0].toUpperCase() + t.slice(1);
 }
 function crearEjemplo(base, ruta, esCarpeta, contexto) {
   const m = base.match(RE_CODIGO);
   const nums = m ? m[1].match(/\d+/g).map(Number) : [];
-  let nombre = limpiarNombre(m ? base.slice(m[0].length) : base.replace(/^\d+[-_ ]*/, ""));
+  let nombre = limpiarNombre(m ? base.slice(m[0].length).replace(/^[\s.\-_]+/, "") : base.replace(/^\d+[-_ ]*/, ""), esCarpeta);
   if (esCarpeta) nombre = limpiarNombre(nombre.replace(/^ejemplo\s+/i, "")) || nombre;
   const codigo = nums.join(".");
   let titulo = !nums.length && contexto ? `${contexto} · ${nombre}`
@@ -310,7 +320,7 @@ function pintar(datos) {
       const id = cap.carpeta.toLowerCase().split("-")[0];       // c01, c02…
       totalCap++; totalEj += cap.ejemplos.length;
 
-      htmlChips += `<a class="chip" href="#${id}" style="--c:${meta.color}" data-id="${id}"><span class="n">${n}</span>${esc(meta.titulo)}</a>`;
+      htmlChips += `<a class="chip" href="#${id}" style="--c:${meta.color}" data-id="${id}"><span class="n">${n}</span><span class="t">${esc(meta.titulo)}</span></a>`;
 
       const teoria = cap.teoria.map((f) =>
         `<a class="btn" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">📄 ${esc(cap.teoria.length > 1 ? nombrePdf(f.nombre) : "Teoría (PDF)")}</a>`).join("");
@@ -379,7 +389,7 @@ function pintar(datos) {
           <div class="lista-archivos">${tema.ejercicios.map((f) =>
             `<a class="btn primario" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">${esc(nombrePdf(f.nombre))}</a>`).join("")}</div>
         </section>`;
-      htmlChips += `<a class="chip" href="#ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}" style="--c:#475569" data-id="ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}"><span class="n">✎</span>Ejercicios</a>`;
+      htmlChips += `<a class="chip" href="#ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}" style="--c:#475569" data-id="ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}"><span class="n">✎</span><span class="t">Ejercicios</span></a>`;
     }
   }
 
@@ -394,7 +404,7 @@ function pintar(datos) {
       ].join("");
       html += `<section class="bloque-extra"><h3>${esc(x.titulo)}</h3><div class="lista-archivos">${enlaces}</div></section>`;
     }
-    htmlChips += `<a class="chip" href="#extra" style="--c:#4f46e5" data-id="extra"><span class="n">+</span>Extra</a>`;
+    htmlChips += `<a class="chip" href="#extra" style="--c:#4f46e5" data-id="extra"><span class="n">+</span><span class="t">Extra</span></a>`;
     html = html.replace('<div class="tema-titulo"><h2>Material complementario', '<div class="tema-titulo" id="extra"><h2>Material complementario');
   }
 
