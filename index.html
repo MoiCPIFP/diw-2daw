@@ -4,191 +4,212 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diseño de Interfaces Web · 2º DAW · Ejemplos de clase</title>
-  <meta name="description" content="Ejemplos de clase del módulo Diseño de Interfaces Web de 2º DAW, organizados por capítulos.">
+  <meta name="description" content="Ejemplos de clase del módulo Diseño de Interfaces Web de 2º DAW, organizados por capítulos y apartados.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23312e81'/><rect x='12' y='14' width='40' height='8' rx='3' fill='%2322d3ee'/><rect x='12' y='26' width='14' height='24' rx='3' fill='%23a78bfa'/><rect x='30' y='26' width='22' height='10' rx='3' fill='%23fff' fill-opacity='.5'/><rect x='30' y='40' width='22' height='10' rx='3' fill='%23f472b6'/></svg>">
   <style>
     :root {
-      --indigo-950: #1e1b4b;
-      --indigo-900: #312e81;
-      --cyan: #22d3ee;
-      --violet: #a78bfa;
-      --ink: #0f172a;
-      --text: #334155;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --radius: 16px;
+      --indigo-950: #1e1b4b; --indigo-900: #312e81; --cyan: #22d3ee; --violet: #a78bfa;
+      --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --bg: #f8fafc; --card: #fff;
+      --hover: #f1f5f9; --sel: #eef2ff;
+      --barra: 60px; --lateral: 290px;
       --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
       --mono: Consolas, "SF Mono", Menlo, monospace;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    html { scroll-padding-top: calc(var(--barra) + 16px); }
     body { margin: 0; font-family: var(--font); color: var(--text); background: var(--bg); line-height: 1.5; }
     a { color: inherit; }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* ---------- Cabecera ---------- */
-    .hero {
-      position: relative; overflow: hidden; color: #fff;
-      background: linear-gradient(135deg, var(--indigo-950) 0%, var(--indigo-900) 55%, #0e7490 100%);
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-    .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
-    .eyebrow { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #67e8f9; }
-    .hero h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
-    .hero .bar { width: 140px; height: 6px; border-radius: 3px; margin: 20px 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
-    .hero p.lead { margin: 0; font-size: 18px; color: #e0e7ff; max-width: 560px; }
-    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .btn-hero { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; background: #fff; color: var(--indigo-950); }
-    .btn-hero.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
-    .btn-hero:hover { transform: translateY(-1px); }
-    .browser { width: 300px; border-radius: 14px; background: var(--ink); border: 1px solid rgba(255,255,255,.25); box-shadow: 0 24px 50px rgba(0,0,0,.35); overflow: hidden; }
-    .browser .top { height: 32px; background: #1e293b; display: flex; gap: 8px; align-items: center; padding: 0 14px; }
-    .browser .top i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-    .browser .layout { display: grid; grid-template-columns: 80px 1fr 1fr; grid-template-rows: 28px 54px 54px; gap: 10px; padding: 14px; }
-    .browser .layout div { border-radius: 6px; background: rgba(255,255,255,.18); }
-    .browser .layout .h { grid-column: 1 / -1; background: var(--cyan); }
-    .browser .layout .s { grid-row: 2 / 4; background: var(--violet); }
-    .browser .layout .m { grid-column: 2 / 4; }
-    .browser .layout .p { background: #f472b6; animation: pulse 3s ease-in-out infinite; }
-    .browser code { display: block; padding: 0 14px 14px; font-family: var(--mono); font-size: 14px; color: #a5f3fc; }
-    @keyframes pulse { 50% { opacity: .55; } }
+    /* ---------- Barra superior ---------- */
+    .barra { position: sticky; top: 0; z-index: 30; height: var(--barra); display: flex; align-items: center; gap: 14px; padding: 0 18px; color: #fff;
+             background: linear-gradient(100deg, var(--indigo-950), var(--indigo-900) 60%, #0e7490); }
+    .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .logo { flex: none; width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,.12); display: grid; grid-template-columns: 9px 1fr; grid-template-rows: 6px 1fr; gap: 3px; padding: 6px; }
+    .logo i { border-radius: 2px; background: rgba(255,255,255,.5); }
+    .logo i:nth-child(1) { grid-column: 1 / -1; background: var(--cyan); }
+    .logo i:nth-child(2) { background: var(--violet); }
+    .logo i:nth-child(3) { background: #f472b6; }
+    .marca b { display: block; font-size: 16px; line-height: 1.1; white-space: nowrap; }
+    .marca small { display: block; font-size: 12px; color: #c7d2fe; }
+    .buscar { position: relative; margin-left: auto; width: min(360px, 40vw); }
+    .buscar input { width: 100%; height: 38px; padding: 0 40px 0 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 14px; }
+    .buscar input::placeholder { color: #c7d2fe; }
+    .buscar input:focus { outline: none; background: #fff; color: var(--ink); border-color: #fff; }
+    .buscar input:focus::placeholder { color: var(--muted); }
+    .buscar svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #c7d2fe; pointer-events: none; }
+    .buscar kbd { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font: 12px var(--mono); padding: 1px 7px; border-radius: 5px; border: 1px solid rgba(255,255,255,.35); color: #e0e7ff; pointer-events: none; }
+    .buscar input:focus ~ kbd { display: none; }
+    .icono { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; text-decoration: none; }
+    .icono:hover { background: rgba(255,255,255,.12); }
+    .solo-movil { display: none; }
 
-    /* ---------- Barra de navegación ---------- */
-    .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .nav .wrap { display: flex; gap: 24px; align-items: center; padding-top: 12px; padding-bottom: 8px; }
-    /* Menú tipo recorrido: los capítulos como pasos unidos por una línea. Siempre cabe, sin scroll. */
-    .chips { flex: 1; min-width: 0; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-    .chips::before { content: ""; position: absolute; top: 15px; left: 6%; right: 6%; height: 2px; background: var(--line); }
-    .chip { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 4px 7px; border-bottom: 3px solid transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: color .15s, border-color .15s; }
-    .chip .t { overflow-wrap: break-word; }
-    .chip:hover { color: var(--ink); }
-    .chip.activo { color: var(--ink); border-bottom-color: var(--c); }
-    .chip .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--c); background: #fff; border: 2px solid var(--c); box-shadow: 0 0 0 4px #fff; transition: background .15s, color .15s, transform .15s; }
-    .chip:hover .n, .chip.activo .n { background: var(--c); color: #fff; }
-    .chip.activo .n { transform: scale(1.12); }
-    .buscar { flex: none; position: relative; }
-    .buscar input { width: 200px; padding: 9px 12px 9px 34px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 14px; background: #fff; }
-    .buscar input:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
-    .buscar svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    /* ---------- Estructura ---------- */
+    .app { display: grid; grid-template-columns: var(--lateral) minmax(0, 1fr); min-height: calc(100vh - var(--barra)); }
+    .lateral { position: sticky; top: var(--barra); height: calc(100vh - var(--barra)); overflow-y: auto; border-right: 1px solid var(--line); background: #fff; padding: 14px 10px 30px; scrollbar-width: thin; }
+    main { min-width: 0; padding: 28px clamp(16px, 3vw, 40px) 60px; }
+    .contenido { max-width: 1000px; margin: 0 auto; }
+    .contenido.ancho { max-width: 1400px; }
 
-    /* ---------- Contenido ---------- */
-    main { padding: 40px 0 72px; }
-    .tema-titulo { display: flex; align-items: baseline; gap: 14px; margin: 8px 0 28px; }
-    .tema-titulo h2 { margin: 0; font-size: 28px; color: var(--ink); letter-spacing: -.01em; }
-    .tema-titulo span { font-size: 14px; color: var(--muted); }
+    /* ---------- Índice lateral ---------- */
+    .lat-titulo { margin: 16px 10px 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .lat-link { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; text-decoration: none; color: var(--ink); font-size: 14.5px; font-weight: 600; }
+    .lat-link:hover { background: var(--hover); }
+    .lat-link[aria-current="page"], .lat-link.abierto { background: var(--sel); }
+    .lat-link .n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--c); border: 2px solid var(--c); background: #fff; }
+    .lat-link.abierto .n, .lat-link[aria-current="page"] .n { background: var(--c); color: #fff; }
+    .lat-link .nom { flex: 1; min-width: 0; }
+    .cuenta { flex: none; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--hover); border-radius: 999px; padding: 1px 8px; }
+    .lat-link.vacio { color: var(--muted); font-weight: 500; }
+    .lat-link.vacio .n { border-color: #cbd5e1; color: #94a3b8; }
+    .lat-sub { list-style: none; margin: 2px 0 8px; padding: 0 0 0 22px; }
+    .lat-sub a { display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; border-left: 2px solid var(--line); text-decoration: none; font-size: 13.5px; color: var(--text); }
+    .lat-sub a:hover { background: var(--hover); }
+    .lat-sub a[aria-current="page"] { border-left-color: var(--c); color: var(--ink); font-weight: 600; background: var(--sel); }
+    .lat-sub code { flex: none; font: 12px var(--mono); color: var(--c); min-width: 30px; }
+    .lat-sub span { flex: 1; min-width: 0; }
+    .lat-sub em { font-style: normal; font-size: 12px; color: var(--muted); }
 
-    .capitulo { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 24px; overflow: hidden; }
-    .capitulo > header { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 22px 24px; border-top: 5px solid var(--c); }
-    .num { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 24px; font-weight: 800; }
-    .capitulo h3 { margin: 0; font-size: 22px; color: var(--ink); }
-    .capitulo header p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
-    .acciones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: #fff; white-space: nowrap; }
+    /* ---------- Piezas comunes ---------- */
+    .miga { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+    .miga a { text-decoration: none; } .miga a:hover { text-decoration: underline; color: var(--ink); }
+    h1.cab { margin: 0; display: flex; align-items: center; gap: 14px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; color: var(--ink); letter-spacing: -.01em; }
+    .num-g { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 22px; font-weight: 800; }
+    .desc { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; }
     .btn:hover { border-color: var(--c, var(--indigo-900)); color: var(--c, var(--indigo-900)); }
     .btn.primario { background: var(--c, var(--indigo-900)); border-color: var(--c, var(--indigo-900)); color: #fff; }
     .btn.primario:hover { filter: brightness(1.1); color: #fff; }
+    .btn svg { flex: none; }
 
-    .ejemplos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-    .ejemplo { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); transition: transform .15s, box-shadow .15s, border-color .15s; }
-    .ejemplo:hover { transform: translateY(-2px); border-color: var(--c); box-shadow: 0 10px 24px -12px rgba(15,23,42,.25); }
-    .ejemplo .cab { display: flex; gap: 12px; align-items: flex-start; }
-    .ejemplo .idx { flex: none; font-family: var(--mono); font-size: 12px; min-width: 34px; text-align: center; font-weight: 700; color: var(--c); background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 3px 7px; }
-    .ejemplo h4 { margin: 0; font-size: 16px; line-height: 1.3; color: var(--ink); }
-    .ejemplo .ruta { margin: 3px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-    .ejemplo .botones { display: flex; gap: 8px; margin-top: auto; }
-    .ejemplo .botones .btn { flex: 1; justify-content: center; }
+    /* ---------- Apartados y filas de ejemplos ---------- */
+    .apartado { margin-top: 30px; }
+    .apartado > h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 19px; color: var(--ink); }
+    .apartado > h2 a { text-decoration: none; } .apartado > h2 a:hover { text-decoration: underline; }
+    .apartado > h2 code { font: 700 15px var(--mono); color: var(--c); }
+    .apartado > h2 small { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .lista { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .fila { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px 10px 18px; border-top: 1px solid var(--line); }
+    .fila:first-child { border-top: 0; }
+    .fila:hover { background: var(--hover); }
+    .fila .cod { font: 700 13px var(--mono); color: var(--c); }
+    .fila a.tit { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15.5px; }
+    .fila a.tit::after { content: ""; position: absolute; inset: 0; }
+    .fila { position: relative; }
+    .fila .sub { display: block; font-size: 13px; color: var(--muted); }
+    .fila .herr { position: relative; z-index: 1; display: flex; gap: 4px; }
+    .mini { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); text-decoration: none; border: 1px solid transparent; }
+    .mini:hover { color: var(--c); border-color: var(--line); background: #fff; }
+    .vacio-cap { margin-top: 24px; padding: 28px; text-align: center; border: 1px dashed #cbd5e1; border-radius: 14px; color: var(--muted); }
+    .navegar { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
+    .navegar a { flex: 1; max-width: 48%; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; }
+    .navegar a:hover { border-color: var(--c); }
+    .navegar a small { display: block; color: var(--muted); font-size: 12px; }
+    .navegar a b { color: var(--ink); font-size: 15px; }
+    .navegar a.sig { margin-left: auto; text-align: right; }
+    .enlaces { margin-top: 30px; }
+    .enlaces h2 { font-size: 16px; color: var(--ink); margin: 0 0 10px; }
+    .enlaces div { display: flex; flex-wrap: wrap; gap: 8px; }
+    .enlaces .btn { font-weight: 500; font-size: 13px; }
 
-    .grupos { padding: 0 24px 24px; display: grid; gap: 22px; }
-    .grupo h5 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .grupo h5::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .grupo h5 b { color: var(--c); font-size: 14px; letter-spacing: 0; }
-    .grupo .ejemplos { padding: 0; }
-    .ejemplo .sub { margin: 2px 0 0; font-size: 13px; color: var(--text); }
-    .enlaces { margin: 0 24px 24px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
-    .enlaces h5 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-    .enlaces .lista-archivos .btn { font-weight: 500; }
-    .vacio { margin: 0 24px 24px; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--muted); font-size: 15px; }
+    /* ---------- Inicio ---------- */
+    .portada { padding: 10px 0 8px; }
+    .portada .eyebrow { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #0e7490; }
+    .portada h1 { margin: 0; font-size: clamp(32px, 4.6vw, 48px); line-height: 1.08; color: var(--ink); letter-spacing: -.02em; }
+    .portada .bar { width: 120px; height: 5px; border-radius: 3px; margin: 16px 0; background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+    .portada p { margin: 0; max-width: 640px; font-size: 17px; }
+    .consejos { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+    .consejos kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: #fff; color: var(--ink); }
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 26px; }
+    .tarjeta { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 14px; background: #fff; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+    .tarjeta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgba(15,23,42,.35); }
+    .tarjeta .cab-t { display: flex; align-items: center; gap: 12px; }
+    .tarjeta .n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; }
+    .tarjeta h2 { margin: 0; font-size: 18px; color: var(--ink); }
+    .tarjeta p { margin: 0; font-size: 14px; color: var(--muted); }
+    .tarjeta .pie { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--c); }
+    .tarjeta.vacia { border-top-color: #cbd5e1; }
+    .tarjeta.vacia .n { background: #cbd5e1; }
+    .tarjeta.vacia .pie { color: var(--muted); }
 
-    .bloque-extra { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 24px; --c: var(--indigo-900); }
-    .bloque-extra h3 { margin: 0 0 4px; color: var(--ink); font-size: 20px; }
-    .bloque-extra p { margin: 0 0 14px; color: var(--muted); }
-    .lista-archivos { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* ---------- Visor ---------- */
+    .visor-barra { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0; background: #fff; }
+    .visor-barra .volver { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 9px; text-decoration: none; font-size: 14px; color: var(--muted); }
+    .visor-barra .volver:hover { background: var(--hover); color: var(--ink); }
+    .visor-titulo { flex: 1; min-width: 180px; display: flex; align-items: baseline; gap: 10px; }
+    .visor-titulo code { font: 700 14px var(--mono); color: var(--c); }
+    .visor-titulo b { color: var(--ink); font-size: 16px; }
+    .visor-titulo small { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .paso { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; }
+    .paso:hover { border-color: var(--c); color: var(--c); }
+    .paso[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+    .marco { display: block; width: 100%; height: calc(100vh - var(--barra) - 150px); min-height: 460px; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: #fff; }
+    .visor-pie { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .visor-pie kbd { font: 12px var(--mono); padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
 
-    .sin-resultados, .aviso { text-align: center; padding: 40px 20px; color: var(--muted); }
-    .aviso { background: #fff7ed; border: 1px solid #fed7aa; border-radius: var(--radius); color: #9a3412; }
-    [hidden] { display: none !important; }
+    /* ---------- Búsqueda ---------- */
+    .resultados h1 { font-size: 24px; color: var(--ink); margin: 0 0 4px; }
+    .resultados mark { background: #fef08a; color: inherit; border-radius: 2px; }
+    .nada { padding: 40px; text-align: center; color: var(--muted); }
 
-    footer { border-top: 1px solid var(--line); background: #fff; padding: 28px 0; font-size: 14px; color: var(--muted); }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
 
-    @media (max-width: 820px) {
-      .hero .wrap { grid-template-columns: 1fr; }
-      .browser { display: none; }
-      .nav .wrap { flex-direction: column; align-items: stretch; gap: 12px; }
-      .chips { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 10px; }
-      .chips::before { display: none; }
-      .chip { font-size: 11.5px; padding-inline: 2px; }
-      .nav { position: static; }          /* en móvil no se queda fijo: ocuparía media pantalla */
-      .buscar input { width: 100%; }
-      .capitulo > header { grid-template-columns: auto 1fr; }
-      .acciones { grid-column: 1 / -1; justify-content: flex-start; }
+    /* ---------- Móvil ---------- */
+    .velo { display: none; }
+    @media (max-width: 900px) {
+      .solo-movil { display: grid; }
+      .marca small, .solo-escritorio { display: none; }
+      .buscar { width: auto; flex: 1; }
+      .buscar kbd { display: none; }
+      .app { grid-template-columns: minmax(0, 1fr); }
+      .lateral { position: fixed; z-index: 40; top: var(--barra); left: 0; width: min(320px, 86vw); transform: translateX(-100%); visibility: hidden; transition: transform .2s, visibility .2s; }
+      body.menu-abierto .lateral { transform: none; visibility: visible; box-shadow: 10px 0 30px rgba(15,23,42,.2); }
+      body.menu-abierto .velo { display: block; position: fixed; inset: var(--barra) 0 0 0; z-index: 35; background: rgba(15,23,42,.35); }
+      .fila { grid-template-columns: 54px minmax(0, 1fr) auto; gap: 10px; padding-left: 12px; }
+      .fila .herr .mini.cod-link { display: none; }
+      .marco { height: 70vh; min-height: 380px; }
+      .visor-pie { display: none; }
     }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+    @media (max-width: 520px) { .marca b { font-size: 14px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">2º DAW · Desarrollo de Aplicaciones Web</p>
-        <h1>Diseño de Interfaces Web</h1>
-        <div class="bar"></div>
-        <p class="lead">Todos los ejemplos vistos en clase, organizados por capítulos. Ábrelos en vivo o consulta su código en GitHub.</p>
-        <div class="hero-links">
-          <a class="btn-hero" href="https://github.com/MoiCPIFP/diw-2daw" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            Ver repositorio
-          </a>
-          <a class="btn-hero ghost" href="https://github.com/MoiCPIFP/diw-2daw/archive/refs/heads/main.zip">⬇ Descargar todo (ZIP)</a>
-        </div>
-      </div>
-      <div class="browser" aria-hidden="true">
-        <div class="top"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
-        <div class="layout"><div class="h"></div><div class="s"></div><div class="m"></div><div></div><div class="p"></div></div>
-        <code>display: grid;</code>
-      </div>
-    </div>
+  <header class="barra">
+    <button class="icono solo-movil" id="btn-menu" type="button" aria-label="Abrir el índice de capítulos" aria-expanded="false" aria-controls="lateral">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="marca" href="#">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span><b>Diseño de Interfaces Web</b><small>2º DAW · Ejemplos de clase</small></span>
+    </a>
+    <label class="buscar">
+      <span class="sr-only">Buscar ejemplo</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="buscar" type="search" placeholder="Buscar ejemplo…" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <a class="icono solo-escritorio" id="lnk-repo" href="#" target="_blank" rel="noopener" aria-label="Ver el repositorio en GitHub" title="Repositorio en GitHub">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
   </header>
 
-  <nav class="nav" aria-label="Capítulos">
-    <div class="wrap">
-      <div class="chips" id="chips"></div>
-      <label class="buscar">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="buscar" type="search" placeholder="Buscar ejemplo…" aria-label="Buscar ejemplo">
-      </label>
-    </div>
-  </nav>
-
-  <main class="wrap" id="contenido">
-    <p class="sin-resultados">Cargando ejemplos…</p>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>Módulo Diseño de Interfaces Web · 2º DAW · <a href="https://github.com/MoiCPIFP" target="_blank" rel="noopener">@MoiCPIFP</a></span>
-      <span>Materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
-    </div>
-  </footer>
+  <div class="app">
+    <nav class="lateral" id="lateral" aria-label="Capítulos y apartados"></nav>
+    <div class="velo" id="velo"></div>
+    <main>
+      <div class="contenido" id="vista"><p class="nada">Cargando ejemplos…</p></div>
+      <footer class="contenido">
+        <span>Módulo Diseño de Interfaces Web · 2º DAW · <a id="lnk-usuario" href="#" target="_blank" rel="noopener"></a></span>
+        <span>Materiales bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+      </footer>
+    </main>
+  </div>
 
 <script>
 /* ===== Configuración ===== */
@@ -304,156 +325,300 @@ function desdeArbol(rutas) {
   return { generado: null, temas, extra };
 }
 
-/* ===== Pintado ===== */
-function pintar(datos) {
-  const main = $("#contenido");
-  const chips = $("#chips");
-  let html = "", htmlChips = "", totalEj = 0, totalCap = 0;
 
+
+/* ===================================================================
+   VISOR: índice lateral, vistas por capítulo / apartado, visor de ejemplos
+   Direcciones:  #            inicio
+                 #c03         capítulo 3
+                 #c03/ap-3.5  apartado 3.5
+                 #c03/ej-3.5.2  ejemplo 3.5.2 abierto en el visor
+                 #ejercicios-t02, #extra
+   =================================================================== */
+const ICO = {
+  ojo: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  ext: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+  cod: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>',
+  izq: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>',
+  der: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+  pdf: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  dir: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>',
+};
+
+let D = null;               // datos ya preparados
+const CAPS = [];            // lista plana de capítulos
+const POR_ID = new Map();   // "c03" → capítulo
+
+const urlCodigo = (e) => `${URL_REPO}/${e.carpeta === false ? "blob" : "tree"}/${RAMA}/${encodeURI(e.ruta)}`;
+const ordenGrupo = (g) => g ? g.split(".").map(Number) : [9999];
+const cmpGrupo = (a, b) => { const x = ordenGrupo(a), y = ordenGrupo(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] ?? -1) - (y[i] ?? -1); if (d) return d; } return 0; };
+
+/* Prepara los datos: ids de capítulo, apartados con nombre y un id único por ejemplo */
+function preparar(datos) {
   for (const tema of datos.temas) {
     const nT = numero(tema.carpeta);
-    html += `<div class="tema-titulo"><h2>Tema ${nT} · ${esc(TEMAS[nT] || bonito(tema.carpeta))}</h2><span>${tema.capitulos.length} capítulos</span></div>`;
-
+    tema.id = `t${String(nT).padStart(2, "0")}`;
+    tema.nombre = `Tema ${nT} · ${TEMAS[nT] || bonito(tema.carpeta)}`;
     for (const cap of tema.capitulos) {
-      const n = numero(cap.carpeta);
-      const meta = CAPITULOS[n] || { titulo: bonito(cap.carpeta), desc: "", color: COLORES_EXTRA[n % COLORES_EXTRA.length] };
-      const id = cap.carpeta.toLowerCase().split("-")[0];       // c01, c02…
-      totalCap++; totalEj += cap.ejemplos.length;
-
-      htmlChips += `<a class="chip" href="#${id}" style="--c:${meta.color}" data-id="${id}"><span class="n">${n}</span><span class="t">${esc(meta.titulo)}</span></a>`;
-
-      const teoria = cap.teoria.map((f) =>
-        `<a class="btn" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">📄 ${esc(cap.teoria.length > 1 ? nombrePdf(f.nombre) : "Teoría (PDF)")}</a>`).join("");
-
-      const tarjeta = (e) => `
-            <li class="ejemplo" data-busqueda="${esc(quitarTildes(`${e.codigo} ${e.titulo} ${e.subtitulo || ""} ${e.archivo || ""} ${meta.titulo}`))}">
-              <div class="cab">
-                ${e.codigo ? `<span class="idx">${esc(e.codigo)}</span>` : `<span class="idx">${e.carpeta ? "📁" : "•"}</span>`}
-                <div>
-                  <h4>${esc(e.titulo)}</h4>
-                  ${e.subtitulo ? `<p class="sub">${esc(e.subtitulo)}</p>` : ""}
-                  <p class="ruta">${esc(e.archivo || e.ruta)}</p>
-                </div>
-              </div>
-              <div class="botones">
-                <a class="btn primario" href="${encodeURI(e.ruta)}" target="_blank" rel="noopener">▶ Ver en vivo</a>
-                <a class="btn" href="${URL_REPO}/${e.carpeta === false ? "blob" : "tree"}/${RAMA}/${encodeURI(e.ruta)}" target="_blank" rel="noopener">&lt;/&gt; Código</a>
-              </div>
-            </li>`;
-
-      // Agrupar por apartado (1.1, 1.2…). Los que no tienen número van al final.
+      const n = numero(cap.carpeta), meta = CAPITULOS[n] || {};
+      Object.assign(cap, {
+        n, tema, id: cap.carpeta.toLowerCase().split("-")[0],
+        titulo: meta.titulo || bonito(cap.carpeta), desc: meta.desc || "",
+        color: meta.color || COLORES_EXTRA[n % COLORES_EXTRA.length],
+      });
+      const nombres = cap.apartados || {};
       const grupos = new Map();
-      for (const e of cap.ejemplos) {
+      const usados = new Map();
+      cap.ejemplos.forEach((e, i) => {
+        const base = e.codigo || quitarTildes(e.titulo).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `e${i + 1}`;
+        const k = (usados.get(base) || 0) + 1; usados.set(base, k);
+        Object.assign(e, { cap, idx: i, slug: k > 1 ? `${base}-${k}` : base });
         const g = e.grupo || "";
         if (!grupos.has(g)) grupos.set(g, []);
         grupos.get(g).push(e);
-      }
-      const hayGrupos = [...grupos.keys()].some((g) => g);
-      const ejemplos = !cap.ejemplos.length
-        ? `<p class="vacio">🕒 Próximamente: los ejemplos de este capítulo se publicarán a lo largo del curso.</p>`
-        : !hayGrupos
-          ? `<div class="grupos"><ul class="ejemplos">${cap.ejemplos.map(tarjeta).join("")}</ul></div>`
-          : `<div class="grupos">${[...grupos.entries()].map(([g, lista]) => `
-              <div class="grupo">
-                <h5>${g ? `Apartado <b>${esc(g)}</b>` : "Otros ejemplos"} · ${lista.length} ${lista.length === 1 ? "ejemplo" : "ejemplos"}</h5>
-                <ul class="ejemplos">${lista.map(tarjeta).join("")}</ul>
-              </div>`).join("")}</div>`;
-
-      const enlaces = (cap.enlaces || []).length
-        ? `<div class="enlaces"><h5>🔗 Enlaces de referencia</h5><div class="lista-archivos">${cap.enlaces.map((l) => {
-            let txt = l.url; try { const u = new URL(l.url); txt = u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); } catch (_) {}
-            return `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(txt)}</a>`;
-          }).join("")}</div></div>`
-        : "";
-
-      html += `
-        <section class="capitulo" id="${id}" style="--c:${meta.color}">
-          <header>
-            <div class="num">${n}</div>
-            <div>
-              <h3>${esc(meta.titulo)}</h3>
-              <p>${esc(meta.desc)}${meta.desc ? " · " : ""}${cap.ejemplos.length} ${cap.ejemplos.length === 1 ? "ejemplo" : "ejemplos"}</p>
-            </div>
-            <div class="acciones">${teoria}<a class="btn" href="${URL_CODIGO}${encodeURI(cap.ruta)}" target="_blank" rel="noopener">📂 Carpeta</a></div>
-          </header>
-          ${ejemplos}
-          ${enlaces}
-        </section>`;
-    }
-
-    if (tema.ejercicios.length) {
-      html += `
-        <section class="bloque-extra" id="ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}">
-          <h3>📝 Ejercicios del tema</h3>
-          <p>Ejercicios de repaso de todos los capítulos.</p>
-          <div class="lista-archivos">${tema.ejercicios.map((f) =>
-            `<a class="btn primario" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">${esc(nombrePdf(f.nombre))}</a>`).join("")}</div>
-        </section>`;
-      htmlChips += `<a class="chip" href="#ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}" style="--c:#475569" data-id="ejercicios-${tema.carpeta.toLowerCase().split("-")[0]}"><span class="n">✎</span><span class="t">Ejercicios</span></a>`;
-    }
-  }
-
-  if (datos.extra && datos.extra.length) {
-    html += `<div class="tema-titulo"><h2>Material complementario</h2></div>`;
-    for (const x of datos.extra) {
-      const enlaces = [
-        x.tieneIndex ? `<a class="btn primario" href="${encodeURI(x.ruta)}" target="_blank" rel="noopener">▶ Abrir</a>` : "",
-        ...x.archivos.filter((f) => !/index\.html$/i.test(f.nombre)).map((f) =>
-          `<a class="btn" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">📄 ${esc(nombrePdf(f.nombre))}</a>`),
-        `<a class="btn" href="${URL_CODIGO}${encodeURI(x.ruta)}" target="_blank" rel="noopener">📂 Carpeta</a>`,
-      ].join("");
-      html += `<section class="bloque-extra"><h3>${esc(x.titulo)}</h3><div class="lista-archivos">${enlaces}</div></section>`;
-    }
-    htmlChips += `<a class="chip" href="#extra" style="--c:#4f46e5" data-id="extra"><span class="n">+</span><span class="t">Extra</span></a>`;
-    html = html.replace('<div class="tema-titulo"><h2>Material complementario', '<div class="tema-titulo" id="extra"><h2>Material complementario');
-  }
-
-  html += `<p class="sin-resultados" id="sin-resultados" hidden>No hay ejemplos que coincidan con la búsqueda.</p>`;
-  main.innerHTML = html || `<p class="sin-resultados">Todavía no hay contenido publicado.</p>`;
-  chips.innerHTML = htmlChips;
-
-
-  activarBuscador();
-  activarChipActual();
-}
-
-function activarBuscador() {
-  $("#buscar").addEventListener("input", (ev) => {
-    const q = quitarTildes(ev.target.value.trim());
-    let visibles = 0;
-    document.querySelectorAll(".capitulo").forEach((cap) => {
-      let enCap = 0;
-      cap.querySelectorAll(".ejemplo").forEach((li) => {
-        const ok = !q || li.dataset.busqueda.includes(q);
-        li.hidden = !ok; if (ok) enCap++;
       });
-      cap.querySelectorAll(".grupo").forEach((g) => (g.hidden = !!q && !g.querySelector(".ejemplo:not([hidden])")));
-      cap.querySelectorAll(".enlaces").forEach((x) => (x.hidden = !!q));
-      const vacio = !cap.querySelector(".ejemplo");
-      cap.hidden = q && (vacio || enCap === 0);
-      visibles += enCap;
-    });
-    document.querySelectorAll(".bloque-extra, .tema-titulo").forEach((b) => (b.hidden = !!q));
-    $("#sin-resultados").hidden = !q || visibles > 0;
-  });
+      cap.grupos = [...grupos.entries()].sort((a, b) => cmpGrupo(a[0], b[0])).map(([g, lista]) => ({
+        clave: g, lista, cap,
+        nombre: g ? (nombres[g] || "") : "Otros ejemplos",
+        etiqueta: g ? `${g}${nombres[g] ? " " + nombres[g] : ""}` : "Otros ejemplos",
+        id: g ? `ap-${g}` : "ap-otros",
+      }));
+      CAPS.push(cap); POR_ID.set(cap.id, cap);
+    }
+  }
+  return datos;
 }
 
-function activarChipActual() {
-  const chips = [...document.querySelectorAll(".chip")];
-  const obs = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => {
-      if (!e.isIntersecting) return;
-      chips.forEach((c) => c.classList.toggle("activo", c.dataset.id === e.target.id));
-    });
-  }, { rootMargin: "-90px 0px -70% 0px" });
-  chips.forEach((c) => { const s = document.getElementById(c.dataset.id); if (s) obs.observe(s); });
+/* ---------- Índice lateral ---------- */
+function pintarLateral(ruta) {
+  let h = `<a class="lat-link" href="#" ${!ruta.cap && !ruta.especial ? 'aria-current="page"' : ""}><span class="n" style="--c:var(--indigo-900)">⌂</span><span class="nom">Inicio</span></a>`;
+  for (const tema of D.temas) {
+    h += `<p class="lat-titulo">${esc(tema.nombre)}</p>`;
+    for (const cap of tema.capitulos) {
+      const abierto = ruta.cap === cap;
+      const k = cap.ejemplos.length;
+      h += `<a class="lat-link ${abierto ? "abierto" : ""} ${k ? "" : "vacio"}" href="#${cap.id}" style="--c:${cap.color}" ${abierto && !ruta.grupo && !ruta.ej ? 'aria-current="page"' : ""}>
+              <span class="n">${cap.n}</span><span class="nom">${esc(cap.titulo)}</span><span class="cuenta">${k || "pronto"}</span></a>`;
+      if (abierto && cap.grupos.length) {
+        h += `<ul class="lat-sub" style="--c:${cap.color}">${cap.grupos.map((g) => {
+          const act = ruta.grupo === g || (ruta.ej && (ruta.ej.grupo || "") === g.clave);
+          return `<li><a href="#${cap.id}/${g.id}" ${act ? 'aria-current="page"' : ""}>${g.clave ? `<code>${esc(g.clave)}</code>` : ""}<span>${esc(g.clave ? (g.nombre || "Apartado " + g.clave) : g.nombre)}</span><em>${g.lista.length}</em></a></li>`;
+        }).join("")}</ul>`;
+      }
+    }
+    if (tema.ejercicios.length) {
+      const id = `ejercicios-${tema.id}`;
+      h += `<a class="lat-link" href="#${id}" style="--c:#475569" ${ruta.especial === id ? 'aria-current="page"' : ""}><span class="n">✎</span><span class="nom">Ejercicios</span><span class="cuenta">${tema.ejercicios.length}</span></a>`;
+    }
+  }
+  if (D.extra && D.extra.length) {
+    h += `<p class="lat-titulo">Más</p><a class="lat-link" href="#extra" style="--c:#4f46e5" ${ruta.especial === "extra" ? 'aria-current="page"' : ""}><span class="n">+</span><span class="nom">Material complementario</span><span class="cuenta">${D.extra.length}</span></a>`;
+  }
+  $("#lateral").innerHTML = h;
+  const act = $("#lateral [aria-current='page']");
+  if (act) act.scrollIntoView({ block: "nearest" });
 }
 
-cargarDatos().then(pintar).catch((err) => {
+/* ---------- Piezas de la vista ---------- */
+function fila(e, conCap = false) {
+  return `<li class="fila" style="--c:${e.cap.color}">
+      <span class="cod">${e.codigo ? esc(e.codigo) : "·"}</span>
+      <span><a class="tit" href="#${e.cap.id}/ej-${encodeURIComponent(e.slug)}">${esc(e.titulo)}</a>
+        <span class="sub">${conCap ? `${e.cap.n} · ${esc(e.cap.titulo)}${e.subtitulo ? " — " : ""}` : ""}${esc(e.subtitulo || "")}</span></span>
+      <span class="herr">
+        <a class="mini" href="#${e.cap.id}/ej-${encodeURIComponent(e.slug)}" title="Ver aquí" aria-label="Ver ${esc(e.titulo)} aquí">${ICO.ojo}</a>
+        <a class="mini" href="${encodeURI(e.ruta)}" target="_blank" rel="noopener" title="Abrir en pestaña nueva" aria-label="Abrir ${esc(e.titulo)} en pestaña nueva">${ICO.ext}</a>
+        <a class="mini cod-link" href="${urlCodigo(e)}" target="_blank" rel="noopener" title="Ver código en GitHub" aria-label="Código de ${esc(e.titulo)}">${ICO.cod}</a>
+      </span></li>`;
+}
+function bloqueGrupo(g, conEnlace = true) {
+  const titulo = g.clave ? `<code>${esc(g.clave)}</code> ${esc(g.nombre || "Apartado " + g.clave)}` : esc(g.nombre);
+  return `<section class="apartado" id="${g.id}" style="--c:${g.cap.color}">
+      <h2>${conEnlace ? `<a href="#${g.cap.id}/${g.id}">${titulo}</a>` : titulo} <small>${g.lista.length} ${g.lista.length === 1 ? "ejemplo" : "ejemplos"}</small></h2>
+      <ul class="lista">${g.lista.map((e) => fila(e)).join("")}</ul></section>`;
+}
+function botonesCapitulo(cap) {
+  return `<div class="acciones" style="--c:${cap.color}">
+      ${cap.teoria.map((f) => `<a class="btn" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">${ICO.pdf} ${esc(cap.teoria.length > 1 ? nombrePdf(f.nombre) : "Teoría (PDF)")}</a>`).join("")}
+      <a class="btn" href="${URL_CODIGO}${encodeURI(cap.ruta)}" target="_blank" rel="noopener">${ICO.dir} Carpeta en GitHub</a></div>`;
+}
+function cabecera(cap, titulo, miga) {
+  return `<p class="miga">${miga}</p>
+    <h1 class="cab" style="--c:${cap.color}"><span class="num-g">${cap.n}</span>${titulo}</h1>`;
+}
+
+/* ---------- Vistas ---------- */
+function vistaInicio() {
+  const total = CAPS.reduce((s, c) => s + c.ejemplos.length, 0);
+  return `<section class="portada">
+      <p class="eyebrow">2º DAW · Desarrollo de Aplicaciones Web</p>
+      <h1>Diseño de Interfaces Web</h1><div class="bar"></div>
+      <p>Todos los ejemplos vistos en clase, ordenados como el temario. Elige un capítulo, abre cualquier ejemplo aquí mismo y pasa al siguiente con las flechas.</p>
+      <ul class="consejos"><li><kbd>/</kbd> buscar</li><li><kbd>←</kbd> <kbd>→</kbd> ejemplo anterior y siguiente</li><li><kbd>Esc</kbd> volver a la lista</li></ul>
+    </section>
+    ${D.temas.map((t) => `<div class="rejilla" aria-label="${esc(t.nombre)}">${t.capitulos.map((c) => `
+      <a class="tarjeta ${c.ejemplos.length ? "" : "vacia"}" href="#${c.id}" style="--c:${c.color}">
+        <span class="cab-t"><span class="n">${c.n}</span><h2>${esc(c.titulo)}</h2></span>
+        <p>${esc(c.desc)}</p>
+        <span class="pie">${c.ejemplos.length ? `${c.ejemplos.length} ejemplos · ${c.grupos.filter((g) => g.clave).length} apartados →` : "Próximamente"}</span>
+      </a>`).join("")}</div>`).join("")}
+    <p class="desc" style="margin-top:22px">${total} ejemplos publicados.</p>`;
+}
+
+function vistaCapitulo(cap) {
+  let h = cabecera(cap, esc(cap.titulo), `<a href="#">Inicio</a> › ${esc(cap.tema.nombre)}`);
+  h += cap.desc ? `<p class="desc">${esc(cap.desc)}</p>` : "";
+  h += botonesCapitulo(cap);
+  h += cap.ejemplos.length ? cap.grupos.map((g) => bloqueGrupo(g)).join("")
+    : `<p class="vacio-cap">🕒 Los ejemplos de este capítulo se publicarán a lo largo del curso.</p>`;
+  if ((cap.enlaces || []).length) {
+    h += `<section class="enlaces"><h2>🔗 Enlaces de referencia</h2><div>${cap.enlaces.map((l) => {
+      let t = l.url; try { const u = new URL(l.url); t = u.hostname.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); } catch (_) {}
+      return `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(t)}</a>`; }).join("")}</div></section>`;
+  }
+  return h + navegarCapitulos(cap);
+}
+
+function vistaGrupo(g) {
+  const cap = g.cap, i = cap.grupos.indexOf(g);
+  let h = cabecera(cap, g.clave ? `${esc(g.clave)} ${esc(g.nombre || "Apartado " + g.clave)}` : esc(g.nombre),
+    `<a href="#">Inicio</a> › <a href="#${cap.id}">${cap.n} · ${esc(cap.titulo)}</a>`);
+  h += `<div class="acciones" style="--c:${cap.color}">
+      ${g.lista[0] ? `<a class="btn primario" href="#${cap.id}/ej-${encodeURIComponent(g.lista[0].slug)}">${ICO.ojo} ${g.lista.length > 1 ? `Ver los ${g.lista.length} ejemplos uno tras otro` : "Ver el ejemplo"}</a>` : ""}
+      <a class="btn" href="#${cap.id}">Todo el capítulo ${cap.n}</a></div>`;
+  h += `<section class="apartado" style="--c:${cap.color}"><ul class="lista">${g.lista.map((e) => fila(e)).join("")}</ul></section>`;
+  const ant = cap.grupos[i - 1], sig = cap.grupos[i + 1];
+  h += `<div class="navegar" style="--c:${cap.color}">
+      ${ant ? `<a href="#${cap.id}/${ant.id}"><small>← Apartado anterior</small><b>${esc(ant.etiqueta)}</b></a>` : "<span></span>"}
+      ${sig ? `<a class="sig" href="#${cap.id}/${sig.id}"><small>Apartado siguiente →</small><b>${esc(sig.etiqueta)}</b></a>` : ""}</div>`;
+  return h;
+}
+
+function navegarCapitulos(cap) {
+  const i = CAPS.indexOf(cap), ant = CAPS[i - 1], sig = CAPS[i + 1];
+  return `<div class="navegar" style="--c:${cap.color}">
+      ${ant ? `<a href="#${ant.id}"><small>← Capítulo anterior</small><b>${ant.n} · ${esc(ant.titulo)}</b></a>` : "<span></span>"}
+      ${sig ? `<a class="sig" href="#${sig.id}"><small>Capítulo siguiente →</small><b>${sig.n} · ${esc(sig.titulo)}</b></a>` : ""}</div>`;
+}
+
+function vistaEjemplo(e) {
+  const cap = e.cap, lista = cap.ejemplos, ant = lista[e.idx - 1], sig = lista[e.idx + 1];
+  const g = cap.grupos.find((x) => x.clave === (e.grupo || ""));
+  const enlace = (x) => x ? `#${cap.id}/ej-${encodeURIComponent(x.slug)}` : "#";
+  return `${cabecera(cap, esc(cap.titulo), `<a href="#">Inicio</a> › <a href="#${cap.id}">${cap.n} · ${esc(cap.titulo)}</a>${g ? ` › <a href="#${cap.id}/${g.id}">${esc(g.etiqueta)}</a>` : ""}`).replace('class="cab"', 'class="cab sr-only"')}
+    <div style="--c:${cap.color}">
+      <div class="visor-barra">
+        <a class="volver" href="#${cap.id}/${g ? g.id : ""}" title="Volver a la lista (Esc)">${ICO.izq} ${esc(g ? g.etiqueta : cap.titulo)}</a>
+        <div class="visor-titulo">${e.codigo ? `<code>${esc(e.codigo)}</code>` : ""}<b>${esc(e.titulo)}</b><small>${e.idx + 1} de ${lista.length}</small></div>
+        <a class="paso" href="${enlace(ant)}" aria-label="Ejemplo anterior" title="${ant ? "Anterior: " + esc(ant.titulo) + " (←)" : ""}" ${ant ? "" : 'aria-disabled="true"'}>${ICO.izq}</a>
+        <a class="paso" href="${enlace(sig)}" aria-label="Ejemplo siguiente" title="${sig ? "Siguiente: " + esc(sig.titulo) + " (→)" : ""}" ${sig ? "" : 'aria-disabled="true"'}>${ICO.der}</a>
+        <a class="btn" href="${urlCodigo(e)}" target="_blank" rel="noopener">${ICO.cod} Código</a>
+        <a class="btn primario" href="${encodeURI(e.ruta)}" target="_blank" rel="noopener">${ICO.ext} Pestaña nueva</a>
+      </div>
+      <iframe class="marco" src="${encodeURI(e.ruta)}" title="Ejemplo ${esc(e.codigo)} ${esc(e.titulo)}"></iframe>
+      <div class="visor-pie"><span>${e.subtitulo ? esc(e.subtitulo) + " · " : ""}<code>${esc(e.archivo || e.ruta)}</code></span>
+        <span>${sig ? `Siguiente: <b>${esc(sig.titulo)}</b> <kbd>→</kbd>` : "Último ejemplo del capítulo"}</span></div>
+    </div>`;
+}
+
+function vistaEjercicios(tema) {
+  return `<p class="miga"><a href="#">Inicio</a> › ${esc(tema.nombre)}</p><h1 class="cab">📝 Ejercicios</h1>
+    <p class="desc">Ejercicios de repaso de todos los capítulos del tema.</p>
+    <div class="acciones">${tema.ejercicios.map((f) => `<a class="btn primario" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">${ICO.pdf} ${esc(nombrePdf(f.nombre))}</a>`).join("")}</div>`;
+}
+function vistaExtra() {
+  return `<p class="miga"><a href="#">Inicio</a></p><h1 class="cab">Material complementario</h1>
+    ${D.extra.map((x) => `<section class="apartado"><h2>${esc(x.titulo)}</h2><div class="acciones">
+      ${x.tieneIndex ? `<a class="btn primario" href="${encodeURI(x.ruta)}" target="_blank" rel="noopener">${ICO.ext} Abrir</a>` : ""}
+      ${x.archivos.filter((f) => !/index\.html$/i.test(f.nombre)).map((f) => `<a class="btn" href="${encodeURI(f.ruta)}" target="_blank" rel="noopener">${ICO.pdf} ${esc(nombrePdf(f.nombre))}</a>`).join("")}
+      <a class="btn" href="${URL_CODIGO}${encodeURI(x.ruta)}" target="_blank" rel="noopener">${ICO.dir} Carpeta</a></div></section>`).join("")}`;
+}
+
+function vistaBusqueda(q) {
+  const t = quitarTildes(q.trim());
+  const hits = CAPS.flatMap((c) => c.ejemplos.filter((e) => {
+    const g = c.grupos.find((x) => x.clave === (e.grupo || ""));
+    return quitarTildes(`${e.codigo} ${e.titulo} ${e.subtitulo || ""} ${e.archivo || ""} ${c.titulo} ${g ? g.nombre : ""}`).includes(t);
+  }));
+  return `<section class="resultados"><h1>Resultados para «${esc(q)}»</h1>
+    <p class="desc">${hits.length} ${hits.length === 1 ? "ejemplo" : "ejemplos"}</p>
+    ${hits.length ? `<ul class="lista" style="margin-top:16px">${hits.map((e) => fila(e, true)).join("")}</ul>` : `<p class="nada">No hay ejemplos que coincidan. Prueba con el nombre de una propiedad o con el número de apartado (3.5).</p>`}</section>`;
+}
+
+/* ---------- Rutas ---------- */
+function leerRuta() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const [a, b] = h.split("/");
+  const cap = POR_ID.get(a);
+  if (!cap) return { especial: a || null };
+  if (b && b.startsWith("ap-")) return { cap, grupo: cap.grupos.find((g) => g.id === b) || null };
+  if (b && b.startsWith("ej-")) return { cap, ej: cap.ejemplos.find((e) => e.slug === b.slice(3)) || null };
+  return { cap };
+}
+
+let rutaActual = {};
+function pintar() {
+  const q = $("#buscar").value.trim();
+  const r = rutaActual = leerRuta();
+  let html, titulo = "Diseño de Interfaces Web · 2º DAW";
+  if (q) html = vistaBusqueda(q);
+  else if (r.ej) { html = vistaEjemplo(r.ej); titulo = `${r.ej.codigo} ${r.ej.titulo} · DIW`; }
+  else if (r.grupo) { html = vistaGrupo(r.grupo); titulo = `${r.grupo.etiqueta} · DIW`; }
+  else if (r.cap) { html = vistaCapitulo(r.cap); titulo = `${r.cap.n} · ${r.cap.titulo} · DIW`; }
+  else if (r.especial && r.especial.startsWith("ejercicios-")) { const t = D.temas.find((x) => `ejercicios-${x.id}` === r.especial); html = t ? vistaEjercicios(t) : vistaInicio(); }
+  else if (r.especial === "extra" && D.extra.length) html = vistaExtra();
+  else html = vistaInicio();
+  $("#vista").innerHTML = html;
+  $("#vista").classList.toggle("ancho", !!r.ej && !q);
+  document.title = titulo;
+  pintarLateral(r);
+  document.body.classList.remove("menu-abierto");
+  $("#btn-menu").setAttribute("aria-expanded", "false");
+}
+
+/* ---------- Eventos ---------- */
+window.addEventListener("hashchange", () => { $("#buscar").value = ""; pintar(); window.scrollTo(0, 0); });
+
+let tBusca;
+$("#buscar").addEventListener("input", () => { clearTimeout(tBusca); tBusca = setTimeout(pintar, 120); });
+$("#buscar").addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.target.value = ""; ev.target.blur(); pintar(); } });
+
+function manejarTecla(ev, desdeEjemplo = false) {
+  const el = desdeEjemplo ? ev.target : document.activeElement;
+  const escribiendo = el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+  if (ev.key === "/" && !escribiendo) { ev.preventDefault(); $("#buscar").focus(); return; }
+  if (escribiendo || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const r = rutaActual;
+  if (r.ej) {
+    const lista = r.ej.cap.ejemplos;
+    const ir = (e) => e && (location.hash = `${e.cap.id}/ej-${encodeURIComponent(e.slug)}`);
+    if (ev.key === "ArrowRight") ir(lista[r.ej.idx + 1]);
+    if (ev.key === "ArrowLeft") ir(lista[r.ej.idx - 1]);
+    if (ev.key === "Escape") { const g = r.ej.cap.grupos.find((x) => x.clave === (r.ej.grupo || "")); location.hash = `${r.ej.cap.id}${g ? "/" + g.id : ""}`; }
+  } else if (r.grupo && ev.key === "Escape") location.hash = r.grupo.cap.id;
+}
+document.addEventListener("keydown", (ev) => manejarTecla(ev));
+/* Las flechas también funcionan después de hacer clic dentro del ejemplo */
+document.addEventListener("load", (ev) => {
+  if (!ev.target.matches || !ev.target.matches("iframe.marco")) return;
+  try { ev.target.contentWindow.document.addEventListener("keydown", (e) => manejarTecla(e, true)); } catch (_) {}
+}, true);
+
+$("#btn-menu").addEventListener("click", () => {
+  const abierto = document.body.classList.toggle("menu-abierto");
+  $("#btn-menu").setAttribute("aria-expanded", String(abierto));
+});
+$("#velo").addEventListener("click", () => document.body.classList.remove("menu-abierto"));
+
+$("#lnk-repo").href = URL_REPO;
+$("#lnk-usuario").href = `https://github.com/${USUARIO}`;
+$("#lnk-usuario").textContent = "@" + USUARIO;
+
+cargarDatos().then((datos) => { D = preparar(datos); pintar(); }).catch((err) => {
   console.error(err);
-  $("#contenido").innerHTML = `<div class="aviso"><strong>No se ha podido cargar la lista de ejemplos.</strong><br>
+  $("#vista").innerHTML = `<p class="nada"><strong>No se ha podido cargar la lista de ejemplos.</strong><br>
     Si estás abriendo el archivo en local, usa la extensión Live Server de VS Code o consulta el
-    <a href="https://github.com/${USUARIO}/${REPO}">repositorio en GitHub</a>.</div>`;
+    <a href="${URL_REPO}">repositorio en GitHub</a>.</p>`;
 });
 </script>
 </body>

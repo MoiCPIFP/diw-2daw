@@ -15,6 +15,12 @@ Estructura que reconoce:
     ejercicios/*.pdf|*.html           ← ejercicios del tema
   extra/*/                            ← material complementario
 
+Nombre de cada apartado (4.6 → "La propiedad justify-content"):
+  · Se lee del ÍNDICE del PDF de teoría (las líneas con puntos "4.6 La propiedad ... 11").
+  · Si el PDF no tiene índice, o quieres otros nombres, crea el archivo apartados.txt
+    en la carpeta del capítulo, con una línea por apartado:   1.2 Filtros y modos de fusión
+    Lo que pongas en apartados.txt tiene prioridad sobre el PDF.
+
 Nombre de cada ejemplo:
   · El número de apartado sale del nombre del archivo: "Cap1-3-4 ..." → 1.3.4
     (y se agrupa por apartado: 1.3).
@@ -53,13 +59,16 @@ def capitalizar(t: str) -> str:
     return t[:1].upper() + t[1:] if t else t
 
 
-def limpiar_nombre(texto: str) -> str:
+def limpiar_nombre(texto: str, guiones: bool = True) -> str:
+    """guiones=True convierte los guiones en espacios (nombres de carpeta: 01-sombras-texto).
+    En los archivos se respetan, para que flex-direction o clip-path se lean bien."""
     texto = re.sub(r"(?<=[a-záéíóúñ])(?=[A-ZÁÉÍÓÚÑ])", " ", texto)       # EfectoTexto → Efecto Texto
-    texto = re.sub(r"[-_]+", " ", texto)
+    texto = re.sub(r"[-_]+" if guiones else r"_+", " ", texto)
     palabras = [w for w in texto.split() if w.lower() not in PALABRAS_SOBRANTES]
     texto = " ".join(palabras).strip(" .-")
     texto = re.sub(r"\bia\b", "IA", texto, flags=re.I)
-    return capitalizar(texto)
+    primera = texto.split(" ", 1)[0]
+    return texto if "-" in primera else capitalizar(texto)            # flex-wrap se queda en minúscula
 
 
 def nombre_bonito(carpeta: str) -> str:
@@ -76,17 +85,17 @@ def leer_titulo(html_path: Path) -> str:
     return "" if titulo.lower() in TITULOS_GENERICOS else titulo
 
 
-def analizar_nombre(nombre: str):
+def analizar_nombre(nombre: str, guiones: bool = True):
     """'Cap1-3-4Degradados' → ([1, 3, 4], 'Degradados')"""
     m = RE_CODIGO.match(nombre)
     if not m:
-        return [], limpiar_nombre(re.sub(r"^\d+[-_ ]*", "", nombre))
+        return [], limpiar_nombre(re.sub(r"^\d+[-_ ]*", "", nombre), guiones)
     numeros = [int(n) for n in re.findall(r"\d+", m.group(1))]
-    return numeros, limpiar_nombre(nombre[m.end():])
+    return numeros, limpiar_nombre(nombre[m.end():].lstrip(" .-_"), guiones)
 
 
 def crear_ejemplo(nombre_base: str, ruta_web: str, html: Path, es_carpeta: bool, contexto: str = ""):
-    numeros, nombre = analizar_nombre(nombre_base)
+    numeros, nombre = analizar_nombre(nombre_base, guiones=es_carpeta)
     titulo_html = leer_titulo(html)
     codigo = ".".join(map(str, numeros))
     if es_carpeta:
@@ -98,6 +107,8 @@ def crear_ejemplo(nombre_base: str, ruta_web: str, html: Path, es_carpeta: bool,
         titulo = f"Ejemplo {codigo} · {nombre}"
     else:
         titulo = nombre or titulo_html or (f"Ejemplo {codigo}" if codigo else nombre_base)
+    if titulo_html and titulo_html.lower() == titulo.lower():
+        titulo = titulo_html                     # respeta mayúsculas del <title> ("order", no "Order")
     subtitulo = titulo_html if titulo_html and titulo_html.lower() != titulo.lower() else ""
     return {
         "titulo": titulo,
@@ -133,6 +144,52 @@ def recorrer_ejemplos(carpeta: Path, ejemplos: list, enlaces: list, contexto: st
                 recorrer_ejemplos(f, ejemplos, enlaces, contexto or sub, nivel + 1)
 
 
+RE_APARTADO = re.compile(r"^\s*(\d+\.\d+)\.?\s+(.+?)\s*$")
+
+
+def limpiar_apartado(texto: str) -> str:
+    texto = re.sub(r"\s*\.{3,}.*$", "", texto)          # puntos guía y número de página
+    texto = re.sub(r"\s+", " ", texto).strip(" .")
+    if texto.isupper():
+        texto = texto.capitalize()
+    return capitalizar(texto)
+
+
+def apartados_pdf(pdf: Path) -> dict:
+    """Lee el índice (primeras páginas) del PDF: solo líneas con puntos guía."""
+    try:
+        from pypdf import PdfReader
+        lector = PdfReader(str(pdf))
+        texto = "\n".join((lector.pages[i].extract_text() or "") for i in range(min(4, len(lector.pages))))
+    except Exception as e:                                     # sin pypdf o PDF ilegible: sin nombres
+        print(f"  (no se pudo leer el índice de {pdf.name}: {e})")
+        return {}
+    res = {}
+    for linea in texto.splitlines():
+        if "...." not in linea:
+            continue
+        m = RE_APARTADO.match(linea)
+        if m and m.group(1) not in res:
+            nombre = limpiar_apartado(m.group(2))
+            if nombre:
+                res[m.group(1)] = nombre
+    return res
+
+
+def apartados_capitulo(c: Path) -> dict:
+    res = {}
+    for pdf in sorted((c / "teoria").glob("*.pdf")) if (c / "teoria").is_dir() else []:
+        for k, v in apartados_pdf(pdf).items():
+            res.setdefault(k, v)
+    manual = c / "apartados.txt"
+    if manual.is_file():
+        for linea in manual.read_text(encoding="utf-8", errors="ignore").splitlines():
+            m = RE_APARTADO.match(linea)
+            if m:
+                res[m.group(1)] = limpiar_apartado(m.group(2))
+    return res
+
+
 def archivos(carpeta: Path, extensiones=(".pdf",)):
     if not carpeta.is_dir():
         return []
@@ -161,6 +218,7 @@ def main():
                 "teoria": archivos(c / "teoria"),
                 "ejemplos": ejemplos,
                 "enlaces": enlaces,
+                "apartados": apartados_capitulo(c),
             })
         temas.append({
             "carpeta": t.name,

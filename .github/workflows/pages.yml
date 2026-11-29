@@ -30,6 +30,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar lector de PDF (nombres de los apartados)
+        run: pip install pypdf
+
       - name: Generar índice de ejemplos
         run: python .github/scripts/generar_indice.py
 
