@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.17 max-content y min-content</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		.cuadricula {
+			display: grid;
+			gap: .5em;
+			margin: 1em 0 2em;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+		}
+
+		.item p { margin: 0; }
+
+		/* Cada ítem toma su color de las variables de :root */
+		.item:nth-child(5n+1) { --color: var(--verde-azulado); }
+		.item:nth-child(5n+2) { --color: var(--verde); }
+		.item:nth-child(5n+3) { --color: var(--amarillo); }
+		.item:nth-child(5n+4) { --color: var(--naranja); }
+		.item:nth-child(5n+5) { --color: var(--rosa); }
+
+		h4 { font-size: 120%; }
+		h3 code, p code { color: var(--amarillo); }
+		.nota { color: #aaa; font-size: 90%; }
+		/* Se puede estirar con el ratón desde la esquina inferior derecha */
+		.estirable { resize: horizontal; min-width: 200px; max-width: 100%; }
+
+		#cuadricula {
+			/* 1.ª columna: lo mínimo sin desbordar (la palabra más larga)
+			   2.ª columna: todo el texto en una línea
+			   3.ª columna: el espacio que sobra */
+			grid-template-columns: min-content max-content 1fr;
+		}
+
+		li { white-space: nowrap; }
+		[contenteditable] { outline: 1px dashed #0006; }
+
+	</style>
+</head>
+<body>
+	<h2>Ejemplo de Grid layout "max-content y min-content"</h2>
+	<div class="cuadricula" id="cuadricula">
+		<div class="item"><p>min-content: cada palabra en su línea</p></div>
+		<div class="item"><p>max-content: todo en una línea</p></div>
+		<div class="item"><p>1fr</p></div>
+		<div class="item">
+			<ul>
+				<li contenteditable="true">Edítame</li>
+				<li contenteditable="true">Y a mí</li>
+			</ul>
+		</div>
+		<div class="item"><p>Edita la lista de la izquierda</p></div>
+		<div class="item"><p>…y mira cómo cambian las columnas</p></div>
+	</div>
+	<p class="nota">Los elementos de la lista se pueden editar. Como tienen <code>white-space: nowrap</code>, el texto no se parte y la primera columna (min-content) crece cuando escribes una línea más larga.</p>
+</body>
+</html>

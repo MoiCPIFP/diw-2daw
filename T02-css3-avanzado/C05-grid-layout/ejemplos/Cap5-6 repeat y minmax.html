@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.6 Unidades, repeat() y minmax()</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		.cuadricula {
+			display: grid;
+			gap: .5em;
+			margin: 1em 0 2em;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+		}
+
+		.item p { margin: 0; }
+
+		/* Cada ítem toma su color de las variables de :root */
+		.item:nth-child(5n+1) { --color: var(--verde-azulado); }
+		.item:nth-child(5n+2) { --color: var(--verde); }
+		.item:nth-child(5n+3) { --color: var(--amarillo); }
+		.item:nth-child(5n+4) { --color: var(--naranja); }
+		.item:nth-child(5n+5) { --color: var(--rosa); }
+
+		h4 { font-size: 120%; }
+		h3 code, p code { color: var(--amarillo); }
+		.nota { color: #aaa; font-size: 90%; }
+		/* Se puede estirar con el ratón desde la esquina inferior derecha */
+		.estirable { resize: horizontal; min-width: 200px; max-width: 100%; }
+
+		/* 1. fr: fracciones del espacio libre */
+		#fr { grid-template-columns: 1fr 2fr 1fr; }
+
+		/* 2. repeat(): repite una o varias columnas */
+		#repeat { grid-template-columns: repeat(3, 1fr 2fr); }
+		/* equivale a: 1fr 2fr 1fr 2fr 1fr 2fr */
+
+		/* 3. minmax(): las columnas nunca bajan de 150px */
+		#minmax { grid-template-columns: repeat(3, minmax(150px, 1fr)); }
+
+	</style>
+</head>
+<body>
+	<h2>Ejemplo de Grid layout "repeat() y minmax()"</h2>
+	<h3><code>grid-template-columns: 1fr 2fr 1fr;</code></h3>
+	<div class="cuadricula" id="fr">
+		<div class="item"><p>1fr</p></div>
+		<div class="item"><p>2fr</p></div>
+		<div class="item"><p>1fr</p></div>
+	</div>
+
+	<h3><code>grid-template-columns: repeat(3, 1fr 2fr);</code></h3>
+	<div class="cuadricula" id="repeat">
+		<div class="item"><p>1fr</p></div>
+		<div class="item"><p>2fr</p></div>
+		<div class="item"><p>1fr</p></div>
+		<div class="item"><p>2fr</p></div>
+		<div class="item"><p>1fr</p></div>
+		<div class="item"><p>2fr</p></div>
+	</div>
+
+	<h3><code>grid-template-columns: repeat(3, minmax(150px, 1fr));</code></h3>
+	<p class="nota">Estira o encoge la caja desde la esquina inferior derecha: las columnas crecen, pero nunca miden menos de 150px. Si no caben, se salen de la caja.</p>
+	<div class="cuadricula estirable" id="minmax">
+		<div class="item"><p>1</p></div>
+		<div class="item"><p>2</p></div>
+		<div class="item"><p>3</p></div>
+		<div class="item"><p>4</p></div>
+		<div class="item"><p>5</p></div>
+		<div class="item"><p>6</p></div>
+	</div>
+</body>
+</html>

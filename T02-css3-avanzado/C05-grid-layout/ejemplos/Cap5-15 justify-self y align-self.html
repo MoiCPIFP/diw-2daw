@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.15 justify-self y align-self</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		.cuadricula {
+			display: grid;
+			gap: .5em;
+			margin: 1em 0 2em;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+		}
+
+		.item p { margin: 0; }
+
+		/* Cada ítem toma su color de las variables de :root */
+		.item:nth-child(5n+1) { --color: var(--verde-azulado); }
+		.item:nth-child(5n+2) { --color: var(--verde); }
+		.item:nth-child(5n+3) { --color: var(--amarillo); }
+		.item:nth-child(5n+4) { --color: var(--naranja); }
+		.item:nth-child(5n+5) { --color: var(--rosa); }
+
+		h4 { font-size: 120%; }
+		h3 code, p code { color: var(--amarillo); }
+		.nota { color: #aaa; font-size: 90%; }
+		/* Se puede estirar con el ratón desde la esquina inferior derecha */
+		.estirable { resize: horizontal; min-width: 200px; max-width: 100%; }
+
+		#cuadricula {
+			grid-template-columns: repeat(3, 1fr);
+			grid-auto-rows: 110px;
+			/* Valor para todos los ítems... */
+			justify-items: stretch;
+			align-items: stretch;
+		}
+
+		/* ...que cada ítem puede sobrescribir */
+		.item:nth-child(2) { justify-self: start; }
+		.item:nth-child(3) { justify-self: end; }
+		.item:nth-child(4) { align-self: start; }
+		.item:nth-child(5) { align-self: end; }
+		.item:nth-child(6) { justify-self: center; align-self: center; }
+		.item:nth-child(7) { place-self: end start; } /* align-self justify-self */
+
+	</style>
+</head>
+<body>
+	<h2>Ejemplo de Grid layout "justify-self y align-self"</h2>
+	<div class="cuadricula" id="cuadricula">
+		<div class="item"><p>1 · stretch</p></div>
+		<div class="item"><p>2 · justify-self: start</p></div>
+		<div class="item"><p>3 · justify-self: end</p></div>
+		<div class="item"><p>4 · align-self: start</p></div>
+		<div class="item"><p>5 · align-self: end</p></div>
+		<div class="item"><p>6 · center center</p></div>
+		<div class="item"><p>7 · place-self: end start</p></div>
+	</div>
+</body>
+</html>
