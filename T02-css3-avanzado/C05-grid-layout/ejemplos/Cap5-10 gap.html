@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.10 gap, row-gap y column-gap</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		#cuadricula {
+			display: grid;
+			grid-auto-flow: column;
+			gap: 1px;
+			grid-template-columns: repeat(5, minmax(auto, 100px));
+			grid-template-rows: repeat(3, 100px);
+			margin: 1em 0;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+			display: grid;
+		}
+
+		.item p {
+			align-self: center;
+			justify-self: center;
+			color: white;
+		}
+
+		/* Cada ítem toma su color de las variables de :root */
+		.item:nth-child(5n+1) { --color: var(--verde-azulado); }
+		.item:nth-child(5n+2) { --color: var(--verde); }
+		.item:nth-child(5n+3) { --color: var(--amarillo); }
+		.item:nth-child(5n+4) { --color: var(--naranja); }
+		.item:nth-child(5n+5) { --color: var(--rosa); }
+
+		h4 { font-size: 120%; }
+
+		/* controles */
+		#wrapper {
+			margin: 1em auto;
+			width: 500px;
+		}
+		.range input {
+			float: right;
+			margin-top: .5em;
+			width: 60%;
+		}
+		label {
+			display: inline;
+			white-space: nowrap;
+		}
+	</style>
+</head>
+<body>
+	<h2>Ejemplo 4 de Grid layout "gap"</h2>
+	<div id="wrapper">
+		<div id="gridGaps" class="range">
+			<p>
+				<label>row-gap: <span>1</span>px;</label>
+				<input type="range" name="rowGap" min="0" max="20" value="1">
+			</p>
+			<p>
+				<label>column-gap: <span>1</span>px;</label>
+				<input type="range" name="columnGap" min="0" max="20" value="1">
+			</p>
+			<p style="display:inline; white-space: nowrap;">gap: <span id="spanrowGap">1</span>px <span id="spancolumnGap">1</span>px;</p>
+		</div>
+
+		<div id="cuadricula">
+			<div class="item"><p>1</p></div>
+			<div class="item"><p>2</p></div>
+			<div class="item"><p>3</p></div>
+			<div class="item"><p>4</p></div>
+			<div class="item"><p>5</p></div>
+			<div class="item"><p>6</p></div>
+			<div class="item"><p>7</p></div>
+			<div class="item"><p>8</p></div>
+			<div class="item"><p>9</p></div>
+			<div class="item"><p>10</p></div>
+			<div class="item"><p>11</p></div>
+			<div class="item"><p>12</p></div>
+			<div class="item"><p>13</p></div>
+			<div class="item"><p>14</p></div>
+			<div class="item"><p>15</p></div>
+		</div>
+	</div>
+	<script>
+		var ranges = document.querySelector("#gridGaps");
+		var grid = document.querySelector("#cuadricula");
+
+		ranges.addEventListener("input", function (evt) {
+		  var val = evt.target.value;
+		  var span = evt.target.parentElement.querySelector("span");
+		  span.innerHTML = val;
+
+		  // name del input: rowGap o columnGap
+		  var prop = evt.target.name;
+		  grid.style[prop] = val + "px";
+
+		  // actualiza la línea "gap: ...px ...px;"
+		  var ggSpan = document.querySelector("#span" + prop);
+		  ggSpan.innerHTML = val;
+		}, false);
+	</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entender Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: aula práctica, directa, en español; cada propiedad se toca y se ve.
+   IDEA: el mismo banco de pruebas que «Entender Flexbox», ahora con cuadrículas y sus líneas numeradas.
+   PICTURE: el laboratorio arriba, un contenedor grid grande con las líneas dibujadas que reacciona a cada control.
+   COLOUR and TYPE: pizarra #2f2f2f siempre, ítems en colores planos saturados, acento naranja para lo elegido y para las líneas; Fira Sans + Fira Code.
+   LAYOUT: laboratorio a lo ancho; debajo dos columnas (contenedor | ítems) que se apilan en móvil. */
+:root{color-scheme:dark;--bg:#2f2f2f;--card:#363636;--line:#555;--ink:#ececec;--mute:#a9a9a9;--tag:#5dade2;--acc:#f39c12;--code:#262626}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--tag)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 14px}
+nav.menu{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:6px 0 0;padding:14px;border:1px solid var(--line);background:var(--card)}
+@media(min-width:760px){nav.menu{grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr)}}
+nav.menu .grp{display:flex;flex-direction:column;gap:6px}
+nav.menu .grp b{font-size:13px;color:var(--tag);font-weight:600}
+nav.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+nav.menu a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:var(--ink);background:#2b2b2b;border-left:4px solid var(--c,#666);padding:4px 10px;font-size:14px;font-family:"Fira Code",monospace}
+nav.menu a:hover,nav.menu a:focus-visible,nav.menu a.on{color:var(--acc);background:#262626}
+nav.menu .lab a{border-left-color:var(--acc);font-family:"Fira Sans";font-weight:600}
+.top{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--acc);color:#111;text-decoration:none;font-weight:600;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 4px 14px #0008;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+h2{font-size:24px;line-height:1.15;margin:28px 0 12px;font-weight:800}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 32px}
+@media(min-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{margin:0 0 26px}
+.card h3{margin:0;font-size:17px;font-family:"Fira Code",monospace;font-weight:500}
+.card h3 small{font-family:"Fira Sans";font-size:13px;color:var(--tag);font-weight:400;margin-left:6px}
+.card p.what{margin:4px 0 8px;color:var(--mute);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 10px;align-items:center}
+.opts label{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:15px}
+.opts input[type=radio]{accent-color:var(--acc);width:16px;height:16px;margin:0}
+.opts input[type=radio]:checked+span{color:var(--acc)}
+.opts .def{font-size:12px;color:var(--mute)}
+.opts input[type=number],.opts input[type=text],.ctl input[type=number],.ctl input[type=text],select{font:16px "Fira Code",monospace;background:#fff;color:#111;border:0;border-radius:3px;padding:6px 6px;height:34px}
+.opts input[type=number]{width:62px}.ctl input[type=number],.ctl input[type=text]{height:40px}.opts input[type=text]{width:84px}.opts input.wide{width:min(300px,100%)}
+.opts input[type=range]{accent-color:var(--acc);width:150px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{border:1px solid var(--line);background:#2b2b2b;padding:16px;overflow:hidden}
+.fc{position:relative;background:#3c3c3c;outline:1px dashed #6a6a6a}
+.fc .fc{background:#4a4a4a;outline-color:#9a9a9a;padding:6px}
+.it{color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-direction:column;line-height:1.1;padding:6px 12px;text-align:center}
+.it small{font-size:12px;opacity:.85;font-family:"Fira Code",monospace}
+.it.dk{color:#222}
+.ov{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ov i{position:absolute;border:0 dashed var(--acc);opacity:.9}
+.ov i.v{top:0;bottom:0;border-left-width:1px}.ov i.h{left:0;right:0;border-top-width:1px}
+.ov b{position:absolute;font:500 11px/1 "Fira Code",monospace;background:var(--acc);color:#111;padding:2px 4px;border-radius:2px;transform:translate(-50%,0)}
+.ov b.r{transform:translate(0,-50%)}
+.note{margin:8px 0 0;font-size:15px;border-left:3px solid var(--acc);padding:2px 0 2px 10px}
+.code{position:relative;margin-top:8px}
+pre{background:var(--code);margin:0;padding:10px 12px;font:14px/1.5 "Fira Code",monospace;overflow-x:auto;border:1px solid #444}
+pre .s{color:#a6e22e}pre .k{color:#f92672}pre .v{color:#e6db74}
+.copy{position:absolute;top:6px;right:6px;background:#444;color:#eee;border:0;border-radius:3px;font:13px "Fira Sans";padding:6px 10px;cursor:pointer;min-height:32px}
+.copy:hover{background:var(--acc);color:#111}
+.after{color:var(--mute);font-size:14px}
+/* laboratorio */
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:980px){.lab{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.lab .it{cursor:pointer}
+.lab .it.sel{outline:3px solid #fff;outline-offset:-3px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-content:start}
+.ctl label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+.ctl label span b{color:var(--ink);font-family:"Fira Code",monospace;font-weight:400}
+.ctl label.chk{flex-direction:row;align-items:center;gap:8px;min-height:40px;font-size:15px;color:var(--ink)}
+.ctl label.chk input{accent-color:var(--acc);width:18px;height:18px}
+.ctl select,.ctl input[type=number],.ctl input[type=text]{width:100%}
+.ctl input[type=range]{accent-color:var(--acc);width:100%;height:34px}
+.ctl h4{grid-column:1/-1;margin:8px 0 0;font-size:15px;color:var(--ink)}
+.ctl .full{grid-column:1/-1}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#444;color:#eee;border:1px solid #5a5a5a;border-radius:3px;font:14px "Fira Sans";padding:8px 12px;min-height:40px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.stage{padding:10px}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+  <h1>Entender Grid</h1>
+  <p class="lead">Cambia cualquier valor y observa cómo responde la cuadrícula. Las líneas naranjas numeradas son las líneas del grid. Cada ficha explica una propiedad, muestra el valor por defecto y te da el CSS listo para copiar.</p>
+  <nav class="menu" id="menu" aria-label="Propiedades">
+    <div class="grp lab"><b>Empieza aquí</b><ul><li><a href="#lab">Laboratorio</a></li></ul></div>
+    <div class="grp" style="--c:#2e86c1"><b>Contenedor grid</b><ul id="navC"></ul></div>
+    <div class="grp" style="--c:#e67e22"><b>Ítems grid</b><ul id="navI"></ul></div>
+  </nav>
+  <a href="#menu" class="top" id="toTop">↑ Menú</a>
+</header>
+
+<main class="band">
+  <section id="lab" aria-labelledby="lab-t">
+    <h2 id="lab-t">Laboratorio: todas las propiedades a la vez</h2>
+    <div class="lab">
+      <div>
+        <div class="stage"><div class="fc" id="labBox"></div></div>
+        <p class="hint">Pulsa un ítem para cambiar sus propiedades individuales (grid-column, grid-row, justify-self, align-self y order). Escribe tus propios valores en los campos de texto: por ejemplo <code>200px 1fr</code>, <code>repeat(auto-fill, minmax(80px, 1fr))</code> o <code>1 / -1</code>.</p>
+        <div class="code"><pre id="labCode"></pre><button class="copy" data-for="labCode">Copiar</button></div>
+      </div>
+      <div class="ctl" id="labCtl"></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section aria-labelledby="ct"><h2 id="ct">Propiedades del contenedor grid</h2><div id="colC"></div></section>
+    <section aria-labelledby="itt"><h2 id="itt">Propiedades de los ítems grid</h2><div id="colI"></div></section>
+  </div>
+</main>
+<footer class="band">Basado en el Capítulo 5 Grid Layout y en la guía de <a href="https://lenguajecss.com/css/grid/que-es-grid/">LenguajeCSS</a>. Documentación completa en <a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout">MDN</a>.</footer>
+
+<datalist id="dl-cols"><option>1fr 1fr 1fr</option><option>repeat(3, 1fr)</option><option>100px 1fr 2fr</option><option>200px auto</option><option>repeat(4, 80px)</option><option>repeat(2, minmax(100px, 1fr))</option><option>repeat(auto-fill, minmax(80px, 1fr))</option><option>min-content max-content 1fr</option></datalist>
+<datalist id="dl-rows"><option>auto</option><option>60px 1fr</option><option>repeat(3, 50px)</option><option>1fr 2fr</option><option>min-content max-content</option><option>100px auto</option></datalist>
+<datalist id="dl-auto"><option>auto</option><option>40px</option><option>70px</option><option>minmax(40px, auto)</option></datalist>
+<datalist id="dl-line"><option>auto</option><option>1 / 3</option><option>2 / 4</option><option>1 / -1</option><option>span 2</option><option>2 / span 3</option><option>-2 / -1</option></datalist>
+
+<script>
+{
+const COL=['#2e86c1','#8e44ad','#17a589','#f1c40f','#e67e22','#e74c3c','#1abc9c','#3498db','#9b59b6','#d35400','#16a085','#c0392b'];
+const COL2=['#f39c12','#d35400','#c0392b','#bdc3c7','#7f8c8d'];
+const GR='#6b6b6b';
+const one=k=>i=>i===k?'#e67e22':GR;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kebab=o=>Object.entries(o).filter(([,v])=>v!==''&&v!=null).map(([k,v])=>`${k}:${v}`).join(';');
+const rule=(sel,o)=>{const e=Object.entries(o).filter(([,v])=>v!==''&&v!=null);if(!e.length)return'';return `<span class="s">${sel}</span> {\n${e.map(([k,v])=>`  <span class="k">${k}</span>: <span class="v">${esc(v)}</span>;`).join('\n')}\n}\n`};
+const dark=c=>['#f1c40f','#bdc3c7','#f39c12'].includes(c);
+const items=(n,f=()=>({}),pal=COL,lab=i=>i+1)=>Array.from({length:n},(_,i)=>{const s=f(i)||{};const c=typeof pal==='function'?pal(i):pal[i%pal.length];return `<div class="it${dark(c)?' dk':''}" style="background:${c};${kebab(s)}">${esc(lab(i))}</div>`}).join('');
+
+/* ---------- líneas del grid ---------- */
+const px=v=>v==='none'?[]:v.split(/\s+/).filter(x=>/px$/.test(x)).map(parseFloat);
+function pos(t,gap,size,mode){const n=t.length;if(!n)return[];const tot=t.reduce((a,b)=>a+b,0)+gap*(n-1),free=Math.max(0,size-tot);let off=0,g=gap;
+  if(mode==='end'||mode==='flex-end')off=free;else if(mode==='center')off=free/2;else if(mode==='space-between'&&n>1)g+=free/(n-1);
+  else if(mode==='space-around'){off=free/n/2;g+=free/n}else if(mode==='space-evenly'){off=free/(n+1);g+=free/(n+1)}
+  const p=[off];let x=off;t.forEach((v,i)=>{x+=v;if(i<n-1){p.push(x+g/2);x+=g}else p.push(x)});return p}
+function drawLines(box){
+  let ov=box.querySelector(':scope>.ov');if(!ov){ov=document.createElement('div');ov.className='ov';box.appendChild(ov)}
+  const cs=getComputedStyle(box);if(!cs.display.includes('grid')){ov.innerHTML='';return}
+  const cg=parseFloat(cs.columnGap)||0,rg=parseFloat(cs.rowGap)||0;
+  const X=pos(px(cs.gridTemplateColumns),cg,box.clientWidth,cs.justifyContent),Y=pos(px(cs.gridTemplateRows),rg,box.clientHeight,cs.alignContent);
+  ov.innerHTML=X.map((x,i)=>`<i class="v" style="left:${x}px"></i><b style="left:${Math.min(Math.max(x,10),box.clientWidth-10)}px;top:-9px">${i+1}</b>`).join('')
+    +Y.map((y,i)=>`<i class="h" style="top:${y}px"></i><b class="r" style="top:${Math.min(Math.max(y,8),box.clientHeight-8)}px;left:-12px">${i+1}</b>`).join('');
+}
+function sizes(box,w,h){requestAnimationFrame(()=>box.querySelectorAll(':scope>.it').forEach(d=>{d.querySelector('small')?.remove();const r=d.getBoundingClientRect();d.insertAdjacentHTML('beforeend',`<small>${w?Math.round(r.width)+'px':''}${w&&h?' × ':''}${h?Math.round(r.height)+'px':''}</small>`)}))}
+
+/* ---------- fichas ---------- */
+const G={display:'grid'};
+const AREAS={
+ 'clásico':{a:'"cab cab cab" "lat main main" "pie pie pie"',c:'120px 1fr 1fr',r:'50px 1fr 40px',n:['cab','lat','main','pie']},
+ 'lateral derecho':{a:'"cab cab" "main lat" "pie pie"',c:'1fr 120px',r:'50px 1fr 40px',n:['cab','main','lat','pie']},
+ 'con celda vacía':{a:'"cab cab cab" "lat main ." "lat pie pie"',c:'100px 1fr 80px',r:'50px 1fr 40px',n:['cab','lat','main','pie']},
+ 'una columna':{a:'"cab" "main" "pie"',c:'1fr',r:'50px 1fr 40px',n:['cab','main','pie']}};
+const TPL={'none':{n:4},'60px 1fr / 1fr 2fr 1fr':{n:6},'"cab cab" 50px "lat main" 1fr / 100px 1fr':{n:3,ar:['cab','lat','main']}};
+const AL=['start','end','center','stretch'];
+const CT=['start','end','center','stretch','space-between','space-around','space-evenly'];
+const cards=[
+{id:'display',col:'C',what:'Convierte una caja en contenedor grid. Sus hijos directos pasan a ser ítems grid.',
+ ctrl:[{k:'v',t:'radio',vals:['grid','inline-grid','block'],def:'grid'}],
+ notes:{grid:'El contenedor se comporta como un bloque: ocupa todo el ancho y el texto siguiente baja de línea.','inline-grid':'El contenedor se comporta como un elemento en línea: solo mide lo que sus columnas, y el texto sigue a su lado.',block:'Sin Grid (solo para comparar): grid-template-columns se ignora y los hijos se apilan.'},
+ render:s=>({box:{display:s.v,'grid-template-columns':'repeat(3, 60px)',gap:'6px'},n:6,after:true,lines:true,code:rule('.contenedor',{display:s.v,'grid-template-columns':'repeat(3, 60px)',gap:'6px'})})},
+{id:'grid-template-columns',col:'C',what:'Define cuántas columnas hay y cuánto mide cada una. Admite px, %, fr (fracción del espacio libre), auto, repeat() y minmax().',
+ ctrl:[{k:'v',t:'combo',dl:'dl-cols',def:'100px 1fr 2fr'}],
+ note:s=>`Hay tantas columnas como tamaños escritos. Prueba 1fr 1fr 1fr, 200px auto o min-content max-content 1fr.`,
+ render:s=>({box:{...G,'grid-template-columns':s.v,gap:'6px'},n:6,lab:i=>i===4?'Texto largo':i+1,lines:true,w:true,code:rule('.contenedor',{display:'grid','grid-template-columns':s.v,gap:'6px'})})},
+{id:'grid-template-rows',col:'C',what:'Define cuántas filas hay y cuánto mide cada una. Las filas que no definas se crean solas (cuadrícula implícita).',
+ ctrl:[{k:'v',t:'combo',dl:'dl-rows',def:'60px 1fr'}],
+ note:s=>'El contenedor mide 240px de alto. Con fr las filas reparten ese alto; con auto o max-content miden lo que su contenido.',
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-template-rows':s.v,gap:'6px',height:'240px'},n:6,lab:i=>i===3?'Contenido con bastante más texto que el resto':i+1,lines:true,h:true,code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 1fr)','grid-template-rows':s.v,height:'240px'})})},
+{id:'repeat-minmax',col:'C',title:'repeat() y minmax()',what:'repeat(n, tamaño) repite una o varias pistas. minmax(mín, máx) da a cada pista un rango: crece hasta el máximo y no baja del mínimo.',
+ ctrl:[{k:'n',t:'range',min:1,max:6,def:3,label:'repeticiones',u:''},{k:'m',t:'range',min:40,max:200,def:80,label:'mínimo',u:'px'},{k:'x',t:'select',vals:['1fr','150px','auto','max-content'],def:'1fr',label:'máximo'}],
+ render:s=>{const v=`repeat(${s.n}, minmax(${s.m}px, ${s.x}))`;return{box:{...G,'grid-template-columns':v,gap:'6px'},n:6,lines:true,w:true,note:`${v}: ${s.n} columnas que nunca miden menos de ${s.m}px. Si el mínimo no cabe, la cuadrícula se sale del contenedor.`,code:rule('.contenedor',{display:'grid','grid-template-columns':v,gap:'6px'})}}},
+{id:'auto-fill',col:'C',title:'auto-fill y auto-fit',what:'Dentro de repeat(), en lugar de un número: el navegador crea tantas columnas como quepan. Cuadrículas adaptables sin media queries.',
+ ctrl:[{k:'v',t:'radio',vals:['auto-fill','auto-fit'],def:'auto-fill'},{k:'m',t:'range',min:40,max:160,def:60,label:'mínimo',u:'px'},{k:'a',t:'range',min:200,max:600,def:480,label:'ancho del contenedor',u:'px'}],
+ notes:{'auto-fill':'auto-fill crea todas las columnas que caben, aunque estén vacías: mira las líneas numeradas de la derecha.','auto-fit':'auto-fit colapsa las columnas vacías y estira los ítems para ocupar toda la fila.'},
+ render:s=>{const v=`repeat(${s.v}, minmax(${s.m}px, 1fr))`;return{box:{...G,'grid-template-columns':v,gap:'6px','max-width':`${s.a}px`},n:3,lines:true,w:true,code:rule('.contenedor',{display:'grid','grid-template-columns':v,gap:'6px'})}}},
+{id:'grid-template-areas',col:'C',what:'Dibuja la distribución con nombres: una cadena por fila y un nombre por columna. Un punto (.) es una celda vacía. Cada ítem se coloca con grid-area: nombre.',
+ ctrl:[{k:'v',t:'radio',vals:Object.keys(AREAS),def:'clásico'}],
+ note:s=>`Las áreas deben ser rectángulos. ${s.v==='con celda vacía'?'El punto deja vacía la celda de la derecha de main.':''}`,
+ render:s=>{const A=AREAS[s.v];return{box:{...G,'grid-template-columns':A.c,'grid-template-rows':A.r,'grid-template-areas':A.a,gap:'6px',height:'220px'},n:A.n.length,lab:i=>A.n[i],it:i=>({'grid-area':A.n[i]}),lines:true,
+  code:rule('.contenedor',{display:'grid','grid-template-columns':A.c,'grid-template-rows':A.r,'grid-template-areas':A.a})+A.n.map(n=>rule('.'+n,{'grid-area':n})).join('')}}},
+{id:'grid-template',col:'C',what:'Atajo de grid-template-rows, grid-template-columns y grid-template-areas: primero filas, una barra y después columnas.',
+ ctrl:[{k:'v',t:'radio',vals:Object.keys(TPL),def:'60px 1fr / 1fr 2fr 1fr'}],
+ notes:{'none':'none deja el contenedor sin filas, columnas ni áreas: los ítems se apilan en una columna implícita.','60px 1fr / 1fr 2fr 1fr':'Equivale a grid-template-rows: 60px 1fr; grid-template-columns: 1fr 2fr 1fr;','"cab cab" 50px "lat main" 1fr / 100px 1fr':'Cada cadena de áreas va seguida de la altura de su fila. Después de la barra, las columnas.'},
+ render:s=>{const T=TPL[s.v];return{box:{...G,'grid-template':s.v,gap:'6px',height:'200px'},n:T.n,lab:i=>T.ar?T.ar[i]:i+1,it:i=>T.ar?{'grid-area':T.ar[i]}:{},lines:true,code:rule('.contenedor',{display:'grid','grid-template':s.v})+(T.ar?T.ar.map(n=>rule('.'+n,{'grid-area':n})).join(''):'')}}},
+{id:'gap',col:'C',what:'Espacio entre filas y columnas (nunca entre un ítem y el borde). Sustituye a los antiguos grid-gap, grid-row-gap y grid-column-gap.',
+ ctrl:[{k:'r',t:'range',min:0,max:40,def:10,label:'row-gap',u:'px'},{k:'c',t:'range',min:0,max:40,def:10,label:'column-gap',u:'px'}],
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)',gap:`${s.r}px ${s.c}px`},n:6,lines:true,note:`gap: ${s.r}px ${s.c}px equivale a row-gap: ${s.r}px; column-gap: ${s.c}px;`,code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 1fr)',gap:`${s.r}px ${s.c}px`})})},
+{id:'grid-auto-flow',col:'C',what:'Cómo se colocan solos los ítems que no tienen posición: por filas o por columnas. dense rellena los huecos que dejan los ítems grandes.',
+ ctrl:[{k:'v',t:'radio',vals:['row','column','row dense','column dense'],def:'row'}],
+ notes:{row:'Se rellena fila a fila. El ítem 2 (span 3) no cabe junto al 1 y salta de fila, dejando un hueco.',column:'Se rellena columna a columna. El ítem 2 (span 3) no cabe debajo del 1 y salta de columna.','row dense':'dense vuelve atrás para rellenar huecos: el orden visual ya no coincide con el del HTML.','column dense':'Por columnas y rellenando huecos.'},
+ render:s=>{const c=s.v.startsWith('column'),p=c?'grid-row':'grid-column';
+  const box=c?{...G,'grid-template-rows':'repeat(3, 40px)','grid-auto-columns':'1fr','grid-auto-flow':s.v,gap:'6px'}:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'40px','grid-auto-flow':s.v,gap:'6px'};
+  return{box,n:7,lab:i=>i===1?'2 (span 3)':i===4?'5 (span 2)':i+1,it:i=>i===1?{[p]:'span 3'}:i===4?{[p]:'span 2'}:{},lines:true,
+  code:rule('.contenedor',{display:'grid',[c?'grid-template-rows':'grid-template-columns']:c?'repeat(3, 40px)':'repeat(3, 1fr)','grid-auto-flow':s.v})+rule('.item:nth-child(2)',{[p]:'span 3'})+rule('.item:nth-child(5)',{[p]:'span 2'})}}},
+{id:'grid-auto-rows',col:'C',title:'grid-auto-rows / grid-auto-columns',what:'Tamaño de las filas (o columnas) que se crean fuera de la cuadrícula explícita, cuando hay más ítems de los que caben. Por defecto auto.',
+ ctrl:[{k:'v',t:'combo',dl:'dl-auto',def:'40px'},{k:'n',t:'range',min:3,max:12,def:8,label:'ítems',u:''}],
+ note:s=>'Solo la primera fila (60px, en azul) es explícita. Las demás son implícitas y miden lo que diga grid-auto-rows.',
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-template-rows':'60px','grid-auto-rows':s.v,gap:'6px'},n:s.n,pal:i=>i<3?'#2e86c1':'#8e44ad',lines:true,h:true,code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 1fr)','grid-template-rows':'60px','grid-auto-rows':s.v})})},
+{id:'justify-items',col:'C',what:'Alinea cada ítem dentro de su celda en horizontal (eje de las filas).',
+ ctrl:[{k:'v',t:'radio',vals:AL,def:'stretch'}],
+ notes:{start:'Cada ítem se pega al inicio (izquierda) de su celda.',end:'Cada ítem se pega al final (derecha) de su celda.',center:'Centrados en horizontal dentro de la celda.',stretch:'Estirados para ocupar todo el ancho de la celda.'},
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'60px',gap:'6px','justify-items':s.v},n:6,lines:true,code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 1fr)','justify-items':s.v})})},
+{id:'align-items',col:'C',what:'Alinea cada ítem dentro de su celda en vertical (eje de las columnas).',
+ ctrl:[{k:'v',t:'radio',vals:[...AL,'baseline'],def:'stretch'}],
+ notes:{start:'Pegados arriba de su celda.',end:'Pegados abajo de su celda.',center:'Centrados en vertical.',stretch:'Estirados para ocupar todo el alto de la celda (solo sin altura fija).',baseline:'Alineados por la línea base de su texto, aunque tengan tamaños distintos.'},
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'80px',gap:'6px','align-items':s.v},n:6,it:i=>({'font-size':`${[14,26,18,32,15,22][i]}px`}),lines:true,code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 1fr)','align-items':s.v})})},
+{id:'place-items',col:'C',what:'Atajo de align-items y justify-items. place-items: center es la forma más corta de centrar algo.',
+ ctrl:[{k:'a',t:'select',vals:['center',...AL.filter(v=>v!=='center')],def:'center',label:'align-items'},{k:'j',t:'select',vals:['center',...AL.filter(v=>v!=='center')],def:'center',label:'justify-items'}],
+ render:s=>{const v=s.a===s.j?s.a:`${s.a} ${s.j}`;return{box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'70px',gap:'6px','place-items':v},n:6,lines:true,note:`place-items: ${v} equivale a align-items: ${s.a}; justify-items: ${s.j};`,code:rule('.contenedor',{display:'grid','place-items':v})}}},
+{id:'justify-content',col:'C',what:'Alinea la cuadrícula completa (las columnas) en horizontal cuando sobra espacio en el contenedor. Por defecto start.',
+ ctrl:[{k:'v',t:'radio',vals:CT,def:'start'}],
+ notes:{start:'Las columnas se agrupan al principio.',end:'Las columnas se agrupan al final.',center:'Las columnas se agrupan en el centro.',stretch:'Solo estira pistas de tamaño auto. Aquí miden 70px, así que se comporta como start.','space-between':'Primera columna al principio, última al final y el resto repartido.','space-around':'Mismo espacio a cada lado de cada columna: en los bordes queda la mitad.','space-evenly':'El mismo espacio entre columnas y con los bordes.'},
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 70px)','grid-auto-rows':'44px',gap:'6px','justify-content':s.v},n:6,lines:true,code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 70px)','justify-content':s.v})})},
+{id:'align-content',col:'C',what:'Alinea la cuadrícula completa (las filas) en vertical cuando el contenedor es más alto que ellas. Por defecto start.',
+ ctrl:[{k:'v',t:'radio',vals:CT,def:'start'}],
+ notes:{start:'Las filas se agrupan arriba.',end:'Las filas se agrupan abajo.',center:'Las filas se agrupan en el centro.',stretch:'Solo estira pistas de tamaño auto. Aquí miden 44px, así que se comporta como start.','space-between':'Primera fila arriba, última abajo.','space-around':'Mismo espacio a cada lado de cada fila.','space-evenly':'El mismo espacio entre filas y con los bordes.'},
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-template-rows':'repeat(2, 44px)',gap:'6px',height:'220px','align-content':s.v},n:6,lines:true,code:rule('.contenedor',{display:'grid','grid-template-rows':'repeat(2, 44px)',height:'220px','align-content':s.v})})},
+{id:'place-content',col:'C',what:'Atajo de align-content y justify-content. Con un solo valor, se aplica a los dos.',
+ ctrl:[{k:'a',t:'select',vals:['center',...CT.filter(v=>v!=='center')],def:'center',label:'align-content'},{k:'j',t:'select',vals:['center',...CT.filter(v=>v!=='center')],def:'center',label:'justify-content'}],
+ render:s=>{const v=s.a===s.j?s.a:`${s.a} ${s.j}`;return{box:{...G,'grid-template-columns':'repeat(3, 70px)','grid-template-rows':'repeat(2, 44px)',gap:'6px',height:'200px','place-content':v},n:6,lines:true,note:`place-content: ${v} equivale a align-content: ${s.a}; justify-content: ${s.j};`,code:rule('.contenedor',{display:'grid','place-content':v})}}},
+{id:'subgrid',col:'C',what:'Valor de grid-template-columns (o rows) para un ítem que también es grid: en lugar de crear sus pistas, usa las de su padre.',
+ ctrl:[{k:'v',t:'radio',vals:['subgrid','1fr 1fr 1fr'],def:'subgrid'}],
+ notes:{subgrid:'Las tres celdas del hijo (gris claro) coinciden con las columnas 2, 3 y 4 del padre, aunque midan distinto.','1fr 1fr 1fr':'El hijo crea sus propias columnas iguales: ya no coinciden con las del padre.'},
+ render:s=>({box:{...G,'grid-template-columns':'1fr 2fr 1fr 1fr',gap:'6px'},html:items(1)+`<div class="fc" style="grid-column:2 / 5;display:grid;grid-template-columns:${s.v};gap:6px">${items(3,()=>({}),COL2,i=>'hijo '+(i+1))}</div>`+items(4,()=>({}),COL.slice(2)),lines:true,
+  code:rule('.padre',{display:'grid','grid-template-columns':'1fr 2fr 1fr 1fr'})+rule('.hijo',{'grid-column':'2 / 5',display:'grid','grid-template-columns':s.v})})},
+/* ítems */
+{id:'grid-column',col:'I',what:'Coloca el ítem entre dos líneas verticales: línea inicial / línea final. span n ocupa n columnas; -1 es la última línea.',
+ ctrl:[{k:'v',t:'combo',dl:'dl-line',def:'2 / 4'}],
+ note:s=>`Atajo de grid-column-start y grid-column-end. Prueba 1 / -1 (todo el ancho), span 2 o 2 / span 3.`,
+ render:s=>({box:{...G,'grid-template-columns':'repeat(4, 1fr)','grid-auto-rows':'44px',gap:'6px'},n:7,pal:one(0),it:i=>i?{}:{'grid-column':s.v},lines:true,code:rule('.item:nth-child(1)',{'grid-column':s.v})})},
+{id:'grid-row',col:'I',what:'Coloca el ítem entre dos líneas horizontales: línea inicial / línea final. Igual que grid-column pero en vertical.',
+ ctrl:[{k:'v',t:'combo',dl:'dl-line',def:'1 / 3'}],
+ note:s=>'Atajo de grid-row-start y grid-row-end. Las filas que hagan falta se crean solas.',
+ render:s=>({box:{...G,'grid-template-columns':'repeat(4, 1fr)','grid-auto-rows':'40px',gap:'6px'},n:7,pal:one(0),it:i=>i?{}:{'grid-row':s.v},lines:true,code:rule('.item:nth-child(1)',{'grid-row':s.v})})},
+{id:'grid-area',col:'I',what:'Atajo de las cuatro líneas en este orden: fila inicial / columna inicial / fila final / columna final. También sirve para dar nombre a un área.',
+ ctrl:[{k:'b',t:'texts',n:4,def:['2','2','3','span 3'],labels:['fila inicio','col. inicio','fila fin','col. fin']}],
+ render:s=>{const v=s.b.join(' / ');return{box:{...G,'grid-template-columns':'repeat(5, 1fr)','grid-template-rows':'repeat(3, 40px)',gap:'6px'},n:13,pal:one(0),lab:i=>i?'':v,it:i=>i?{}:{'grid-area':v},lines:true,note:`grid-area: ${v} equivale a grid-row: ${s.b[0]} / ${s.b[2]}; grid-column: ${s.b[1]} / ${s.b[3]};`,code:rule('.item:nth-child(1)',{'grid-area':v})}}},
+{id:'justify-self',col:'I',what:'Alinea un ítem concreto en horizontal dentro de su celda, sobrescribiendo el justify-items del contenedor.',
+ ctrl:[{k:'v',t:'radio',vals:['auto',...AL],def:'auto'}],
+ notes:{auto:'Hereda el justify-items del contenedor (aquí, stretch).',start:'El ítem 2 se pega a la izquierda de su celda.',end:'El ítem 2 se pega a la derecha.',center:'El ítem 2 se centra en horizontal.',stretch:'El ítem 2 ocupa todo el ancho de la celda.'},
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'64px',gap:'6px'},n:6,pal:one(1),it:i=>i===1?{'justify-self':s.v}:{},lines:true,code:rule('.item:nth-child(2)',{'justify-self':s.v})})},
+{id:'align-self',col:'I',what:'Alinea un ítem concreto en vertical dentro de su celda, sobrescribiendo el align-items del contenedor.',
+ ctrl:[{k:'v',t:'radio',vals:['auto',...AL,'baseline'],def:'auto'}],
+ notes:{auto:'Hereda el align-items del contenedor (aquí, stretch).',start:'El ítem 2 sube a la parte superior de su celda.',end:'El ítem 2 baja a la parte inferior.',center:'El ítem 2 se centra en vertical.',stretch:'El ítem 2 ocupa todo el alto de la celda.',baseline:'El ítem 2 se alinea por la línea base de su texto.'},
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'70px',gap:'6px'},n:6,pal:one(1),it:i=>i===1?{'align-self':s.v}:{},lines:true,code:rule('.item:nth-child(2)',{'align-self':s.v})})},
+{id:'place-self',col:'I',what:'Atajo de align-self y justify-self para un solo ítem.',
+ ctrl:[{k:'a',t:'select',vals:['center','auto',...AL.filter(v=>v!=='center')],def:'center',label:'align-self'},{k:'j',t:'select',vals:['center','auto',...AL.filter(v=>v!=='center')],def:'center',label:'justify-self'}],
+ render:s=>{const v=s.a===s.j?s.a:`${s.a} ${s.j}`;return{box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'70px',gap:'6px'},n:6,pal:one(4),it:i=>i===4?{'place-self':v}:{},lines:true,note:`place-self: ${v} equivale a align-self: ${s.a}; justify-self: ${s.j};`,code:rule('.item:nth-child(5)',{'place-self':v})}}},
+{id:'order',col:'I',what:'Cambia el orden de colocación automática. Por defecto 0; se colocan de menor a mayor. Solo cambia lo que se ve, no el orden del HTML.',
+ ctrl:[{k:'o',t:'nums',n:5,def:[0,0,0,0,0],min:-9,max:9,label:'elemento'}],
+ render:s=>({box:{...G,'grid-template-columns':'repeat(3, 1fr)','grid-auto-rows':'46px',gap:'6px'},pal:COL2,it:i=>({order:s.o[i]}),n:5,lines:true,note:'Los lectores de pantalla y el tabulador siguen el orden del HTML: no uses order para reordenar contenido con significado.',code:rule('.contenedor',{display:'grid','grid-template-columns':'repeat(3, 1fr)'})+(s.o.map((o,i)=>o?rule(`.item:nth-child(${i+1})`,{order:o}):'').join('')||rule('.item',{order:0}))})}
+];
+
+const state={};
+function ctrlHTML(c){return c.ctrl.map(k=>{
+  const nm=`${c.id}-${k.k}`;
+  if(k.t==='radio')return k.vals.map(v=>`<label><input type="radio" name="${nm}" data-k="${k.k}" value="${esc(v)}" ${v===k.def?'checked':''}><span>${esc(v)};</span>${v===k.def?'<span class="def">(por defecto)</span>':''}</label>`).join('');
+  if(k.t==='select')return `<label>${k.label}: <select data-k="${k.k}">${k.vals.map(v=>`<option ${v===k.def?'selected':''}>${v}</option>`).join('')}</select></label>`;
+  if(k.t==='range')return `<label>${k.label}: <input type="range" data-k="${k.k}" min="${k.min}" max="${k.max}" value="${k.def}"><b data-o="${k.k}">${k.def}${k.u}</b></label>`;
+  if(k.t==='combo')return `<label>valor: <input type="text" class="wide" list="${k.dl}" data-k="${k.k}" value="${esc(k.def)}" spellcheck="false" autocomplete="off"></label>`;
+  return Array.from({length:k.n},(_,i)=>`<label>${k.labels?k.labels[i]:k.label+' '+(i+1)}: <input type="${k.t==='nums'?'number':'text'}" data-k="${k.k}" data-i="${i}" ${k.t==='nums'?`min="${k.min}" max="${k.max}"`:''} value="${esc(k.def[i])}"></label>`).join('');
+}).join('')}
+const navC=document.getElementById('navC'),navI=document.getElementById('navI');
+function build(){
+  for(const c of cards){
+    const s=state[c.id]={};c.ctrl.forEach(k=>s[k.k]=Array.isArray(k.def)?[...k.def]:k.def);
+    const el=document.createElement('article');el.className='card';el.id=c.id;
+    el.innerHTML=`<h3>${c.title||c.id} <small>( ${c.col==='C'?'contenedor grid':'ítems grid'} )</small></h3><p class="what">${c.what}</p><div class="opts">${ctrlHTML(c)}</div><div class="stage"><div class="fc"></div></div><p class="note"></p><div class="code"><pre></pre><button class="copy">Copiar</button></div>`;
+    document.getElementById('col'+c.col).appendChild(el);
+    (c.col==='C'?navC:navI).insertAdjacentHTML('beforeend',`<li><a href="#${c.id}">${c.title||c.id}</a></li>`);
+    el.querySelector('.opts').addEventListener('input',e=>{const t=e.target,k=t.dataset.k,d=c.ctrl.find(x=>x.k===k);
+      if(t.dataset.i!=null)s[k][+t.dataset.i]=t.type==='number'?(+t.value||0):(t.value.trim()||'auto');
+      else if(t.type==='range'){s[k]=+t.value;el.querySelector(`[data-o="${k}"]`).textContent=t.value+d.u}
+      else s[k]=t.type==='text'?(t.value.trim()||d.def):t.value;
+      draw(c,el)});
+    draw(c,el);
+  }
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target._redraw?.()));
+function draw(c,el){
+  const s=state[c.id],r=c.render(s),box=el.querySelector('.fc');
+  box.setAttribute('style',kebab(r.box));
+  box.innerHTML=r.html||items(r.n||3,r.it,r.pal||COL,r.lab);
+  el.querySelector('.after')?.remove();
+  if(r.after)box.insertAdjacentHTML('afterend','<span class="after"> ← texto que sigue al contenedor</span>');
+  const k=c.ctrl[0];el.querySelector('.note').textContent=r.note||(c.note?c.note(s):'')||(c.notes?c.notes[s[k.k]]:'');
+  el.querySelector('pre').innerHTML=r.code.trim();
+  box._redraw=()=>{if(r.lines)drawLines(box);if(r.w||r.h)sizes(box,r.w,r.h)};
+  requestAnimationFrame(box._redraw);ro.observe(box);
+}
+
+/* ---------- laboratorio ---------- */
+const L0={cols:'repeat(3, 1fr)',rows:'auto',ar:'auto',flow:'row',ji:'stretch',ai:'stretch',jc:'start',ac:'start',rg:10,cg:10,n:7,h:320,lines:true};
+const L={...L0};
+const LO={flow:['row','column','row dense','column dense'],ji:AL,ai:[...AL,'baseline'],jc:CT,ac:CT};
+let IT=[],sel=-1;
+const newIt=()=>({gc:'auto',gr:'auto',js:'auto',as:'auto',o:0});
+const labDefault=()=>{IT=Array.from({length:12},newIt);IT[0].gc='1 / -1';IT[3].gr='span 2'};
+labDefault();
+const ctl=document.getElementById('labCtl');
+function labCtl(){
+  const sl=(k,lab)=>`<label><span>${lab}</span><select data-l="${k}">${LO[k].map(v=>`<option ${v===L[k]?'selected':''}>${v}</option>`).join('')}</select></label>`;
+  const tx=(k,lab,dl)=>`<label class="full"><span>${lab}</span><input type="text" list="${dl}" data-l="${k}" value="${esc(L[k])}" spellcheck="false" autocomplete="off"></label>`;
+  const rg=(k,lab,mn,mx,u)=>`<label><span>${lab}: <b>${L[k]}${u}</b></span><input type="range" data-l="${k}" data-u="${u}" min="${mn}" max="${mx}" value="${L[k]}"></label>`;
+  let h=`<h4>Contenedor</h4>${tx('cols','grid-template-columns','dl-cols')}${tx('rows','grid-template-rows','dl-rows')}<label><span>grid-auto-rows</span><input type="text" list="dl-auto" data-l="ar" value="${esc(L.ar)}" spellcheck="false" autocomplete="off"></label>${sl('flow','grid-auto-flow')}${sl('ji','justify-items')}${sl('ai','align-items')}${sl('jc','justify-content')}${sl('ac','align-content')}${rg('n','Número de ítems',1,12,'')}${rg('h','Alto del contenedor',120,520,'px')}${rg('rg','row-gap',0,40,'px')}${rg('cg','column-gap',0,40,'px')}<label class="chk full"><input type="checkbox" data-l="lines" ${L.lines?'checked':''}> Mostrar líneas numeradas</label><div class="btns full"><button class="btn" data-a="reset">Restablecer todo</button></div>`;
+  if(sel>=0){const t=IT[sel];
+    h+=`<h4>Ítem ${sel+1} seleccionado</h4><label><span>grid-column</span><input type="text" list="dl-line" data-i="gc" value="${esc(t.gc)}" spellcheck="false" autocomplete="off"></label><label><span>grid-row</span><input type="text" list="dl-line" data-i="gr" value="${esc(t.gr)}" spellcheck="false" autocomplete="off"></label><label><span>justify-self</span><select data-i="js">${['auto',...AL].map(v=>`<option ${v===t.js?'selected':''}>${v}</option>`).join('')}</select></label><label><span>align-self</span><select data-i="as">${['auto',...AL,'baseline'].map(v=>`<option ${v===t.as?'selected':''}>${v}</option>`).join('')}</select></label><label><span>order</span><input type="number" data-i="o" min="-9" max="9" value="${t.o}"></label><div class="btns full"><button class="btn" data-a="desel">Deseleccionar</button></div>`;
+  }else h+=`<p class="hint full">Ningún ítem seleccionado: pulsa uno en el escenario.</p>`;
+  ctl.innerHTML=h;
+}
+const labBox=document.getElementById('labBox');
+function labDraw(){
+  if(sel>=L.n)sel=-1;
+  const bs={display:'grid','grid-template-columns':L.cols,'grid-template-rows':L.rows,'grid-auto-rows':L.ar,'grid-auto-flow':L.flow,'justify-items':L.ji,'align-items':L.ai,'justify-content':L.jc,'align-content':L.ac,gap:`${L.rg}px ${L.cg}px`,height:`${L.h}px`};
+  labBox.setAttribute('style',kebab(bs));
+  labBox.innerHTML=IT.slice(0,L.n).map((t,i)=>{const c=COL[i];
+    const st={'font-size':`${14+(i%3)*5}px`,'grid-column':t.gc,'grid-row':t.gr,'justify-self':t.js,'align-self':t.as,order:t.o};
+    return `<div class="it${dark(c)?' dk':''}${i===sel?' sel':''}" data-n="${i}" tabindex="0" role="button" aria-label="Ítem ${i+1}" style="background:${c};${kebab(st)}">${i+1}</div>`}).join('');
+  let code=rule('.contenedor',{display:'grid','grid-template-columns':L.cols,'grid-template-rows':L.rows==='auto'?'':L.rows,'grid-auto-rows':L.ar==='auto'?'':L.ar,'grid-auto-flow':L.flow==='row'?'':L.flow,'justify-items':L.ji==='stretch'?'':L.ji,'align-items':L.ai==='stretch'?'':L.ai,'justify-content':L.jc==='start'?'':L.jc,'align-content':L.ac==='start'?'':L.ac,gap:L.rg===L.cg?`${L.rg}px`:`${L.rg}px ${L.cg}px`});
+  IT.slice(0,L.n).forEach((t,i)=>{const o={};if(t.gc!=='auto')o['grid-column']=t.gc;if(t.gr!=='auto')o['grid-row']=t.gr;if(t.js!=='auto')o['justify-self']=t.js;if(t.as!=='auto')o['align-self']=t.as;if(t.o)o.order=t.o;code+=rule(`.item:nth-child(${i+1})`,o)});
+  document.getElementById('labCode').innerHTML=code.trim();
+  labBox._redraw=()=>{if(L.lines)drawLines(labBox);else labBox.querySelector('.ov')?.remove()};
+  requestAnimationFrame(labBox._redraw);
+}
+ro.observe(labBox);
+ctl.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.l){const k=t.dataset.l;
+    if(t.type==='checkbox')L[k]=t.checked;
+    else if(t.type==='range'){L[k]=+t.value;t.previousElementSibling.querySelector('b').textContent=t.value+t.dataset.u}
+    else L[k]=t.type==='text'?(t.value.trim()||L0[k]):t.value;
+    labDraw()}
+  else if(t.dataset.i&&sel>=0){const k=t.dataset.i;IT[sel][k]=t.type==='number'?(+t.value||0):(t.value.trim()||'auto');labDraw()}});
+ctl.addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
+  if(a==='reset'){Object.assign(L,L0);labDefault();sel=-1}
+  if(a==='desel')sel=-1;labCtl();labDraw()});
+const pick=e=>{const d=e.target.closest('.it');if(!d)return;const n=+d.dataset.n;sel=sel===n?-1:n;labCtl();labDraw();labBox.querySelector(`[data-n="${n}"]`)?.focus()};
+labBox.addEventListener('click',pick);
+labBox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+
+/* copiar */
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;
+  const pre=b.dataset.for?document.getElementById(b.dataset.for):b.previousElementSibling;
+  try{navigator.clipboard.writeText(pre.textContent).then(()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1200)}).catch(()=>{b.textContent='Selecciona y copia'})}catch(_){b.textContent='Selecciona y copia'}});
+
+build();labCtl();labDraw();
+const tt=document.getElementById('toTop'),mn=document.getElementById('menu');
+const io=new IntersectionObserver(([e])=>tt.classList.toggle('show',!e.isIntersecting));io.observe(mn);
+const links=[...mn.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)spy.observe(t)});
+}
+</script>
+</body>
+</html>

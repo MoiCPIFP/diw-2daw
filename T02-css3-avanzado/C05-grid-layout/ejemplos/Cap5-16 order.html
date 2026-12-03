@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.16 order</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		#cuadricula {
+			display: grid;
+			grid-template-columns: 100px 100px 100px 100px 100px;
+			grid-template-rows: repeat(3, 100px);
+			width: 500px;
+			margin: 50px auto;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+			font-size: 2em;
+			display: grid;
+		}
+
+		/* Cada ítem toma su color de las variables de :root */
+		.item:nth-child(5n+1) { --color: var(--verde-azulado); }
+		.item:nth-child(5n+2) { --color: var(--verde); }
+		.item:nth-child(5n+3) { --color: var(--amarillo); }
+		.item:nth-child(5n+4) { --color: var(--naranja); }
+		.item:nth-child(5n+5) { --color: var(--rosa); }
+
+		.pepe {
+			order: -1;
+		}
+		.pepe2 {
+			order: 2;
+		}
+
+		.item p {
+			justify-self: center;
+			align-self: center;
+			margin: 0;
+			color: white;
+		}
+
+		h4 { font-size: 120%; }
+	</style>
+</head>
+<body>
+	<div id="cuadricula">
+		<div class="item"><p>1</p></div>
+		<div class="item pepe2"><p>2</p></div>
+		<div class="item pepe"><p>3</p></div>
+		<div class="item"><p>4</p></div>
+		<div class="item"><p>5</p></div>
+	</div>
+</body>
+</html>

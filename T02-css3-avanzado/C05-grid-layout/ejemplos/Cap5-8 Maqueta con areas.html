@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.8 grid-template-areas: maqueta con áreas</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		.grid-container {
+			display: grid;
+			grid-template-areas:
+				'h h h h h h'
+				'me ma ma ma r r'
+				'me f f f f f';
+			gap: 10px;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+			text-align: center;
+			font-size: 30px;
+		}
+
+		/* Cada ítem se coloca en su área y toma su color de :root */
+		.item1 { grid-area: h; --color: var(--verde-azulado); }
+		.item2 { grid-area: me; --color: var(--verde); }
+		.item3 { grid-area: ma; --color: var(--amarillo); }
+		.item4 { grid-area: r; --color: var(--naranja); }
+		.item5 { grid-area: f; --color: var(--rosa); }
+
+		h4 { font-size: 120%; }
+	</style>
+</head>
+<body>
+	<h1>Grid Layout</h1>
+
+	<div class="grid-container">
+		<div class="item item1">Header</div>
+		<div class="item item2">Menu</div>
+		<div class="item item3">Main</div>
+		<div class="item item4">Right</div>
+		<div class="item item5">Footer</div>
+	</div>
+</body>
+</html>

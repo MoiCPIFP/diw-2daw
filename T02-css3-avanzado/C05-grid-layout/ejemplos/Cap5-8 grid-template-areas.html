@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.8 grid-template-areas</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+		}
+
+		h4 { font-size: 120%; }
+
+		/* Cada ítem se coloca en su área y toma su color de :root */
+		.a { grid-area: a; --color: var(--verde-azulado); }
+		.b { grid-area: b; --color: var(--verde); }
+		.c { grid-area: c; --color: var(--amarillo); }
+		.d { grid-area: d; --color: var(--naranja); }
+		.e { grid-area: e; --color: var(--rosa); }
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			grid-template-rows: 5em 10em 5em;
+			/* ******************************/
+			grid-template-areas: "a  b  .  d"
+			                     "a  b  c  d"
+			                     ".  e  e  e";
+			/*********************************/
+			gap: .5em;
+			margin: 1em auto;
+			width: 31em;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+	</style>
+</head>
+<body>
+	<h2>Ejemplo 3 de Grid layout "grid-template-areas"</h2>
+	<div class="grid">
+		<div class="item a"><p>h</p></div>
+		<div class="item b"><p>l</p></div>
+		<div class="item c"><p>c</p></div>
+		<div class="item d"><p>r</p></div>
+		<div class="item e"><p>f</p></div>
+	</div>
+</body>
+</html>

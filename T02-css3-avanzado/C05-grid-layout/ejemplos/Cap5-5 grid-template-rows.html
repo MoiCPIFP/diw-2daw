@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>5.5 grid-template-columns y grid-template-rows</title>
+	<style>
+		/* Colores del ejemplo */
+		:root {
+			--verde-azulado: #3E989B;
+			--verde: #6DB465;
+			--amarillo: #F2C14E;
+			--naranja: #F78154;
+			--rosa: #C87694;
+			--rosa-2: #C87194;
+		}
+
+		body {
+			font-family: Verdana, Geneva, sans-serif;
+			/* line-height: 2em; */
+			background-color: #222;
+			color: #ddd;
+			padding: 1em;
+		}
+
+		#cuadricula {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr;
+			/* grid-template-rows: 6em max-content; */
+			gap: 1em 2em;
+			border: 3px dashed #777;
+			border-radius: 20px;
+			overflow: hidden;
+		}
+
+		.item {
+			padding: 1em;
+			border: 1px solid #000;
+			border-radius: 10px;
+			background-color: var(--color);
+		}
+
+		/* Cada ítem toma su color de las variables de :root */
+		.item:nth-child(1) { --color: var(--verde-azulado); }
+		.item:nth-child(2) { --color: var(--verde); }
+		.item:nth-child(3) { --color: var(--amarillo); }
+		.item:nth-child(4) { --color: var(--naranja); }
+		.item:nth-child(5) { --color: var(--rosa); }
+		.item:nth-child(6) { --color: var(--rosa-2); }
+
+		h4 { font-size: 120%; }
+	</style>
+</head>
+<body>
+	<h2>Ejemplo 2 de Grid layout "grid-template-rows"</h2>
+	<div id="cuadricula">
+		<div class="item"><p>1</p></div>
+		<div class="item"><p>2</p></div>
+		<div class="item"><p>3</p></div>
+		<div class="item"><p>4. Lorem ipsum dolor</p></div>
+		<div class="item"><p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+		tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+		quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+		consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+		cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+		proident, sunt in culpa qui officia deserunt mollit anim id est laborum. 5 Lorem ipsum dolor sit amet,</p></div>
+		<div class="item"><p>6 Lorem ipsum</p></div>
+	</div>
+</body>
+</html>
