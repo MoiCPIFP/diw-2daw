@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja de estilos de impresión</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f2f8; color: #222; }
+nav { background: #3f3d8f; color: #fff; padding: .8rem 1rem; display: flex; gap: 1rem; font-weight: 700; }
+.banner { background: #e8457a; color: #fff; padding: .6rem 1rem; }
+article { background: #fff; margin: 1rem; padding: 1rem; border-radius: 10px; }
+a { color: #3f3d8f; }
+
+@media print {
+  nav, .banner { display: none; }
+  body, article { background: white; color: black; margin: 0; }
+  article { font-family: Georgia, serif; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: .85em; }
+  figure, table { break-inside: avoid; }
+}
+@page { margin: 2cm; }
+</style></head><body>
+<nav><span>Inicio</span><span>Cursos</span><span>Contacto</span></nav>
+<div class="banner">¡Matrícula abierta! Oferta del 20 %</div>
+<article><h1>Guía de diseño responsive</h1>
+<p>Consulta la documentación en <a href="https://lenguajecss.com">LenguajeCSS</a> y en <a href="https://developer.mozilla.org">MDN</a>.</p>
+<p>Al imprimir, el menú y el banner desaparecen y los enlaces muestran su URL.</p></article>
+</body></html>

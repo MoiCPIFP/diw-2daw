@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Query Range Syntax</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.ancho { position: fixed; right: .6rem; bottom: .6rem; background: #3f3d8f; color: #fff; padding: .3rem .7rem; border-radius: 20px; font: 700 .85rem ui-monospace, Consolas, monospace; z-index: 99; }
+
+.menu { height: 100px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.3rem; }
+.menu::after { content: "width < 400px"; }
+
+@media (width < 400px) {
+  .menu { background: blue; }
+}
+@media (400px <= width < 800px) {
+  .menu { background: red; }
+  .menu::after { content: "400px <= width < 800px"; }
+}
+@media (width >= 800px) {
+  .menu { background: green; }
+  .menu::after { content: "width >= 800px"; }
+}
+
+table { border-collapse: collapse; background: #fff; margin-top: 1rem; width: min(100%, 640px); }
+th, td { padding: .45rem .8rem; border-bottom: 1px solid #d9d2e9; text-align: left; }
+th { background: #2b3a67; color: #fff; }
+
+</style>
+</head>
+<body>
+
+<h1>Media Query Range Syntax</h1>
+<p>Estrecha la ventana poco a poco. Los rangos no se solapan: a 400px exactos solo se cumple el segundo (usa <code>&lt;</code> en uno y <code>&lt;=</code> en el siguiente).</p>
+<div class="menu"></div>
+
+<table>
+  <tr><th>Sintaxis clásica</th><th>Range Syntax</th></tr>
+  <tr><td><code>(max-width: 399px)</code></td><td><code>(width &lt; 400px)</code></td></tr>
+  <tr><td><code>(min-width: 400px) and (max-width: 799px)</code></td><td><code>(400px &lt;= width &lt; 800px)</code></td></tr>
+  <tr><td><code>(min-width: 800px)</code></td><td><code>(width &gt;= 800px)</code></td></tr>
+</table>
+
+<div class="ancho" aria-hidden="true">viewport: <span id="vw-ancho">–</span></div>
+<script>
+const _vw = () => document.getElementById('vw-ancho').textContent = innerWidth + 'px';
+addEventListener('resize', _vw); _vw();
+
+</script>
+</body>
+</html>

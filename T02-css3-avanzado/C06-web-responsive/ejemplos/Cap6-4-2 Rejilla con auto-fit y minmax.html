@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejilla responsiva sin media queries (auto-fit + minmax)</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f4f2f8;
+      color: #222;
+    }
+
+    .contenedor {
+      width: min(90%, 960px);
+      margin: 1.5rem auto;
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+      margin: 0 0 1rem;
+      color: #3f3d8f;
+    }
+
+    .rejilla {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .tarjeta {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1rem;
+      border: 2px solid #d9d2e9;
+    }
+
+    .tarjeta .foto {
+      aspect-ratio: 3 / 1;
+      border-radius: 6px;
+      margin-bottom: .6rem;
+    }
+
+    .tarjeta h2 {
+      font-size: 1rem;
+      margin: 0 0 .3rem;
+    }
+
+    .tarjeta p {
+      margin: 0;
+      font-size: .85rem;
+      color: #555;
+    }
+
+    .a {
+      background: #f6d55c;
+    }
+
+    .b {
+      background: #9ec5e8;
+    }
+
+    .c {
+      background: #e8b4bc;
+    }
+
+    .d {
+      background: #b8e0c2;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="contenedor">
+    <h1>Rejilla con auto-fit + minmax()</h1>
+    <section class="rejilla">
+      <article class="tarjeta">
+        <div class="foto a"></div>
+        <h2>Tarjeta 1</h2>
+        <p>Las columnas se crean solas.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="foto b"></div>
+        <h2>Tarjeta 2</h2>
+        <p>Mínimo 200px por columna.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="foto c"></div>
+        <h2>Tarjeta 3</h2>
+        <p>Sin ninguna media query.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="foto d"></div>
+        <h2>Tarjeta 4</h2>
+        <p>Reparto con 1fr.</p>
+      </article>
+    </section>
+  </main>
+</body>
+
+</html>

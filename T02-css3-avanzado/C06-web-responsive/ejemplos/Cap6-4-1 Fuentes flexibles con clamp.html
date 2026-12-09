@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuentes flexibles (clamp, rem, ch)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; }                 /* 1rem = 16px (o lo que elija el usuario) */
+html.letra-grande { font-size: 150%; }    /* simula que el usuario sube el tamaño de letra */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f4f2f8;
+  /* texto base fluido: entre 16px y 20px */
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  line-height: 1.5;
+}
+
+/* ---------- Barra superior con los datos en directo ---------- */
+.datos {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center;
+  background: #3f3d8f; color: #fff;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+.datos b { font-family: ui-monospace, Consolas, monospace; color: #f6d55c; }
+.datos label { display: flex; gap: 0.4rem; align-items: center; cursor: pointer; }
+
+main { width: min(92%, 1100px); margin: 1.5rem auto; }
+
+/* Título fluido: entre 28px y 48px */
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 3rem);
+  line-height: 1.15;
+  margin: 0 0 0.3rem;
+  color: #3f3d8f;
+}
+.intro { margin: 0 0 1.5rem; color: #555; }
+
+/* ---------- Las tres estrategias, lado a lado ---------- */
+.comparativa {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.caja {
+  background: #fff; border-radius: 12px; padding: 1rem;
+  border-top: 6px solid var(--color);
+}
+.caja h2 { font-size: 1rem; margin: 0 0 0.2rem; color: var(--color); }
+.caja code {
+  display: inline-block; margin-bottom: 0.6rem;
+  font-size: 0.8rem; background: #efecf4; padding: 0.15rem 0.4rem; border-radius: 4px;
+}
+.caja .medida { font-size: 0.8rem; color: #777; margin: 0.6rem 0 0; }
+.caja .medida b { font-family: ui-monospace, Consolas, monospace; color: #222; }
+
+/* 1) Fijo: no cambia nunca (y no respeta la preferencia del usuario) */
+.fijo  { --color: #888;    }
+.fijo p.muestra  { font-size: 16px; }
+
+/* 2) Solo vw: crece con la pantalla, pero sin límites y sin respetar al usuario */
+.solo-vw { --color: #e8457a; }
+.solo-vw p.muestra { font-size: 2vw; }
+
+/* 3) clamp(): fluido, con mínimo y máximo, y en rem (respeta al usuario) */
+.clamp { --color: #c99400; }
+.clamp p.muestra { font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem); }
+
+p.muestra { margin: 0; }
+
+/* ---------- Longitud de línea con ch ---------- */
+.lectura {
+  margin-top: 2rem; background: #fff; border-radius: 12px; padding: 1rem 1.2rem;
+}
+.lectura h2 { font-size: 1.1rem; margin: 0 0 0.6rem; color: #3f3d8f; }
+.lectura p { margin: 0 0 0.8rem; }
+body.limitar .lectura p { max-width: 65ch; }   /* unos 65 caracteres por línea */
+</style>
+</head>
+<body>
+
+<div class="datos">
+  <span>Viewport: <b id="vw">–</b></span>
+  <span>1rem = <b id="rem">–</b></span>
+  <label><input type="checkbox" id="grande"> Simular “letra grande” del usuario (150 %)</label>
+  <label><input type="checkbox" id="limitar"> Limitar líneas a 65ch</label>
+</div>
+
+<main>
+  <h1>Tipografía fluida con clamp()</h1>
+  <p class="intro">Cambia el ancho de la ventana (o usa el modo dispositivo de DevTools) y observa cómo cambia cada caja.</p>
+
+  <section class="comparativa">
+    <article class="caja fijo">
+      <h2>1. Tamaño fijo</h2>
+      <code>font-size: 16px;</code>
+      <p class="muestra">El diseño responsive consiste en que una única web se adapte a cualquier dispositivo.</p>
+      <p class="medida">Tamaño actual: <b>–</b></p>
+    </article>
+
+    <article class="caja solo-vw">
+      <h2>2. Solo vw</h2>
+      <code>font-size: 2vw;</code>
+      <p class="muestra">El diseño responsive consiste en que una única web se adapte a cualquier dispositivo.</p>
+      <p class="medida">Tamaño actual: <b>–</b></p>
+    </article>
+
+    <article class="caja clamp">
+      <h2>3. clamp() ✔</h2>
+      <code>font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);</code>
+      <p class="muestra">El diseño responsive consiste en que una única web se adapte a cualquier dispositivo.</p>
+      <p class="medida">Tamaño actual: <b>–</b></p>
+    </article>
+  </section>
+
+  <section class="lectura">
+    <h2>Longitud de línea: entre 60 y 80 caracteres</h2>
+    <p>Cuando una línea es demasiado larga, al ojo le cuesta encontrar el principio de la línea siguiente y la lectura se vuelve cansada. Cuando es demasiado corta, el ojo salta de línea constantemente y el ritmo de lectura se rompe. Lo ideal es que cada línea tenga entre 60 y 80 caracteres.</p>
+    <p>La unidad <code>ch</code> equivale al ancho del carácter “0” de la fuente actual, así que <code>max-width: 65ch</code> limita el párrafo a unos 65 caracteres por línea, sea cual sea el tamaño de la letra. Activa la casilla “Limitar líneas a 65ch” en una pantalla ancha para ver la diferencia.</p>
+  </section>
+</main>
+
+<script>
+const px = (el) => parseFloat(getComputedStyle(el).fontSize).toFixed(1) + ' px';
+
+function actualizar() {
+  document.getElementById('vw').textContent = innerWidth + ' px';
+  document.getElementById('rem').textContent = px(document.documentElement);
+  document.querySelectorAll('.caja').forEach((caja) => {
+    caja.querySelector('.medida b').textContent = px(caja.querySelector('.muestra'));
+  });
+}
+
+document.getElementById('grande').addEventListener('change', (e) => {
+  document.documentElement.classList.toggle('letra-grande', e.target.checked);
+  actualizar();
+});
+document.getElementById('limitar').addEventListener('change', (e) => {
+  document.body.classList.toggle('limitar', e.target.checked);
+});
+addEventListener('resize', actualizar);
+actualizar();
+</script>
+</body>
+</html>

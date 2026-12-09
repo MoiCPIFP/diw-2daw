@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile first: de una a tres columnas</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.ancho { position: fixed; right: .6rem; bottom: .6rem; background: #3f3d8f; color: #fff; padding: .3rem .7rem; border-radius: 20px; font: 700 .85rem ui-monospace, Consolas, monospace; z-index: 99; }
+
+/* Base: MÓVIL (sin media query). Una columna y el contenido primero */
+.layout { display: grid; gap: 1rem; }
+.layout > * { background: #fff; border-radius: 10px; padding: 1rem; min-height: 120px; }
+header, footer { background: #3f3d8f !important; color: #fff; min-height: 60px !important; }
+.principal { background: #fff7d6 !important; }
+.estado::after { content: "Estilos: móvil (base)"; font-weight: 700; }
+
+/* Tablet en adelante (48em = 768px): dos columnas */
+@media (width >= 48em) {
+  .layout { grid-template-columns: 1fr 2fr; }
+  header, footer { grid-column: 1 / -1; }
+  .estado::after { content: "Estilos: móvil + tablet (≥ 48em)"; }
+}
+
+/* Escritorio (64em = 1024px): tres columnas */
+@media (width >= 64em) {
+  .layout { grid-template-columns: 1fr 3fr 1fr; }
+  .estado::after { content: "Estilos: móvil + tablet + escritorio (≥ 64em)"; }
+}
+
+</style>
+</head>
+<body>
+
+<h1>Mobile first</h1>
+<p class="estado"></p>
+<p>Primero se escriben los estilos del móvil <b>sin media query</b>, y después se añaden los cambios para pantallas mayores con <code>width &gt;=</code>. Los breakpoints van en <code>em</code>: si el usuario agranda la letra del navegador, el diseño cambia antes de disposición.</p>
+<div class="layout">
+  <header>header</header>
+  <nav>nav</nav>
+  <main class="principal">main: lo más importante va primero en el HTML</main>
+  <aside>aside</aside>
+  <footer>footer</footer>
+</div>
+
+<div class="ancho" aria-hidden="true">viewport: <span id="vw-ancho">–</span></div>
+<script>
+const _vw = () => document.getElementById('vw-ancho').textContent = innerWidth + 'px';
+addEventListener('resize', _vw); _vw();
+
+</script>
+</body>
+</html>

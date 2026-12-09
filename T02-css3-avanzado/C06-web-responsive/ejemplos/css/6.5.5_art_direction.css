@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+.container {
+  margin: 20px auto;
+  width: 70%;
+}
+
+picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Antes: float: left + width: 33.33%.
+   Ahora: Grid. Tres columnas si caben; si no, se apilan solas. */
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.columnas div {
+  padding: 10px;
+}

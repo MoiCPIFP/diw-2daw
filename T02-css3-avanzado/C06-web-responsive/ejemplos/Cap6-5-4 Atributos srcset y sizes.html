@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imágenes optimizadas con srcset y sizes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0 auto;
+      padding: 1rem;
+      width: min(95%, 1200px);
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto; /* Mantiene la relación de aspecto original */
+    }
+
+    .carga {
+      font-size: 0.9rem;
+      background: #efecf4;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .carga b {
+      color: #be4678;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Imágenes optimizadas: srcset y sizes</h1>
+  <p>Cada archivo de imagen lleva su nombre escrito encima, para que veas cuál ha elegido el navegador. Abre DevTools &gt; <i>Network</i> &gt; <i>Img</i> para ver qué se descarga.</p>
+
+  <!-- ============ 1) Según la densidad de píxeles: descriptores x ============ -->
+  <h2>1. Densidad de píxeles (descriptores <code>x</code>)</h2>
+  <p>Pantalla normal (DPR 1) → <code>paisaje-1x.jpg</code>. Pantalla retina (DPR 2) → <code>paisaje-2x.jpg</code>. En DevTools puedes cambiar el DPR en el modo dispositivo.</p>
+  <div class="container">
+    <img src="img/paisaje-1x.jpg"
+         srcset="img/paisaje-1x.jpg 1x, img/paisaje-2x.jpg 2x"
+         width="600" height="400"
+         alt="Carretera entre campos de lava" />
+  </div>
+  <p class="carga">Archivo cargado: <b class="actual">–</b></p>
+
+  <!-- ============ 2) Según el ancho que ocupará: descriptores w + sizes ============ -->
+  <h2>2. Ancho de la imagen (descriptores <code>w</code> + <code>sizes</code>)</h2>
+  <p>En móvil la imagen ocupa el 100 % del ancho; a partir de 800px, la mitad. Recarga la página con distintos anchos de ventana (el navegador no cambia a una imagen más pequeña si ya tiene una grande en caché).</p>
+  <div class="container">
+    <img src="img/paisaje-640.jpg"
+         srcset="img/paisaje-640.jpg 640w,
+                 img/paisaje-1280.jpg 1280w,
+                 img/paisaje-1920.jpg 1920w"
+         sizes="(width < 800px) 100vw, 50vw"
+         width="1920" height="1280"
+         loading="lazy"
+         alt="Carretera entre campos de lava" />
+  </div>
+  <p class="carga">Archivo cargado: <b class="actual">–</b> · Ancho de ventana: <b id="vw">–</b> · DPR: <b id="dpr">–</b></p>
+
+  <script>
+    // Muestra qué archivo ha elegido el navegador (currentSrc)
+    const imgs = document.querySelectorAll('.container img');
+    const marcas = document.querySelectorAll('.actual');
+    const mostrar = () => {
+      imgs.forEach((img, i) => {
+        marcas[i].textContent = img.currentSrc ? img.currentSrc.split('/').pop() : '–';
+      });
+      document.getElementById('vw').textContent = innerWidth + ' px';
+      document.getElementById('dpr').textContent = devicePixelRatio;
+    };
+    imgs.forEach((img) => img.addEventListener('load', mostrar));
+    addEventListener('resize', mostrar);
+    mostrar();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viewport (con meta viewport)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    div {
+
+      width: 1800px;
+    }
+
+    div img {
+      width: 100%;
+    }
+  </style>
+
+</head>
+
+<body>
+  <h3>Ejemplo de Viewport (con la etiqueta meta viewport)</h3>
+  <p>Compara este archivo con <a href="Cap6-3-2%20Viewport%20sin%20meta%20viewport.html">Cap6-3-2 Viewport sin meta viewport.html</a> en un móvil o en el modo dispositivo de DevTools.</p>
+  <div><img src="img/paisaje.jpg" alt="Carretera entre campos de lava" /></div>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis
+    tempore aut debitis consectetur rerum, distinctio ab qui aliquam magni
+    quis quo unde cupiditate facilis. Nemo exercitationem enim maiores ad
+    obcaecati! Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+    Quibusdam, quis recusandae sequi est asperiores reiciendis fuga culpa
+    harum sapiente, a amet facilis nam explicabo. Ullam voluptate placeat
+    praesentium. Neque, tempore.
+  </p>
+  <p>Ancho del layout viewport: <b id="ancho">–</b></p>
+  <script>document.getElementById("ancho").textContent = document.documentElement.clientWidth + " px";</script>
+</body>
+
+</html>

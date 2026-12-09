@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vh, svh, lvh y dvh</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  /* Fondo con rayas numeradas: así se nota el scroll */
+  background: repeating-linear-gradient(#fff 0 49px, #e6e1f0 49px 50px);
+  min-height: 300vh;   /* página larga para poder hacer scroll */
+}
+
+/* ---- Las cuatro barras: fijas arriba, cada una con una altura distinta ---- */
+.barras {
+  position: fixed;
+  inset: 0 0 auto 0;      /* pegadas arriba */
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+  pointer-events: none;   /* dejan hacer scroll a través de ellas */
+}
+.barra {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0 0 10px 10px;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  font-size: clamp(0.75rem, 3.5vw, 1rem);
+}
+.barra span { padding: 0.5rem 0.2rem; }
+.barra .fin { background: rgb(0 0 0 / 0.35); border-radius: 0 0 10px 10px; }
+
+.vh  { height: 100vh;  background: rgb(120 120 120 / 0.85); }
+.svh { height: 100svh; background: rgb(232 69 122 / 0.85); }
+.lvh { height: 100lvh; background: rgb(63 61 143 / 0.85); }
+.dvh { height: 100dvh; background: rgb(201 148 0 / 0.85); }
+
+/* ---- Panel de datos ---- */
+.info {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  translate: -50% 0;
+  width: min(90%, 340px);
+  background: rgb(255 255 255 / 0.95);
+  border: 2px solid #3f3d8f;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+.info h1 { font-size: 1rem; margin: 0 0 0.4rem; color: #3f3d8f; }
+.info table { width: 100%; border-collapse: collapse; }
+.info td { padding: 0.1rem 0; }
+.info td:last-child { text-align: right; font-family: ui-monospace, Consolas, monospace; }
+.info p { margin: 0.5rem 0 0; font-size: 0.8rem; color: #555; }
+</style>
+</head>
+<body>
+
+<div class="barras" aria-hidden="true">
+  <div class="barra vh"><span>100vh</span><span class="fin">fin vh</span></div>
+  <div class="barra svh"><span>100svh</span><span class="fin">fin svh</span></div>
+  <div class="barra lvh"><span>100lvh</span><span class="fin">fin lvh</span></div>
+  <div class="barra dvh"><span>100dvh</span><span class="fin">fin dvh</span></div>
+</div>
+
+<section class="info">
+  <h1>Alturas medidas ahora mismo</h1>
+  <table>
+    <tr><td>100vh</td><td id="m-vh">–</td></tr>
+    <tr><td>100svh</td><td id="m-svh">–</td></tr>
+    <tr><td>100lvh</td><td id="m-lvh">–</td></tr>
+    <tr><td>100dvh</td><td id="m-dvh">–</td></tr>
+    <tr><td>window.innerHeight</td><td id="m-inner">–</td></tr>
+  </table>
+  <p>Abre esta página en un móvil y haz scroll hacia abajo y hacia arriba: las barras del navegador se esconden y aparecen. Fíjate en qué etiquetas “fin” se ven y en qué valores cambian.</p>
+</section>
+
+<script>
+// Lee la altura real (en px CSS) de cada barra y la muestra en el panel
+const medir = () => {
+  for (const u of ['vh', 'svh', 'lvh', 'dvh']) {
+    const alto = document.querySelector('.' + u).getBoundingClientRect().height;
+    document.getElementById('m-' + u).textContent = Math.round(alto) + ' px';
+  }
+  document.getElementById('m-inner').textContent = window.innerHeight + ' px';
+};
+medir();
+addEventListener('resize', medir);
+addEventListener('scroll', medir, { passive: true });
+visualViewport?.addEventListener('resize', medir);
+</script>
+</body>
+</html>

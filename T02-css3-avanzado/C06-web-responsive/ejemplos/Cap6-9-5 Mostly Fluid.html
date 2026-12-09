@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrón Mostly Fluid</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.ancho { position: fixed; right: .6rem; bottom: .6rem; background: #3f3d8f; color: #fff; padding: .3rem .7rem; border-radius: 20px; font: 700 .85rem ui-monospace, Consolas, monospace; z-index: 99; }
+.c { color: #fff; font-weight: 700; padding: 1rem; border-radius: 8px; min-height: 140px; }
+.c1 { background: #e8457a; } .c2 { background: #3f3d8f; } .c3 { background: #c99400; }
+.c4 { background: #2a9d5c; } .c5 { background: #be4678; }
+.contenedor { display: grid; gap: 10px; margin: 0 auto; }   /* móvil: una columna */
+
+@media (width >= 600px) {                     /* 2 columnas; la 1.ª caja ocupa toda la fila */
+  .contenedor { grid-template-columns: 1fr 1fr; }
+  .c1 { grid-column: 1 / -1; }
+}
+@media (width >= 800px) {                     /* 3 columnas */
+  .contenedor { grid-template-columns: repeat(3, 1fr); }
+  .c5 { grid-column: 1 / -1; }
+}
+@media (width >= 1000px) {                    /* deja de crecer y se centra */
+  .contenedor { width: 960px; }
+}
+</style>
+</head>
+<body>
+
+<h1>Mostly Fluid</h1>
+<p>Una rejilla fluida: en pantallas pequeñas las columnas se apilan; en las medianas se reparten en 2 o 3; y en las grandes la rejilla deja de crecer (960px) y se centra.</p>
+<div class="contenedor">
+  <div class="c c1">1</div><div class="c c2">2</div><div class="c c3">3</div><div class="c c4">4</div><div class="c c5">5</div>
+</div>
+
+<div class="ancho" aria-hidden="true">viewport: <span id="vw-ancho">–</span></div>
+<script>
+const _vw = () => document.getElementById('vw-ancho').textContent = innerWidth + 'px';
+addEventListener('resize', _vw); _vw();
+
+</script>
+</body>
+</html>

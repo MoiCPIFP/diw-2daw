@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><picture> con formatos modernos (AVIF, WebP)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.ancho { position: fixed; right: .6rem; bottom: .6rem; background: #3f3d8f; color: #fff; padding: .3rem .7rem; border-radius: 20px; font: 700 .85rem ui-monospace, Consolas, monospace; z-index: 99; }
+
+img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+table { border-collapse: collapse; background: #fff; margin-top: 1rem; }
+th, td { padding: .4rem .8rem; border-bottom: 1px solid #d9d2e9; text-align: left; }
+th { background: #3f3d8f; color: #fff; }
+.carga b { color: #be4678; }
+
+</style>
+</head>
+<body>
+
+<h1>&lt;picture&gt; con formatos modernos</h1>
+<p>El navegador recorre los <code>&lt;source&gt;</code> en orden y usa el <b>primer formato que entiende</b>. Si no entiende ninguno, usa el <code>&lt;img&gt;</code> (JPG).</p>
+
+<picture>
+  <source type="image/avif" srcset="img/paisaje.avif">
+  <source type="image/webp" srcset="img/paisaje.webp">
+  <img id="foto" src="img/paisaje.jpg" width="1920" height="1280" alt="Carretera entre campos de lava">
+</picture>
+<p class="carga">Formato que ha cargado tu navegador: <b id="actual">–</b></p>
+
+<table>
+  <tr><th>Archivo</th><th>Peso</th></tr>
+  <tr><td>paisaje.jpg</td><td id="p-jpg">786 KB</td></tr>
+  <tr><td>paisaje.webp</td><td id="p-webp">435 KB</td></tr>
+  <tr><td>paisaje.avif</td><td id="p-avif">165 KB</td></tr>
+</table>
+<p>Pesos aproximados de esta foto de 1920 × 1280 px. Con la misma calidad visual, WebP y AVIF ocupan bastante menos que JPG.</p>
+
+<div class="ancho" aria-hidden="true">viewport: <span id="vw-ancho">–</span></div>
+<script>
+const _vw = () => document.getElementById('vw-ancho').textContent = innerWidth + 'px';
+addEventListener('resize', _vw); _vw();
+
+const foto = document.getElementById('foto');
+const mostrar = () => document.getElementById('actual').textContent = foto.currentSrc.split('/').pop();
+foto.complete ? mostrar() : foto.addEventListener('load', mostrar);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+/* Se aplica cuando width < 640px */
+.caja { background: #e8457a; }
+.caja::after { content: "movil.css"; }

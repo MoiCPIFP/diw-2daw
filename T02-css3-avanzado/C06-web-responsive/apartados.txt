@@ -1,0 +1,15 @@
+6.1 Ventajas
+6.2 Diseño web responsivo vs. diseño adaptativo
+6.3 Los ingredientes web responsive
+6.4 Crear una rejilla flexible
+6.5 Imágenes flexibles
+6.6 Tablas flexibles
+6.7 Media queries
+6.8 Media query range syntax
+6.9 Patrones responsive
+6.10 Tipos de medios
+6.11 Media queries desde HTML
+6.12 Preferencias de usuario
+6.13 Características de medios (media features)
+6.14 Container queries
+6.15 Estilos para impresión

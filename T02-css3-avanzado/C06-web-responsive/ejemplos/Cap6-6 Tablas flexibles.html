@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tablas flexibles (esconder columnas, scroll controlado y listas)</title>
+
+  <link rel="stylesheet" href="css/6.6_tablas.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h2>6.6.1 Esconder columnas</h2>
+    <p>Estrecha la ventana: por debajo de 768px desaparecen las columnas “Seg.” y por debajo de 576px, también las “Primer”.</p>
+    <table class="hidden">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Colm1</th>
+          <th>Colm2</th>
+          <th>Colm3</th>
+          <th class="primero segundo">Primer Seg.</th>
+          <th class="primero">Primer</th>
+          <th class="primero">Primer</th>
+          <th class="primero">Primer</th>
+          <th class="primero segundo">Primer Seg.</th>
+          <th class="primero segundo">Primer Seg.</th>
+          <th class="primero">Primer</th>
+          <th class="primero">Primer</th>
+          <th class="primero segundo">Primer Seg.</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Pepe</td>
+          <td>10</td>
+          <td>6</td>
+          <td>3</td>
+          <td class="primero segundo">7.5</td>
+          <td class="primero">33%</td>
+          <td class="primero">15%</td>
+          <td class="primero">90%</td>
+          <td class="primero segundo">5</td>
+          <td class="primero segundo">1</td>
+          <td class="primero">3.3</td>
+          <td class="primero">2</td>
+          <td class="primero segundo">20</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>6.6.3 Scroll controlado</h2>
+    <p>El scroll horizontal solo afecta a la tabla, no a la página.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Colm1</th>
+            <th>Colm2</th>
+            <th>Colm3</th>
+            <th>Primer Seg.</th>
+            <th>Primer</th>
+            <th>Primer</th>
+            <th>Primer</th>
+            <th>Primer Seg.</th>
+            <th>Primer Seg.</th>
+            <th>Primer</th>
+            <th>Primer</th>
+            <th>Primer Seg.</th>
+
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Maria</td>
+            <td>10</td>
+            <td>6</td>
+            <td>3</td>
+            <td>7.5</td>
+            <td>33%</td>
+            <td>15%</td>
+            <td>90%</td>
+            <td>5</td>
+            <td>1</td>
+            <td>3.3</td>
+            <td>2</td>
+            <td>20</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <h2>6.6.2 Convertir filas en listas</h2>
+    <p>Por debajo de 700px, cada celda se muestra en una línea con el nombre de su columna (atributo <code>data-label</code>).</p>
+    <table class="listas">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Colm1</th>
+          <th>Colm2</th>
+          <th>Colm3</th>
+          <th>Primer Seg.</th>
+          <th>Primer</th>
+          <th>Primer</th>
+          <th>Primer</th>
+          <th>Primer Seg.</th>
+          <th>Primer Seg.</th>
+          <th>Primer</th>
+          <th>Primer</th>
+          <th>Primer Seg.</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <!-- data-label repite el nombre de la columna para mostrarlo en el móvil -->
+          <td data-label="Usuario">Luis</td>
+          <td data-label="Colm1">10</td>
+          <td data-label="Colm2">6</td>
+          <td data-label="Colm3">3</td>
+          <td data-label="Primer Seg.">7.5</td>
+          <td data-label="Primer">33%</td>
+          <td data-label="Primer">15%</td>
+          <td data-label="Primer">90%</td>
+          <td data-label="Primer Seg.">5</td>
+          <td data-label="Primer Seg.">1</td>
+          <td data-label="Primer">3.3</td>
+          <td data-label="Primer">2</td>
+          <td data-label="Primer Seg.">20</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+
+</html>

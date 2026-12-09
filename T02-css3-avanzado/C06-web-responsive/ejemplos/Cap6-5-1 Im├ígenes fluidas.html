@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imágenes fluidas</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f4f2f8;
+  line-height: 1.5;
+}
+main { width: min(94%, 1150px); margin: 1.5rem auto 3rem; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); margin: 0 0 0.3rem; color: #3f3d8f; }
+h2 { font-size: 1.2rem; margin: 2.2rem 0 0.3rem; color: #3f3d8f; }
+.intro, .explica { color: #555; margin: 0 0 1rem; max-width: 75ch; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: #efecf4; padding: 0.1rem 0.35rem; border-radius: 4px; color: #be4678; }
+
+/* ---------- Cajas que se pueden estrechar arrastrando la esquina ---------- */
+.fila { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.caso { background: #fff; border-radius: 12px; padding: 0.8rem; border-top: 6px solid var(--color, #3f3d8f); }
+.caso h3 { margin: 0 0 0.2rem; font-size: 0.95rem; color: var(--color, #3f3d8f); }
+.caso pre { margin: 0 0 0.6rem; font-size: 0.75rem; background: #efecf4; padding: 0.4rem 0.6rem; border-radius: 6px; white-space: pre-wrap; }
+.redimensionable {
+  resize: horizontal;          /* el alumno puede arrastrar la esquina inferior derecha */
+  overflow: auto;
+  width: 100%;
+  min-width: 120px;
+  max-width: 100%;
+  border: 2px dashed #b9add6;
+  border-radius: 6px;
+  padding: 6px;
+  background: repeating-linear-gradient(45deg, #faf9fc 0 10px, #f1eef7 10px 20px);
+}
+.ancho { font-size: 0.75rem; color: #777; margin: 0.3rem 0 0; }
+.ancho b { font-family: ui-monospace, Consolas, monospace; color: #222; }
+.mal  { --color: #e8457a; }
+.casi { --color: #c99400; }
+.bien { --color: #2a9d5c; }
+
+/* ---------- Caso 1: sin reglas ---------- */
+.sin-reglas img { display: block; }
+
+/* ---------- Caso 2: max-width pero NO height:auto ---------- */
+.sin-auto img { display: block; max-width: 100%; }
+
+/* ---------- Caso 3: la regla correcta ---------- */
+.fluida img,
+.fluida video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- aspect-ratio + object-fit ---------- */
+.miniaturas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.miniaturas figure { margin: 0; background: #fff; border-radius: 12px; padding: 0.6rem; }
+.miniaturas img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;       /* caja cuadrada... */
+  background: #e6e1f0;
+  border-radius: 6px;
+}
+.miniaturas .fill    img { object-fit: fill; }     /* ...la imagen se deforma */
+.miniaturas .contain img { object-fit: contain; }  /* ...cabe entera, deja bandas */
+.miniaturas .cover   img { object-fit: cover; }    /* ...llena la caja recortando */
+.miniaturas figcaption { font-size: 0.85rem; margin-top: 0.4rem; }
+
+/* ---------- Imagen de fondo ---------- */
+.cabecera {
+  min-height: 260px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  color: #fff; text-align: center;
+  font-size: clamp(1.3rem, 1rem + 2vw, 2.2rem); font-weight: 800;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+  background-image: url("img/paisaje.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;        /* cubre la caja, recortando lo que sobre */
+  background-position: center;   /* el recorte se hace desde el centro */
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Imágenes fluidas</h1>
+  <p class="intro">Arrastra la <b>esquina inferior derecha</b> de cada caja rayada para estrecharla, como si fuera la pantalla de un móvil. También puedes estrechar la ventana o usar el modo dispositivo de DevTools (Ctrl+Mayús+M).</p>
+
+  <!-- ===================== 1. LA REGLA BÁSICA ===================== -->
+  <h2>1. max-width: 100% y height: auto</h2>
+  <p class="explica">La misma foto (<code>img/paisaje.jpg</code>), con su <code>width</code> y <code>height</code> en el HTML, en tres cajas con distinto CSS.</p>
+
+  <!-- IMPORTANTE: pon en width y height las medidas REALES de tu foto
+       (en Windows: botón derecho sobre el archivo > Propiedades > Detalles). -->
+  <div class="fila">
+    <section class="caso mal">
+      <h3>✘ Sin reglas</h3>
+      <pre>img { }</pre>
+      <div class="redimensionable sin-reglas">
+        <img src="img/paisaje.jpg" width="1920" height="1280" alt="Carretera entre campos de lava">
+      </div>
+      <p class="ancho">Caja: <b>–</b> · Imagen: <b>–</b></p>
+    </section>
+
+    <section class="caso casi">
+      <h3>⚠ Solo max-width</h3>
+      <pre>img { max-width: 100%; }</pre>
+      <div class="redimensionable sin-auto">
+        <img src="img/paisaje.jpg" width="1920" height="1280" alt="Carretera entre campos de lava">
+      </div>
+      <p class="ancho">Caja: <b>–</b> · Imagen: <b>–</b></p>
+    </section>
+
+    <section class="caso bien">
+      <h3>✔ max-width + height: auto</h3>
+      <pre>img, video, object, embed {
+  max-width: 100%;
+  height: auto;
+}</pre>
+      <div class="redimensionable fluida">
+        <img src="img/paisaje.jpg" width="1920" height="1280" alt="Carretera entre campos de lava">
+      </div>
+      <p class="ancho">Caja: <b>–</b> · Imagen: <b>–</b></p>
+    </section>
+  </div>
+  <p class="explica" style="margin-top:1rem">
+    <b>Sin reglas</b>, la imagen mantiene su tamaño original y se sale de la caja: solo se ve un trozo y hay que hacer scroll horizontal (en una web real, el scroll aparecería en toda la página).
+    <b>Solo con max-width</b>, el ancho se reduce pero el alto sigue fijado por el atributo <code>height</code>: la foto se <b>deforma</b>.
+    <b>Con height: auto</b>, el alto se recalcula a partir del ancho y la proporción se mantiene.
+  </p>
+
+  <!-- ===================== 2. ASPECT-RATIO + OBJECT-FIT ===================== -->
+  <h2>2. Cajas con proporción fija: aspect-ratio + object-fit</h2>
+  <p class="explica">La misma foto apaisada metida en una caja <b>cuadrada</b> (<code>aspect-ratio: 1 / 1</code>). Cambia solo <code>object-fit</code>:</p>
+  <div class="miniaturas">
+    <figure class="fill"><img src="img/paisaje.jpg" alt="Carretera deformada"><figcaption><code>object-fit: fill</code> (por defecto): se deforma.</figcaption></figure>
+    <figure class="contain"><img src="img/paisaje.jpg" alt="Carretera completa con bandas"><figcaption><code>object-fit: contain</code>: se ve entera, con bandas.</figcaption></figure>
+    <figure class="cover"><img src="img/paisaje.jpg" alt="Carretera recortada"><figcaption><code>object-fit: cover</code>: llena la caja recortando. Ideal para miniaturas.</figcaption></figure>
+  </div>
+
+  <!-- ===================== 3. IMAGEN DE FONDO ===================== -->
+  <h2>3. Imagen de fondo: background-size: cover</h2>
+  <p class="explica">Para imágenes decorativas (cabeceras, banners) se usa una imagen de fondo. Estrecha la ventana: la imagen siempre cubre la caja y se recorta por los lados.</p>
+  <div class="cabecera">Rutas por Islandia</div>
+  <pre style="background:#efecf4;padding:.6rem .8rem;border-radius:8px;font-size:.8rem;margin-top:.8rem">.cabecera {
+  background-image: url("img/paisaje.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}</pre>
+</main>
+
+<script>
+/* Muestra en directo el ancho de cada caja y el tamaño real de su imagen */
+const ro = new ResizeObserver(() => {
+  document.querySelectorAll('.caso').forEach((caso) => {
+    const caja = caso.querySelector('.redimensionable');
+    const img = caja.querySelector('img');
+    const [bCaja, bImg] = caso.querySelectorAll('.ancho b');
+    bCaja.textContent = Math.round(caja.clientWidth - 12) + ' px';
+    bImg.textContent = Math.round(img.offsetWidth) + ' × ' + Math.round(img.offsetHeight) + ' px';
+  });
+});
+document.querySelectorAll('.redimensionable').forEach((c) => ro.observe(c));
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- SIN la etiqueta meta viewport: el móvil simula una pantalla de unos 980 px -->
+  <title>Viewport (sin meta viewport)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    div {
+
+      width: 1800px;
+    }
+
+    div img {
+      width: 100%;
+    }
+  </style>
+
+</head>
+
+<body>
+  <h3>Ejemplo de Viewport (SIN la etiqueta meta viewport)</h3>
+  <p>En el móvil, el texto se ve diminuto: el navegador simula una pantalla de unos 980 px y reduce toda la página. Compáralo con <a href="Cap6-3-2%20Viewport%20con%20meta%20viewport.html">Cap6-3-2 Viewport con meta viewport.html</a>.</p>
+  <p>Ancho del layout viewport: <b id="ancho">–</b></p>
+  <div><img src="img/paisaje.jpg" alt="Carretera entre campos de lava" /></div>
+  <p>
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis
+    tempore aut debitis consectetur rerum, distinctio ab qui aliquam magni
+    quis quo unde cupiditate facilis. Nemo exercitationem enim maiores ad
+    obcaecati! Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+    Quibusdam, quis recusandae sequi est asperiores reiciendis fuga culpa
+    harum sapiente, a amet facilis nam explicabo. Ullam voluptate placeat
+    praesentium. Neque, tempore.
+  </p>
+  <script>document.getElementById("ancho").textContent = document.documentElement.clientWidth + " px";</script>
+</body>
+
+</html>

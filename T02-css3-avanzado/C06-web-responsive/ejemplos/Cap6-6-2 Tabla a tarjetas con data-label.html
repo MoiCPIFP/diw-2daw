@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabla que se convierte en tarjetas (data-label)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; background: #fff; color: #222; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { background: #3f3d8f; color: #fff; text-align: left; }
+th, td { padding: .5rem .7rem; border-bottom: 1px solid #d9d2e9; }
+tbody tr:nth-child(even) { background: #f4f2f8; }
+
+@media (width <= 600px) {
+  table.listas thead { display: none; }
+  table.listas, table.listas tbody, table.listas tr, table.listas td { display: block; }
+  table.listas tr { margin-bottom: .8rem; border: 2px solid #d9d2e9; border-radius: 8px; background: #fff !important; }
+  table.listas td { display: flex; justify-content: space-between; gap: 1rem; }
+  table.listas td::before { content: attr(data-label); font-weight: 700; color: #3f3d8f; }
+}
+</style></head><body>
+<table class="listas">
+  <thead><tr><th>Alumno</th><th>Módulo</th><th>Nota</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Alumno">Lucía Pérez</td><td data-label="Módulo">DIW</td><td data-label="Nota">8,5</td><td data-label="Estado">Aprobado</td></tr>
+    <tr><td data-label="Alumno">Marcos Gil</td><td data-label="Módulo">DWEC</td><td data-label="Nota">6,0</td><td data-label="Estado">Aprobado</td></tr>
+    <tr><td data-label="Alumno">Ana Ruiz</td><td data-label="Módulo">DWES</td><td data-label="Nota">4,2</td><td data-label="Estado">Pendiente</td></tr>
+  </tbody>
+</table>
+</body></html>

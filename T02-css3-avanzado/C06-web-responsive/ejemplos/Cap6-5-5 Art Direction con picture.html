@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Direction con &lt;picture&gt;</title>
+  <link rel="stylesheet" href="css/6.5.5_art_direction.css" />
+</head>
+
+<body>
+  <div class="container">
+    <h1>Art Direction</h1>
+    <p>Estrecha la ventana: en pantallas grandes se ve el paisaje completo; en tablets, un encuadre más cerrado; y en móviles, un recorte vertical centrado en la carretera.</p>
+    <picture>
+      <!-- El navegador usa el PRIMER <source> cuya condición se cumple -->
+      <source media="(width >= 993px)" srcset="img/big-art.jpg" />
+      <source media="(width >= 576px)" srcset="img/medium-art.jpg" />
+      <!-- <img> es la opción por defecto: pantallas de menos de 576px -->
+      <img src="img/small-art.jpg" alt="Carretera que serpentea entre campos de lava" />
+    </picture>
+    <div class="columnas">
+      <div>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea, quisquam
+        quod reiciendis sint, ratione odio ex eius, totam assumenda quam commodi
+        voluptatibus impedit? Quisquam qui et, eaque quam harum minus!
+      </div>
+      <div>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea, quisquam
+        quod reiciendis sint, ratione odio ex eius, totam assumenda quam commodi
+        voluptatibus impedit? Quisquam qui et, eaque quam harum minus!
+      </div>
+      <div>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea, quisquam
+        quod reiciendis sint, ratione odio ex eius, totam assumenda quam commodi
+        voluptatibus impedit? Quisquam qui et, eaque quam harum minus!
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

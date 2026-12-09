@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo claro / oscuro con light-dark()</title>
+<style>
+:root {
+  color-scheme: light dark;              /* la página admite ambos temas */
+  --fondo: light-dark(#ffffff, #121212);
+  --texto: light-dark(#222222, #e0e0e0);
+  --tarjeta: light-dark(#f4f2f8, #1f1d2b);
+  --acento: light-dark(#3f3d8f, #b9add6);
+}
+body { margin: 0; padding: 1.2rem; font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+h1 { margin: 0 0 .6rem; font-size: 1.3rem; color: var(--acento); }
+.tarjeta { background: var(--tarjeta); padding: 1rem; border-radius: 10px; }
+button { margin-top: .8rem; padding: .5rem 1rem; border: 0; border-radius: 6px; background: var(--acento); color: var(--fondo); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: transform .2s; }
+  button:hover { transform: scale(1.05); }
+}
+</style></head><body>
+<h1>Mi aplicación</h1>
+<div class="tarjeta">El tema sigue la preferencia del sistema operativo.<br><button>Aceptar</button></div>
+</body></html>

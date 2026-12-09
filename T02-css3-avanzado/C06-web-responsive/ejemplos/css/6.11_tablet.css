@@ -1,0 +1,3 @@
+/* Se aplica cuando 640px <= width < 1280px */
+.caja { background: #c99400; }
+.caja::after { content: "tablet.css"; }

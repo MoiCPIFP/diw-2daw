@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puntos de ruptura (estilo Bootstrap 5)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.ancho { position: fixed; right: .6rem; bottom: .6rem; background: #3f3d8f; color: #fff; padding: .3rem .7rem; border-radius: 20px; font: 700 .85rem ui-monospace, Consolas, monospace; z-index: 99; }
+
+.actual { font-size: clamp(1.5rem, 1rem + 3vw, 3rem); font-weight: 800; color: #fff; padding: 1rem; border-radius: 12px; text-align: center; background: #9e9e9e; }
+.actual::after { content: "xs · móvil vertical"; }
+table { border-collapse: collapse; background: #fff; margin-top: 1rem; width: 100%; }
+th, td { padding: .45rem .8rem; border-bottom: 1px solid #d9d2e9; text-align: left; }
+th { background: #2b3a67; color: #fff; }
+.bp-xs { background: #eee; }
+
+@media (width >= 576px)  { .actual { background: #e8457a; } .actual::after { content: "sm · ≥ 576px"; }  .bp-xs { background: none; } .bp-sm  { background: #fde3ec; } }
+@media (width >= 768px)  { .actual { background: #c99400; } .actual::after { content: "md · ≥ 768px"; }  .bp-sm { background: none; } .bp-md  { background: #fbf0c9; } }
+@media (width >= 992px)  { .actual { background: #2a9d5c; } .actual::after { content: "lg · ≥ 992px"; }  .bp-md { background: none; } .bp-lg  { background: #dcf3e5; } }
+@media (width >= 1200px) { .actual { background: #3f3d8f; } .actual::after { content: "xl · ≥ 1200px"; } .bp-lg { background: none; } .bp-xl  { background: #e4e2f5; } }
+@media (width >= 1400px) { .actual { background: #222; }    .actual::after { content: "xxl · ≥ 1400px"; } .bp-xl { background: none; } .bp-xxl { background: #ddd; } }
+
+</style>
+</head>
+<body>
+
+<h1>¿En qué punto de ruptura estoy?</h1>
+<p>Cambia el ancho de la ventana. Todo el cambio lo hace CSS con media queries <code>width &gt;=</code> (enfoque mobile first, como Bootstrap 5).</p>
+<div class="actual"></div>
+<table><tr><th>Nombre</th><th>Ancho</th><th>Dispositivo típico</th></tr><tr class="bp-xs"><td><b>xs</b></td><td>&lt; 576px</td><td>Móvil vertical</td></tr><tr class="bp-sm"><td><b>sm</b></td><td>≥ 576px</td><td>Móvil grande / horizontal</td></tr><tr class="bp-md"><td><b>md</b></td><td>≥ 768px</td><td>Tablet vertical</td></tr><tr class="bp-lg"><td><b>lg</b></td><td>≥ 992px</td><td>Tablet horizontal / portátil pequeño</td></tr><tr class="bp-xl"><td><b>xl</b></td><td>≥ 1200px</td><td>Portátil / escritorio</td></tr><tr class="bp-xxl"><td><b>xxl</b></td><td>≥ 1400px</td><td>Monitor grande</td></tr></table>
+<p><b>Recuerda:</b> estos valores son una referencia. Lo recomendable es añadir un breakpoint donde <i>tu</i> contenido empieza a verse mal.</p>
+
+<div class="ancho" aria-hidden="true">viewport: <span id="vw-ancho">–</span></div>
+<script>
+const _vw = () => document.getElementById('vw-ancho').textContent = innerWidth + 'px';
+addEventListener('resize', _vw); _vw();
+
+</script>
+</body>
+</html>

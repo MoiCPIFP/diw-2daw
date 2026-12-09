@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Estructura de rejilla flexible (Grid de 12 columnas)</title>
+	<style>
+		
+		.grid {
+		  display: grid;
+		  grid-template-columns: repeat(12, 1fr);
+		  grid-template-rows: auto 300px auto;
+		  grid-column-gap: 1em;
+		  grid-row-gap: 15px;
+		/*   max-width: 960px;
+		  margin: auto; */
+		}
+
+		.grid__item {
+		  background: #33b5e5;
+		  text-align: center;
+		  padding: 1em;
+		  font-size: 14px;
+		  opacity: 0.8;
+		}
+
+		.grid__item_item1 {
+		  grid-column: span 1;
+		 
+		}
+
+		.grid__item_item2 {
+		  grid-column:  span 2;
+		  
+		}
+
+		.grid__item_item3 {
+		  grid-column:  span 3;
+		 
+		}
+
+		
+		.grid__item_item4 {
+
+			grid-column:  span 4;
+
+			}
+
+		.grid__item_item5 {
+		  grid-column: span 5;
+		 
+		}
+
+		.grid__item_item6 {
+		  grid-column:  span 6;
+		  
+		}
+
+		.grid__item_item7 {
+		  grid-column:  span 7;
+		  
+		}
+
+		.grid__item_item8 {
+		  grid-column:  span 8;
+		 
+		}
+
+		.grid__item_item9 {
+		  grid-column:  span 9;
+		 
+		}
+
+		.grid__item_item10 {
+		  grid-column: span 10;
+		  
+		}
+
+		.grid__item_item11 {
+		  grid-column:  span 11;
+		 
+		}
+
+		.grid__item_item12 {
+		  background: #9933ff; 
+		  grid-column: span 12;
+		  
+		}
+		@media (width <= 764px){
+
+				.grid-s-item-1{grid-column:span 1; }
+				.grid-s-item-2{grid-column:span 2;}	
+				.grid-s-item-3{grid-column:span 3;}
+				.grid-s-item-4{grid-column:span 4;}
+				.grid-s-item-5{grid-column:span 5;}
+				.grid-s-item-6{grid-column:span 6;}
+				.grid-s-item-7{grid-column:span 7;}
+				.grid-s-item-8{grid-column:span 8;
+				background-color: chartreuse;}
+				.grid-s-item-9{grid-column:span 9;}
+				.grid-s-item-10{grid-column:span 10;}
+				.grid-s-item-11{grid-column:span 11;}
+				.grid-s-item-12{grid-column:span 12;}
+			}
+
+	</style>
+</head>
+<body>
+	<h2>
+  		Rejilla de 12 columnas con CSS Grid
+</h2>
+<div class="grid">
+  <div class="grid__item grid__item_item12 grid-s-item-8">12 columnas</div>
+  <div class="grid__item grid__item_item3">3 columnas</div>
+  <div class="grid__item grid__item_item6">6 columnas</div>
+  <div class="grid__item grid__item_item3">3 columnas</div>
+ 
+  <div class="grid__item grid__item_item12">12 columnas</div>
+</div>
+
+
+
+</body>
+</html>

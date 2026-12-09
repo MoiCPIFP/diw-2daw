@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Características de medios (media features)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.ancho { position: fixed; right: .6rem; bottom: .6rem; background: #3f3d8f; color: #fff; padding: .3rem .7rem; border-radius: 20px; font: 700 .85rem ui-monospace, Consolas, monospace; z-index: 99; }
+
+table { border-collapse: collapse; background: #fff; width: 100%; }
+th, td { padding: .45rem .7rem; border-bottom: 1px solid #d9d2e9; text-align: left; vertical-align: top; }
+th { background: #2b3a67; color: #fff; }
+.si { color: #2a9d5c; font-weight: 800; } .no { color: #aaa; }
+
+.botones { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .6rem; }
+.boton { background: #3f3d8f; color: #fff; border: 0; border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; }
+
+/* Táctil: botones más grandes (al menos 48px de alto) */
+@media (pointer: coarse) {
+  .boton { min-height: 48px; padding-inline: 1.25rem; font-size: 1rem; }
+}
+/* Solo mostramos efectos hover donde hay ratón */
+@media (hover: hover) {
+  .boton:hover { background: #e8457a; }
+}
+
+</style>
+</head>
+<body>
+
+<h1>Media features</h1>
+<p>Qué sabe tu navegador del dispositivo ahora mismo. Prueba en el modo dispositivo de DevTools (que simula pantalla táctil) y girando la pantalla.</p>
+<table><tr><th>Condición</th><th>Significado</th><th>¿Se cumple?</th></tr><tr><td><code>(orientation: portrait)</code></td><td>Viewport vertical</td><td class="res" data-q="(orientation: portrait)">–</td></tr><tr><td><code>(orientation: landscape)</code></td><td>Viewport horizontal</td><td class="res" data-q="(orientation: landscape)">–</td></tr><tr><td><code>(hover: hover)</code></td><td>El puntero principal puede pasar por encima (ratón)</td><td class="res" data-q="(hover: hover)">–</td></tr><tr><td><code>(hover: none)</code></td><td>No hay hover (pantalla táctil)</td><td class="res" data-q="(hover: none)">–</td></tr><tr><td><code>(pointer: fine)</code></td><td>Puntero preciso (ratón)</td><td class="res" data-q="(pointer: fine)">–</td></tr><tr><td><code>(pointer: coarse)</code></td><td>Puntero poco preciso (dedo)</td><td class="res" data-q="(pointer: coarse)">–</td></tr><tr><td><code>(any-pointer: coarse)</code></td><td>Hay algún puntero táctil conectado</td><td class="res" data-q="(any-pointer: coarse)">–</td></tr><tr><td><code>(resolution >= 2dppx)</code></td><td>Pantalla de alta densidad (retina)</td><td class="res" data-q="(resolution >= 2dppx)">–</td></tr><tr><td><code>(display-mode: standalone)</code></td><td>La web se ejecuta como app instalada (PWA)</td><td class="res" data-q="(display-mode: standalone)">–</td></tr><tr><td><code>(prefers-color-scheme: dark)</code></td><td>El sistema está en modo oscuro</td><td class="res" data-q="(prefers-color-scheme: dark)">–</td></tr></table>
+
+<h2>Ejemplo: botones adaptados a pantallas táctiles</h2>
+<p>Con <code>(pointer: coarse)</code> los botones crecen para que se pulsen bien con el dedo; con <code>(hover: hover)</code> solo hay efecto al pasar el ratón donde existe ratón.</p>
+<div class="botones"><button class="boton">Guardar</button><button class="boton">Cancelar</button><button class="boton">Compartir</button></div>
+
+<div class="ancho" aria-hidden="true">viewport: <span id="vw-ancho">–</span></div>
+<script>
+const _vw = () => document.getElementById('vw-ancho').textContent = innerWidth + 'px';
+addEventListener('resize', _vw); _vw();
+
+const actualizar = () => document.querySelectorAll('.res').forEach(td => {
+  const si = matchMedia(td.dataset.q).matches;
+  td.textContent = si ? '✔ sí' : '✘ no';
+  td.className = 'res ' + (si ? 'si' : 'no');
+});
+actualizar();
+addEventListener('resize', actualizar);
+
+</script>
+</body>
+</html>
