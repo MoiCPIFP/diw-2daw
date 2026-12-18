@@ -1,0 +1,13 @@
+nav {
+  background: #3f3d8f;
+}
+nav ul {
+  display: flex;
+  gap: 1rem;
+}
+nav a {
+  color: white;
+}
+nav a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,8 @@
+/* Comentario multilínea:
+   aparece en el CSS compilado (modo expanded). */
+body { color: black; }
+
+// Comentario de una línea: NUNCA aparece en el CSS.
+a { color: green; }
+
+/*! Comentario con ! : se conserva incluso en modo compressed (p. ej. copyright) */

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalación con CDN</title>
+  <!-- Solo para pruebas: Tailwind se ejecuta en el navegador. No usar en producción -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Con la CDN, el tema se personaliza con un <style type="text/tailwindcss"> -->
+  <style type="text/tailwindcss">
+    @theme { --color-marca: #e8457a; }
+  </style>
+</head>
+<body class="p-8">
+  <h1 class="text-3xl font-bold underline text-marca">¡Hola, mundo!</h1>
+</body>
+</html>

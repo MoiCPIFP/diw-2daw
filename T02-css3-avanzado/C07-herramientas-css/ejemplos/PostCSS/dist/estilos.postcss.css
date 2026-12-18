@@ -1,0 +1,1 @@
+.tarjeta{display:flex;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-mask:linear-gradient(black,transparent);mask:linear-gradient(black,transparent)}.tarjeta h2{font-size:1.5rem}.tarjeta:hover{background:#ded5ec}@media(min-width:48em){.tarjeta{padding:2rem}}

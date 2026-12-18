@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixins: @mixin, @include, argumentos y @content</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+main { max-width: 1200px; margin: 0 auto; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; }
+.panel { background: #fff; border: 1px solid #d9d2e9; border-radius: 10px; overflow: hidden; }
+.panel header { display: flex; justify-content: space-between; gap: .5rem; align-items: center; background: #2b3a67; color: #fff; padding: .45rem .8rem; font: 700 .85rem ui-monospace, Consolas, monospace; }
+.panel header a { color: #d9d2e9; font: 500 .8rem system-ui, sans-serif; }
+.panel pre { margin: 0; padding: .9rem 1rem; overflow: auto; max-height: 34rem; font: .85rem/1.5 ui-monospace, Consolas, monospace; color: #333; background: #efecf4; }
+.flecha { text-align: center; color: #3f3d8f; font-weight: 700; }
+.nota { background: #fceef3; border-left: 4px solid #e8457a; padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
+.demo { display: block; width: 100%; min-height: 8rem; background: #fff; border: 1px dashed #b9add6; border-radius: 10px; }
+.demo button { cursor: pointer; border: 0; padding: .5rem 1rem; border-radius: 6px; margin: .2rem; font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>7.4.9 Directivas mixin</h1>
+  <p>Versión actualizada del <code>style.scss</code> de clase (<code>sexy-border</code> pasa a llamarse <code>borde-elegante</code>), con valores por defecto, argumentos con nombre, argumentos variables y <code>@content</code>.</p>
+  <h2>Resultado en vivo</h2>
+  <p>El CSS generado se aplica solo dentro de este recuadro, para que no afecte al resto de la página.</p>
+  <iframe class="demo" title="Resultado en vivo" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/7.4.9-Mixins.css&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:1rem} button{cursor:pointer;border:0;padding:.5rem 1rem;border-radius:6px;margin:.2rem;font:inherit}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;    &lt;p style=&quot;padding:.5rem&quot;&gt;p con borde-elegante(blue, 12px)&lt;/p&gt;
+    &lt;div class=&quot;caja&quot; style=&quot;padding:.5rem&quot;&gt;.caja con argumentos con nombre&lt;/div&gt;
+    &lt;div class=&quot;tarjeta&quot; style=&quot;padding:1rem;margin-top:1rem;border-radius:8px&quot;&gt;.tarjeta con varias sombras&lt;/div&gt;
+    &lt;p&gt;&lt;a class=&quot;enlace&quot; href=&quot;#&quot;&gt;.enlace: cambia de color con hover solo si hay ratón&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+4)+'px'"></iframe>
+  <h2>Código fuente y CSS generado</h2>
+  <div class="paneles">
+    <section class="panel">
+      <header><span>scss/7.4.9-Mixins.scss</span><a href="scss/7.4.9-Mixins.scss" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">// 7.4.9.1 Definir un mixin con argumentos y valores por defecto
+@mixin borde-elegante($color, $ancho: 2px) {
+  border: {
+    color: $color;
+    width: $ancho;
+    style: dashed;
+  }
+}
+// 7.4.9.2 Incluirlo
+p { @include borde-elegante(blue, 12px); }
+h2 { @include borde-elegante(#3f3d8f); }           // usa $ancho por defecto
+// 7.4.9.3 Argumentos con nombre
+.caja { @include borde-elegante($ancho: 4px, $color: red); }
+
+// Argumentos variables (...)
+@mixin sombras($sombras...) { box-shadow: $sombras; }
+.tarjeta { @include sombras(0 1px 2px #0003, 0 4px 12px #0002); }
+
+// 7.4.9.4 Bloques de contenido con @content
+@mixin hover-solo-raton {
+  @media (hover: hover) { &amp;:hover { @content; } }
+}
+.enlace { @include hover-solo-raton { color: crimson; } }</code></pre>
+    </section>
+    <section class="panel">
+      <header><span>css/7.4.9-Mixins.css</span><a href="css/7.4.9-Mixins.css" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">p {
+  border-color: blue;
+  border-width: 12px;
+  border-style: dashed;
+}
+
+h2 {
+  border-color: #3f3d8f;
+  border-width: 2px;
+  border-style: dashed;
+}
+
+.caja {
+  border-color: red;
+  border-width: 4px;
+  border-style: dashed;
+}
+
+.tarjeta {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.1333333333);
+}
+
+@media (hover: hover) {
+  .enlace:hover {
+    color: crimson;
+  }
+}</code></pre>
+    </section>
+  </div>
+</main>
+</body>
+</html>

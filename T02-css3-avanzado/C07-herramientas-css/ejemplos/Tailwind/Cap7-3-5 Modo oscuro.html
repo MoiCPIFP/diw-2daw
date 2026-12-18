@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño avanzado · Modo oscuro</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.5 Diseño avanzado · Modo oscuro</h1>
+  <!-- Pulsa el botón: añade/quita la clase .dark en <html> -->
+  <button id="tema" class="mb-6 px-4 py-2 rounded bg-slate-800 text-white dark:bg-yellow-300 dark:text-black">Cambiar tema</button>
+  <div class="bg-white dark:bg-slate-800 rounded-lg px-6 py-8 shadow-xl ring ring-gray-900/5 max-w-md">
+    <span class="inline-flex items-center justify-center rounded-md bg-indigo-500 p-2 text-white">✎</span>
+    <h3 class="text-gray-900 dark:text-white mt-5 text-base font-medium">Escribe al revés</h3>
+    <p class="text-gray-500 dark:text-gray-400 mt-2 text-sm">El bolígrafo Gravedad Cero puede escribir en cualquier orientación, incluso boca abajo.</p>
+  </div>
+  <script>
+    // Recuerda la preferencia; si no hay, usa la del sistema
+    const html = document.documentElement;
+    html.classList.toggle("dark", localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && matchMedia("(prefers-color-scheme: dark)").matches));
+    document.getElementById("tema").addEventListener("click", () => {
+      const oscuro = html.classList.toggle("dark");
+      localStorage.theme = oscuro ? "dark" : "light";
+    });
+  </script>
+</body>
+</html>

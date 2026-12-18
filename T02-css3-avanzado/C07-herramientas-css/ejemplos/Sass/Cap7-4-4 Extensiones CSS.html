@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reglas anidadas, selector padre, propiedades anidadas y marcadores</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+main { max-width: 1200px; margin: 0 auto; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; }
+.panel { background: #fff; border: 1px solid #d9d2e9; border-radius: 10px; overflow: hidden; }
+.panel header { display: flex; justify-content: space-between; gap: .5rem; align-items: center; background: #2b3a67; color: #fff; padding: .45rem .8rem; font: 700 .85rem ui-monospace, Consolas, monospace; }
+.panel header a { color: #d9d2e9; font: 500 .8rem system-ui, sans-serif; }
+.panel pre { margin: 0; padding: .9rem 1rem; overflow: auto; max-height: 34rem; font: .85rem/1.5 ui-monospace, Consolas, monospace; color: #333; background: #efecf4; }
+.flecha { text-align: center; color: #3f3d8f; font-weight: 700; }
+.nota { background: #fceef3; border-left: 4px solid #e8457a; padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
+.demo { display: block; width: 100%; min-height: 8rem; background: #fff; border: 1px dashed #b9add6; border-radius: 10px; }
+.demo button { cursor: pointer; border: 0; padding: .5rem 1rem; border-radius: 6px; margin: .2rem; font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>7.4.4 Extensiones CSS</h1>
+  <p>Reglas anidadas, el selector padre <code>&amp;</code> (también con sufijos BEM), propiedades anidadas y selectores marcadores <code>%</code>. Compara el SCSS con el CSS que genera.</p>
+  <p class="nota">El anidamiento nativo de CSS también usa <code>&amp;</code>, pero no admite sufijos: <code>&amp;__title</code> solo funciona en Sass.</p>
+  <h2>Resultado en vivo</h2>
+  <p>El CSS generado se aplica solo dentro de este recuadro, para que no afecte al resto de la página.</p>
+  <iframe class="demo" title="Resultado en vivo" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/7.4.4-Extensiones-CSS.css&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:1rem} button{cursor:pointer;border:0;padding:.5rem 1rem;border-radius:6px;margin:.2rem;font:inherit}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;    &lt;a href=&quot;#&quot;&gt;Enlace: pasa el ratón (a:hover)&lt;/a&gt;
+    &lt;div class=&quot;card&quot; style=&quot;background:#f4f2f8;margin-top:1rem&quot;&gt;
+      &lt;div class=&quot;card__title&quot;&gt;.card__title&lt;/div&gt;
+      &lt;button class=&quot;card__button&quot;&gt;.card__button&lt;/button&gt;
+      &lt;button class=&quot;card__button card__button--alert&quot;&gt;.card__button--alert&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;funky&quot;&gt;.funky&lt;/p&gt;
+    &lt;p class=&quot;aviso&quot;&gt;.aviso (hereda de %mensaje)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+4)+'px'"></iframe>
+  <h2>Código fuente y CSS generado</h2>
+  <div class="paneles">
+    <section class="panel">
+      <header><span>scss/7.4.4-Extensiones-CSS.scss</span><a href="scss/7.4.4-Extensiones-CSS.scss" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">// 7.4.4.1 Reglas anidadas
+#main p {
+  color: #00ff00;
+  width: 97%;
+  .redbox {
+    background-color: #ff0000;
+    color: #000000;
+  }
+}
+
+// 7.4.4.2 Referencia al selector padre con &amp;
+a {
+  font-weight: bold;
+  text-decoration: none;
+  &amp;:hover { text-decoration: underline; }
+  body.firefox &amp; { font-weight: normal; }
+}
+
+// &amp; con sufijos: metodología BEM (bloque__elemento--modificador)
+.card {
+  padding: 1rem;
+  &amp;__title { font-size: 1.25rem; }
+  &amp;__button {
+    border: 1px solid;
+    &amp;--alert { color: red; }
+  }
+}
+
+// 7.4.4.3 Propiedades anidadas
+.funky {
+  font: {
+    family: fantasy;
+    size: 30px;
+    weight: bold;
+  }
+}
+
+// 7.4.4.4 Selectores marcadores (%): no generan CSS salvo que se usen con @extend
+%mensaje {
+  padding: 1rem;
+  border-radius: 6px;
+}
+.aviso { @extend %mensaje; background: lightyellow; }</code></pre>
+    </section>
+    <section class="panel">
+      <header><span>css/7.4.4-Extensiones-CSS.css</span><a href="css/7.4.4-Extensiones-CSS.css" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">#main p {
+  color: #00ff00;
+  width: 97%;
+}
+#main p .redbox {
+  background-color: #ff0000;
+  color: #000000;
+}
+
+a {
+  font-weight: bold;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+body.firefox a {
+  font-weight: normal;
+}
+
+.card {
+  padding: 1rem;
+}
+.card__title {
+  font-size: 1.25rem;
+}
+.card__button {
+  border: 1px solid;
+}
+.card__button--alert {
+  color: red;
+}
+
+.funky {
+  font-family: fantasy;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.aviso {
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.aviso {
+  background: lightyellow;
+}</code></pre>
+    </section>
+  </div>
+</main>
+</body>
+</html>

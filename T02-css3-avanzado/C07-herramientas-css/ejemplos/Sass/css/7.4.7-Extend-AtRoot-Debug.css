@@ -1,0 +1,15 @@
+.error, .error-grave {
+  border: 1px solid red;
+  background-color: #fdd;
+}
+
+.error-grave {
+  border-width: 3px;
+}
+
+.padre {
+  color: blue;
+}
+.hijo {
+  color: red;
+}

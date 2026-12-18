@@ -1,0 +1,47 @@
+#main {
+  width: 5em;
+}
+
+.caja {
+  padding: 10px;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.hueco {
+  margin: 16px;
+}
+
+.titulo {
+  color: #3f3d8f;
+}
+
+.columna {
+  width: 62.5%;
+}
+
+.doble {
+  padding: 32px;
+}
+
+.texto {
+  content: "Hola mundo";
+}
+
+.claro {
+  background: rgb(69.8823529412%, 69.568627451%, 82.431372549%);
+}
+
+.redondo {
+  width: 11px;
+}
+
+.borde-top {
+  border-top: 2px solid;
+}
+
+.aviso-grande {
+  font-size: 2rem;
+}

@@ -1,0 +1,11 @@
+@use "sass:map";
+@use "variables" as v;
+
+// Media query reutilizable
+@mixin desde($bp) {
+  @media (width >= map.get(v.$breakpoints, $bp)) { @content; }
+}
+@mixin centrar {
+  display: grid;
+  place-items: center;
+}

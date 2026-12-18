@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño avanzado · Container queries</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.5 Diseño avanzado · Container queries</h1>
+  <!-- @container marca el contenedor; @md: aplica cuando EL CONTENEDOR mide 28rem o más -->
+  <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6">
+    <section class="@container bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-2">Columna principal (ancha)</h2>
+      <div class="flex flex-col @md:flex-row gap-4 bg-slate-100 p-4 rounded">
+        <div class="bg-sky-400 h-24 @md:w-2/5 rounded"></div>
+        <p>La tarjeta se pone en horizontal porque su contenedor es ancho.</p>
+      </div>
+    </section>
+    <aside class="@container bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-2">Barra lateral</h2>
+      <div class="flex flex-col @md:flex-row gap-4 bg-slate-100 p-4 rounded">
+        <div class="bg-sky-400 h-24 @md:w-2/5 rounded"></div>
+        <p>Misma tarjeta, apilada: su contenedor es estrecho.</p>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

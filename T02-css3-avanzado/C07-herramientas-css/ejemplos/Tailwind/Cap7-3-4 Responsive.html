@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño básico · Responsive</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.4 Diseño básico · Responsive</h1>
+  <!-- Mobile first: sin prefijo = móvil; md: = desde 768px; lg: = desde 1024px -->
+  <div class="flex flex-col md:flex-row bg-gray-100 p-4 gap-4 mb-6">
+    <div class="bg-blue-500 text-white p-4 flex-1">Elemento 1</div>
+    <div class="bg-green-500 text-white p-4 flex-1">Elemento 2</div>
+    <div class="bg-red-500 text-white p-4 flex-1">Elemento 3</div>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white p-4 rounded shadow">1</div><div class="bg-white p-4 rounded shadow">2</div>
+    <div class="bg-white p-4 rounded shadow">3</div><div class="bg-white p-4 rounded shadow">4</div>
+  </div>
+  <p class="block md:hidden bg-yellow-200 p-3 rounded">Visible solo en móvil</p>
+  <p class="hidden md:block bg-teal-200 p-3 rounded">Visible desde tablet en adelante</p>
+  <!-- Rango: solo entre md y lg -->
+  <p class="hidden md:max-lg:block bg-pink-200 p-3 rounded mt-3">Solo entre 768px y 1023px (md:max-lg:block)</p>
+</body>
+</html>

@@ -1,0 +1,8 @@
+LenguajeCSS - Herramientas CSS: https://lenguajecss.com/herramientas-css/
+Documentación de Tailwind CSS: https://tailwindcss.com/docs
+Tailwind Play (probar Tailwind en el navegador): https://play.tailwindcss.com/
+Documentación de Sass: https://sass-lang.com/documentation/
+Migrar de @import a @use: https://sass-lang.com/d/import
+PostCSS: https://postcss.org/
+Lightning CSS: https://lightningcss.dev/
+Open Props: https://open-props.style/

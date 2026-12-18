@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño básico · Pseudoclases y estados</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.4 Diseño básico · Pseudoclases y estados</h1>
+  <button class="bg-sky-500 hover:bg-sky-700 active:scale-95 focus-visible:outline-4 focus-visible:outline-sky-300 text-white px-5 py-2 rounded-full transition">Guardar cambios</button>
+  <button class="bg-gray-400 text-white px-5 py-2 rounded-full ml-2 disabled:opacity-50 disabled:cursor-not-allowed" disabled>Desactivado</button>
+  <form class="mt-6 max-w-sm space-y-3">
+    <input type="email" placeholder="correo@ejemplo.com" required class="w-full border border-gray-300 rounded px-3 py-2 focus:border-sky-500 focus:ring-2 focus:ring-sky-200 outline-none user-invalid:border-red-500">
+    <label class="flex items-center gap-2"><input type="checkbox" class="peer size-4 accent-sky-600"> <span class="peer-checked:font-bold peer-checked:text-sky-700">Acepto las condiciones</span></label>
+  </form>
+  <ul class="mt-6 max-w-sm bg-white rounded shadow">
+    <li class="p-3 odd:bg-slate-100 first:rounded-t last:rounded-b">Fila 1 (odd)</li><li class="p-3 odd:bg-slate-100">Fila 2</li>
+    <li class="p-3 odd:bg-slate-100">Fila 3 (odd)</li><li class="p-3 odd:bg-slate-100 last:rounded-b">Fila 4</li>
+  </ul>
+  <!-- group: el hover del padre cambia a los hijos -->
+  <a href="#" class="group block mt-6 max-w-sm bg-white p-4 rounded-lg shadow hover:bg-sky-500">
+    <h3 class="font-semibold group-hover:text-white">Tarjeta con group-hover</h3>
+    <p class="text-gray-500 group-hover:text-sky-100">Pasa el ratón por encima de la tarjeta.</p>
+  </a>
+</body>
+</html>

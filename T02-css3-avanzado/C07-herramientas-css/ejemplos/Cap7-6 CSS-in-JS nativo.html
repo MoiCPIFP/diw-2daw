@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS-in-JS nativo: CSSStyleSheet</title>
+</head>
+<body>
+  <h1>7.6 Estilos creados desde JavaScript</h1>
+  <mi-aviso tipo="exito">Guardado correctamente</mi-aviso>
+  <mi-aviso tipo="error">No se ha podido guardar</mi-aviso>
+  <p>Este párrafo NO se ve afectado: los estilos del componente están aislados (Shadow DOM).</p>
+
+  <script>
+    // 1. Hoja de estilos creada desde JS (sin <style> ni <link>)
+    const hoja = new CSSStyleSheet();
+    hoja.replaceSync(`
+      :host { display: block; margin: 1rem 0; font-family: system-ui; }
+      p { padding: 1rem; border-radius: 8px; border-left: 6px solid; }
+      :host([tipo="exito"]) p { background: #e7f7ee; border-color: #27ae60; }
+      :host([tipo="error"]) p { background: #fdecea; border-color: #c0392b; }
+    `);
+
+    // 2. Componente web que adopta esa hoja
+    class MiAviso extends HTMLElement {
+      connectedCallback() {
+        const sombra = this.attachShadow({ mode: "open" });
+        sombra.adoptedStyleSheets = [hoja];
+        sombra.innerHTML = `<p><slot></slot></p>`;
+      }
+    }
+    customElements.define("mi-aviso", MiAviso);
+  </script>
+</body>
+</html>

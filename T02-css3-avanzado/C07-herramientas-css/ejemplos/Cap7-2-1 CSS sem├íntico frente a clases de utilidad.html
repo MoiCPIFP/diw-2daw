@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS semántico frente a clases de utilidad</title>
+  <style>
+    /* --- Enfoque semántico: la clase describe QUÉ es el elemento --- */
+    .menu {
+      display: flex;
+      flex-direction: column;
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* --- Enfoque de clases de utilidad: cada clase describe CÓMO se ve --- */
+    .flex        { display: flex; }                 /* utilidad y CSS atómico (1 propiedad) */
+    .flex-column { display: flex; flex-direction: column; } /* utilidad, NO atómica (2 propiedades) */
+    .bg-black    { background: black; }
+    .color-white { color: white; }
+    .text-center { text-align: center; }
+    .p-1         { padding: 1rem; }
+    .gap-1       { gap: 1rem; }
+
+    body { font-family: system-ui, sans-serif; margin: 2rem; display: grid; gap: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>7.2.1 CSS semántico frente a clases de utilidad</h1>
+
+  <!-- Semántico -->
+  <nav class="menu">
+    <a>Inicio</a><a>Cursos</a>
+  </nav>
+
+  <!-- Utilidad: mismo resultado, clases reutilizables -->
+  <nav class="flex-column bg-black color-white text-center p-1">
+    <a>Inicio</a><a>Cursos</a>
+  </nav>
+
+  <!-- Las mismas utilidades sirven para un elemento distinto sin escribir CSS nuevo -->
+  <footer class="flex gap-1 bg-black color-white p-1">
+    <span>© 2026</span><span>DIW 2DAW</span>
+  </footer>
+</body>
+</html>

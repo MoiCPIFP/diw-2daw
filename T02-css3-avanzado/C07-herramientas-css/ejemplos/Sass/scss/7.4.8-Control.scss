@@ -1,0 +1,34 @@
+@use "sass:map";
+
+// 7.4.8.1 Función if()  (sintaxis nueva de Dart Sass 2; la antigua if($c, a, b) está obsoleta)
+$oscuro: true;
+body { background: if(sass($oscuro): #121212; else: white); }
+
+// 7.4.8.2 @if / @else if / @else
+$tipo: monstruo;
+p {
+  @if $tipo == oceano { color: blue; }
+  @else if $tipo == monstruo { color: green; }
+  @else { color: black; }
+}
+
+// 7.4.8.3 @for: genera .mt-1 ... .mt-4
+@for $i from 1 through 4 {
+  .mt-#{$i} { margin-top: $i * 0.25rem; }
+}
+
+// 7.4.8.4 @each sobre un mapa (asignación múltiple $clave, $valor)
+$colores: ("primario": #3f3d8f, "peligro": #c0392b, "exito": #27ae60);
+@each $nombre, $color in $colores {
+  .btn-#{$nombre} {
+    background: $color;
+    color: white;
+  }
+}
+
+// 7.4.8.5 @while
+$i: 6;
+@while $i > 0 {
+  .item-#{$i} { width: 2em * $i; }
+  $i: $i - 2;
+}

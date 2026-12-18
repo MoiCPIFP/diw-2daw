@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño básico · Medidas (ancho y alto)</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.4 Diseño básico · Medidas (ancho y alto)</h1>
+  <!-- w-<n> = calc(var(--spacing) * n) ; 1 unidad = 0.25rem -->
+  <div class="space-y-2 mb-8">
+    <div class="w-24 bg-blue-500 text-white p-1 rounded">w-24</div>
+    <div class="w-48 bg-blue-500 text-white p-1 rounded">w-48</div>
+    <div class="w-1/2 bg-blue-500 text-white p-1 rounded">w-1/2 (fracción)</div>
+    <div class="w-full bg-blue-500 text-white p-1 rounded">w-full</div>
+    <div class="w-[300px] bg-indigo-500 text-white p-1 rounded">w-[300px] (arbitrario)</div>
+    <div class="w-full max-w-md bg-indigo-500 text-white p-1 rounded">w-full max-w-md (tope de ancho)</div>
+  </div>
+  <div class="flex items-end gap-2 h-48">
+    <div class="h-12 w-12 bg-blue-500 rounded"></div>
+    <div class="h-24 w-12 bg-blue-500 rounded"></div>
+    <div class="h-36 w-12 bg-blue-500 rounded"></div>
+    <div class="h-full w-12 bg-blue-500 rounded"></div>
+    <div class="size-16 bg-pink-500 rounded"></div> <!-- size-16 = ancho y alto -->
+  </div>
+</body>
+</html>

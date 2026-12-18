@@ -1,0 +1,20 @@
+// 7.4.7.3 @extend: un selector hereda los estilos de otro
+.error {
+  border: 1px solid red;
+  background-color: #fdd;
+}
+.error-grave {
+  @extend .error;
+  border-width: 3px;
+}
+
+// 7.4.7.4 @at-root: saca una regla anidada a la raíz
+.padre {
+  color: blue;
+  @at-root .hijo { color: red; }
+}
+
+// 7.4.7.5 @debug, @warn y @error (mensajes en la terminal al compilar)
+$columnas: 12;
+@debug "Columnas: #{$columnas}";
+@if $columnas > 16 { @warn "Demasiadas columnas"; }

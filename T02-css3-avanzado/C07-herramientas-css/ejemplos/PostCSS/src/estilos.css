@@ -1,0 +1,14 @@
+/* 7.5 CSS moderno escrito "a mano": anidación nativa, mask, user-select... */
+.tarjeta {
+  display: flex;
+  user-select: none;
+  mask: linear-gradient(black, transparent);
+
+  & h2 { font-size: 1.5rem; }
+
+  &:hover { background: color-mix(in oklch, rebeccapurple 20%, white); }
+
+  @media (width >= 48em) {
+    padding: 2rem;
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño básico · Flexbox</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.4 Diseño básico · Flexbox</h1>
+  <h2 class="font-semibold mb-2">flex + basis-*</h2>
+  <div class="flex flex-row gap-4 bg-amber-100 p-4 mb-6">
+    <div class="basis-64 bg-purple-500 text-white p-4 rounded-lg">01 basis-64</div>
+    <div class="basis-64 bg-purple-500 text-white p-4 rounded-lg">02 basis-64</div>
+    <div class="basis-128 bg-purple-500 text-white p-4 rounded-lg">03 basis-128</div>
+  </div>
+  <h2 class="font-semibold mb-2">justify-between + items-center (barra de navegación)</h2>
+  <nav class="flex justify-between items-center bg-slate-800 text-white px-6 py-3 rounded-lg mb-6">
+    <span class="font-bold text-lg">Logo</span>
+    <ul class="flex gap-x-6"><li>Inicio</li><li>Cursos</li><li>Contacto</li></ul>
+  </nav>
+  <h2 class="font-semibold mb-2">flex-1: reparto del espacio</h2>
+  <div class="flex gap-4">
+    <div class="flex-none w-32 bg-sky-500 text-white p-4 rounded">flex-none w-32</div>
+    <div class="flex-1 bg-sky-600 text-white p-4 rounded">flex-1</div>
+    <div class="flex-1 bg-sky-700 text-white p-4 rounded">flex-1</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+// 7.4.2 Sintaxis SCSS (.scss): el mismo código con llaves y punto y coma
+$primario: #3f3d8f;
+
+nav {
+  background: $primario;
+  ul {
+    display: flex;
+    gap: 1rem;
+  }
+  a {
+    color: white;
+    &:hover { text-decoration: underline; }
+  }
+}

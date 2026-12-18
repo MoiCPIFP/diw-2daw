@@ -1,0 +1,38 @@
+/* =====================================================
+   input.css  ·  Capítulo 7.3 TailwindCSS (v4)
+   Compilar:  npx @tailwindcss/cli -i ./css/input.css -o ./css/output.css --watch
+   ===================================================== */
+
+/* Las fuentes externas SIEMPRE antes de importar Tailwind */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Oswald:wght@400;700&display=swap");
+@import "tailwindcss";
+
+/* 7.3.5 Modo oscuro controlado con la clase .dark (en vez de solo la preferencia del sistema) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 7.3.4 / 7.3.5  Tokens de diseño: cada variable genera clases nuevas */
+@theme {
+  --font-inter: "Inter", sans-serif;        /* font-inter   */
+  --font-display: "Oswald", sans-serif;     /* font-display */
+  --color-azul-oscuro: #101090;             /* bg-azul-oscuro, text-azul-oscuro, border-azul-oscuro... */
+  --breakpoint-3xl: 120rem;                 /* 3xl: (1920px) */
+}
+
+/* 7.3.5  @utility: clases propias reutilizables (funcionan con hover:, md:, dark:...)
+   En Tailwind 4, @apply SOLO acepta utilidades; por eso btn-base se declara con @utility */
+@utility btn-base {
+  @apply px-4 py-2 rounded text-white font-semibold;
+}
+@utility btn-primary {
+  @apply btn-base bg-blue-500 hover:bg-blue-700;
+}
+@utility btn-danger {
+  @apply btn-base bg-red-500 hover:bg-red-700;
+}
+
+/* 7.3.5  Clase CSS tradicional + @apply (dentro de la capa components) */
+@layer components {
+  .card {
+    @apply max-w-md rounded-xl bg-white p-6 shadow-md space-y-2;
+  }
+}

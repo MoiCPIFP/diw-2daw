@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño básico · Espaciado (padding y margin)</title>
+  <link href="css/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-800 p-8">
+  <h1 class="text-2xl font-bold mb-6">7.3.4 Diseño básico · Espaciado (padding y margin)</h1>
+  <div class="flex gap-6 flex-wrap">
+    <div class="bg-white outline outline-black/10"><div class="p-8 bg-fuchsia-500 text-white">p-8</div></div>
+    <div class="bg-white outline outline-black/10"><div class="px-8 py-2 bg-fuchsia-500 text-white">px-8 py-2</div></div>
+    <div class="bg-white outline outline-black/10"><div class="pt-6 pl-2 bg-fuchsia-500 text-white">pt-6 pl-2</div></div>
+    <div class="bg-amber-100"><div class="m-8 bg-sky-500 text-white p-2">m-8</div></div>
+    <div class="bg-amber-100"><div class="mx-auto w-32 bg-sky-500 text-white p-2">mx-auto</div></div>
+    <div class="bg-amber-100 pt-10"><div class="-mt-6 bg-sky-500 text-white p-2">-mt-6 (negativo)</div></div>
+  </div>
+  <!-- space-y-* separa a los hijos sin tocar cada uno -->
+  <ul class="space-y-3 mt-8">
+    <li class="bg-white p-3 rounded shadow">Elemento 1</li>
+    <li class="bg-white p-3 rounded shadow">Elemento 2</li>
+    <li class="bg-white p-3 rounded shadow">Elemento 3</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "postcss-lightningcss-capitulo-7",
+  "private": true,
+  "browserslist": ["last 2 versions", "> 0.5%", "not dead", "safari >= 14"],
+  "scripts": {
+    "postcss": "postcss src/estilos.css -o dist/estilos.postcss.css",
+    "lightning": "lightningcss --minify --targets \"safari >= 14\" src/estilos.css -o dist/estilos.lightning.css"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.0",
+    "cssnano": "^7.0.0",
+    "lightningcss-cli": "^1.30.0",
+    "postcss": "^8.5.0",
+    "postcss-cli": "^11.0.0",
+    "postcss-preset-env": "^10.0.0"
+  }
+}

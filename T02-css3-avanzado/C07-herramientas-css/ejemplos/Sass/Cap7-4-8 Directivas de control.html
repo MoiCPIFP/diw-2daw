@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directivas de control: if, @if, @for, @each y @while</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+main { max-width: 1200px; margin: 0 auto; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; }
+.panel { background: #fff; border: 1px solid #d9d2e9; border-radius: 10px; overflow: hidden; }
+.panel header { display: flex; justify-content: space-between; gap: .5rem; align-items: center; background: #2b3a67; color: #fff; padding: .45rem .8rem; font: 700 .85rem ui-monospace, Consolas, monospace; }
+.panel header a { color: #d9d2e9; font: 500 .8rem system-ui, sans-serif; }
+.panel pre { margin: 0; padding: .9rem 1rem; overflow: auto; max-height: 34rem; font: .85rem/1.5 ui-monospace, Consolas, monospace; color: #333; background: #efecf4; }
+.flecha { text-align: center; color: #3f3d8f; font-weight: 700; }
+.nota { background: #fceef3; border-left: 4px solid #e8457a; padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
+.demo { display: block; width: 100%; min-height: 8rem; background: #fff; border: 1px dashed #b9add6; border-radius: 10px; }
+.demo button { cursor: pointer; border: 0; padding: .5rem 1rem; border-radius: 6px; margin: .2rem; font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>7.4.8 Directivas de control</h1>
+  <p>La función <code>if()</code> (sintaxis nueva de Dart Sass 2), <code>@if</code>, <code>@for</code>, <code>@each</code> sobre un mapa y <code>@while</code>. Los botones de abajo los ha generado el bucle <code>@each</code>.</p>
+  <h2>Resultado en vivo</h2>
+  <p>El CSS generado se aplica solo dentro de este recuadro, para que no afecte al resto de la página.</p>
+  <iframe class="demo" title="Resultado en vivo" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;es&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;css/7.4.8-Control.css&quot;&gt;&lt;style&gt;body{font-family:system-ui,sans-serif;margin:1rem} button{cursor:pointer;border:0;padding:.5rem 1rem;border-radius:6px;margin:.2rem;font:inherit}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;    &lt;button class=&quot;btn-primario&quot;&gt;.btn-primario&lt;/button&gt;
+    &lt;button class=&quot;btn-peligro&quot;&gt;.btn-peligro&lt;/button&gt;
+    &lt;button class=&quot;btn-exito&quot;&gt;.btn-exito&lt;/button&gt;
+    &lt;div class=&quot;item-6&quot; style=&quot;background:#d9d2e9;margin-top:.6rem&quot;&gt;.item-6&lt;/div&gt;
+    &lt;div class=&quot;item-4&quot; style=&quot;background:#d9d2e9;margin-top:.3rem&quot;&gt;.item-4&lt;/div&gt;
+    &lt;div class=&quot;item-2&quot; style=&quot;background:#d9d2e9;margin-top:.3rem&quot;&gt;.item-2&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" onload="this.style.height=(this.contentDocument.documentElement.scrollHeight+4)+'px'"></iframe>
+  <h2>Código fuente y CSS generado</h2>
+  <div class="paneles">
+    <section class="panel">
+      <header><span>scss/7.4.8-Control.scss</span><a href="scss/7.4.8-Control.scss" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">@use &quot;sass:map&quot;;
+
+// 7.4.8.1 Función if()  (sintaxis nueva de Dart Sass 2; la antigua if($c, a, b) está obsoleta)
+$oscuro: true;
+body { background: if(sass($oscuro): #121212; else: white); }
+
+// 7.4.8.2 @if / @else if / @else
+$tipo: monstruo;
+p {
+  @if $tipo == oceano { color: blue; }
+  @else if $tipo == monstruo { color: green; }
+  @else { color: black; }
+}
+
+// 7.4.8.3 @for: genera .mt-1 ... .mt-4
+@for $i from 1 through 4 {
+  .mt-#{$i} { margin-top: $i * 0.25rem; }
+}
+
+// 7.4.8.4 @each sobre un mapa (asignación múltiple $clave, $valor)
+$colores: (&quot;primario&quot;: #3f3d8f, &quot;peligro&quot;: #c0392b, &quot;exito&quot;: #27ae60);
+@each $nombre, $color in $colores {
+  .btn-#{$nombre} {
+    background: $color;
+    color: white;
+  }
+}
+
+// 7.4.8.5 @while
+$i: 6;
+@while $i &gt; 0 {
+  .item-#{$i} { width: 2em * $i; }
+  $i: $i - 2;
+}</code></pre>
+    </section>
+    <section class="panel">
+      <header><span>css/7.4.8-Control.css</span><a href="css/7.4.8-Control.css" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">body {
+  background: #121212;
+}
+
+p {
+  color: green;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.btn-primario {
+  background: #3f3d8f;
+  color: white;
+}
+
+.btn-peligro {
+  background: #c0392b;
+  color: white;
+}
+
+.btn-exito {
+  background: #27ae60;
+  color: white;
+}
+
+.item-6 {
+  width: 12em;
+}
+
+.item-4 {
+  width: 8em;
+}
+
+.item-2 {
+  width: 4em;
+}</code></pre>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+#main p {
+  color: #00ff00;
+  width: 97%;
+}
+#main p .redbox {
+  background-color: #ff0000;
+  color: #000000;
+}
+
+a {
+  font-weight: bold;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+body.firefox a {
+  font-weight: normal;
+}
+
+.card {
+  padding: 1rem;
+}
+.card__title {
+  font-size: 1.25rem;
+}
+.card__button {
+  border: 1px solid;
+}
+.card__button--alert {
+  color: red;
+}
+
+.funky {
+  font-family: fantasy;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.aviso {
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.aviso {
+  background: lightyellow;
+}

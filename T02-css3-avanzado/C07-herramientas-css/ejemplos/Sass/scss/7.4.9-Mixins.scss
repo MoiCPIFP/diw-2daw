@@ -1,0 +1,23 @@
+// 7.4.9.1 Definir un mixin con argumentos y valores por defecto
+@mixin borde-elegante($color, $ancho: 2px) {
+  border: {
+    color: $color;
+    width: $ancho;
+    style: dashed;
+  }
+}
+// 7.4.9.2 Incluirlo
+p { @include borde-elegante(blue, 12px); }
+h2 { @include borde-elegante(#3f3d8f); }           // usa $ancho por defecto
+// 7.4.9.3 Argumentos con nombre
+.caja { @include borde-elegante($ancho: 4px, $color: red); }
+
+// Argumentos variables (...)
+@mixin sombras($sombras...) { box-shadow: $sombras; }
+.tarjeta { @include sombras(0 1px 2px #0003, 0 4px 12px #0002); }
+
+// 7.4.9.4 Bloques de contenido con @content
+@mixin hover-solo-raton {
+  @media (hover: hover) { &:hover { @content; } }
+}
+.enlace { @include hover-solo-raton { color: crimson; } }

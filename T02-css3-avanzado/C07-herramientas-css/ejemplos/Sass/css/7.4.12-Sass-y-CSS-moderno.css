@@ -1,0 +1,22 @@
+/* 7.4.12 Lo mismo que antes solo se podía hacer con Sass, ahora en CSS nativo
+   (sin compilar). Compáralo con 7.4.4 y 7.4.6. */
+
+:root {
+  --primario: #3f3d8f;                 /* variable CSS: cambia en tiempo real */
+  --espacio: 1rem;
+}
+
+.card {
+  padding: var(--espacio);
+  background: color-mix(in oklch, var(--primario) 15%, white);  /* "aclarar" sin Sass */
+
+  & h2 { color: var(--primario); }        /* anidación nativa (CSS Nesting) */
+  &:hover { outline: 2px solid var(--primario); }
+
+  @media (width >= 48em) {                /* media query anidada */
+    padding: calc(var(--espacio) * 2);    /* operaciones con calc() */
+  }
+}
+
+/* Cambiar una variable CSS afecta a todo lo que la usa, incluso desde JS */
+.tema-verde { --primario: #27ae60; }

@@ -1,0 +1,50 @@
+body {
+  background: #121212;
+}
+
+p {
+  color: green;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.btn-primario {
+  background: #3f3d8f;
+  color: white;
+}
+
+.btn-peligro {
+  background: #c0392b;
+  color: white;
+}
+
+.btn-exito {
+  background: #27ae60;
+  color: white;
+}
+
+.item-6 {
+  width: 12em;
+}
+
+.item-4 {
+  width: 8em;
+}
+
+.item-2 {
+  width: 4em;
+}

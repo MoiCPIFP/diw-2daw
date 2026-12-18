@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostCSS con postcss-preset-env, Autoprefixer y cssnano</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font-family: system-ui, sans-serif; color: #222; background: #f4f2f8; line-height: 1.5; }
+main { max-width: 1200px; margin: 0 auto; }
+h1 { color: #3f3d8f; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.2rem); margin: 0 0 .5rem; }
+h2 { color: #3f3d8f; font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: #efecf4; color: #be4678; padding: .1rem .35rem; border-radius: 4px; }
+.paneles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1rem; align-items: start; }
+.panel { background: #fff; border: 1px solid #d9d2e9; border-radius: 10px; overflow: hidden; }
+.panel header { display: flex; justify-content: space-between; gap: .5rem; align-items: center; background: #2b3a67; color: #fff; padding: .45rem .8rem; font: 700 .85rem ui-monospace, Consolas, monospace; }
+.panel header a { color: #d9d2e9; font: 500 .8rem system-ui, sans-serif; }
+.panel pre { margin: 0; padding: .9rem 1rem; overflow: auto; max-height: 34rem; font: .85rem/1.5 ui-monospace, Consolas, monospace; color: #333; background: #efecf4; }
+.flecha { text-align: center; color: #3f3d8f; font-weight: 700; }
+.nota { background: #fceef3; border-left: 4px solid #e8457a; padding: .6rem .9rem; border-radius: 0 6px 6px 0; }
+.demo { display: block; width: 100%; min-height: 8rem; background: #fff; border: 1px dashed #b9add6; border-radius: 10px; }
+.demo button { cursor: pointer; border: 0; padding: .5rem 1rem; border-radius: 6px; margin: .2rem; font: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>7.5.3 PostCSS con Autoprefixer</h1>
+  <p>El CSS de entrada usa anidación nativa, <code>mask</code>, <code>user-select</code>, <code>color-mix()</code> y una media query con rangos. PostCSS añade prefijos, aplana la anidación, calcula el color y minifica. Para ejecutarlo: <code>npm install</code> y <code>npm run postcss</code>.</p>
+  <h2>Código fuente y CSS generado</h2>
+  <div class="paneles">
+    <section class="panel">
+      <header><span>src/estilos.css</span><a href="src/estilos.css" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">/* 7.5 CSS moderno escrito &quot;a mano&quot;: anidación nativa, mask, user-select... */
+.tarjeta {
+  display: flex;
+  user-select: none;
+  mask: linear-gradient(black, transparent);
+
+  &amp; h2 { font-size: 1.5rem; }
+
+  &amp;:hover { background: color-mix(in oklch, rebeccapurple 20%, white); }
+
+  @media (width &gt;= 48em) {
+    padding: 2rem;
+  }
+}</code></pre>
+    </section>
+    <section class="panel">
+      <header><span>postcss.config.js</span><a href="postcss.config.js" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">// 7.5.2 Configuración de PostCSS: cada plugin es una clave de &quot;plugins&quot;
+module.exports = {
+  plugins: {
+    &quot;postcss-preset-env&quot;: { stage: 2 },   // transforma CSS moderno (anidación, rangos...)
+    autoprefixer: {},                       // añade prefijos según browserslist
+    cssnano: {}                             // minifica
+  }
+};</code></pre>
+    </section>
+    <section class="panel">
+      <header><span>dist/estilos.postcss.css</span><a href="dist/estilos.postcss.css" target="_blank">abrir archivo</a></header>
+      <pre><code style="all:unset">.tarjeta{display:flex;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-mask:linear-gradient(black,transparent);mask:linear-gradient(black,transparent)}.tarjeta h2{font-size:1.5rem}.tarjeta:hover{background:#ded5ec}@media(min-width:48em){.tarjeta{padding:2rem}}</code></pre>
+    </section>
+  </div>
+</main>
+</body>
+</html>

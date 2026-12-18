@@ -1,0 +1,16 @@
+@use "sass:math";
+
+// 7.4.10 Directivas de función: @function + @return
+$grid-ancho: 40px;
+$gutter: 10px;
+@function grid-width($n) {
+  @return $n * $grid-ancho + ($n - 1) * $gutter;
+}
+#sidebar { width: grid-width(5); }               // 240px
+#otro    { width: grid-width($n: 3); }           // argumento con nombre
+
+// Convierte píxeles a rem
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}
+h1 { font-size: rem(32px); }                     // 2rem

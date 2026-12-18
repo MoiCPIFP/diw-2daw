@@ -1,0 +1,15 @@
+Ejemplos del Capítulo 7 - Herramientas CSS
+==========================================
+
+Los ejemplos sueltos (Cap7-2-x, Cap7-6) se abren directamente en el navegador.
+
+Tailwind/   Ya trae css/output.css compilado, así que se ve sin instalar nada.
+            Para modificarlo:  cd Tailwind  ->  npm install  ->  npm run dev
+            (deja la terminal abierta; css/input.css está comentado por apartados)
+
+Sass/       scss/ son los archivos fuente y css/ el resultado compilado.
+            Cada página Cap7-4-x muestra el SCSS, el CSS generado y el resultado.
+            Compilar con Prepros o con:  sass --watch scss:css --no-source-map
+
+PostCSS/    src/estilos.css es la entrada y dist/ el resultado.
+            npm install  ->  npm run postcss  /  npm run lightning

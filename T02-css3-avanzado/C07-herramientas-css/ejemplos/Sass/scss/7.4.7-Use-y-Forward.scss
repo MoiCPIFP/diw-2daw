@@ -1,0 +1,18 @@
+// 7.4.7.1 Módulos: @use sustituye a @import (obsoleto desde Dart Sass 1.80)
+// El módulo configurado con "with" debe cargarse ANTES que cualquier otro que lo use
+@use "abstracts/variables" as v with ($primario: #00aa77);   // sobrescribe un !default
+@use "abstracts" as a;                                        // carga abstracts/_index.scss
+
+.boton {
+  background: v.$primario;
+  border-radius: a.$radio;
+  @include a.centrar;
+}
+
+// 7.4.7.2 @media anidado (con mixin propio)
+.layout {
+  display: grid;
+  gap: 1rem;
+  @include a.desde("md") { grid-template-columns: 1fr 2fr; }
+  @include a.desde("lg") { grid-template-columns: 1fr 3fr 1fr; }
+}

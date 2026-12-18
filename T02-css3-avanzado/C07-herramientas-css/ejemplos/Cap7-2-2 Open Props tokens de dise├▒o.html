@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Props: tokens de diseño</title>
+  <style>
+    /* Desde CDN (para probar). Con npm: npm install -D open-props
+       y luego @import "open-props/open-props.min.css"; */
+    @import "https://unpkg.com/open-props";
+
+    body {
+      font-family: var(--font-sans);          /* pila de fuentes del sistema */
+      padding: var(--size-8);
+      background: var(--gray-1);
+    }
+    .card {
+      max-width: 28rem;
+      padding: var(--size-5);
+      border-radius: var(--radius-3);
+      background: white;
+      box-shadow: var(--shadow-3);
+      transition: transform .2s var(--ease-out-3);
+    }
+    .card:hover { transform: translateY(calc(var(--size-1) * -1)); }
+    .card h2 {
+      font-size: var(--font-size-4);
+      color: var(--indigo-7);                 /* escala de 0 (claro) a 12 (oscuro) */
+      margin-block-end: var(--size-2);
+    }
+    .boton {
+      margin-top: var(--size-4);
+      padding: var(--size-2) var(--size-4);
+      border: 0;
+      border-radius: var(--radius-round);
+      background: var(--gradient-3);          /* degradado predefinido */
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <h2>Tarjeta con Open Props</h2>
+    <p>Todo el diseño usa variables CSS predefinidas: tamaños, radios, sombras, colores y degradados.</p>
+    <button class="boton">Ver más</button>
+  </article>
+</body>
+</html>

@@ -1,0 +1,45 @@
+@use "sass:math";
+@use "sass:map";
+@use "sass:list";
+@use "sass:color";
+
+// 7.4.6.2 Variables (con !default: solo se asigna si no tenía valor)
+$ancho: 5em;
+$fuente-base: 16px !default;
+
+#main { width: $ancho; }
+
+// Ámbito: una variable definida dentro de un bloque solo existe en ese bloque
+.caja {
+  $local: 10px;
+  padding: $local;
+}
+
+// 7.4.6.3 Listas
+$fuentes: "Inter", Arial, sans-serif;
+$espacios: 4px 8px 16px 32px;
+body { font-family: $fuentes; }
+.hueco { margin: list.nth($espacios, 3); }        // 16px
+
+// Mapas (clave: valor)
+$colores: (
+  "primario": #3f3d8f,
+  "peligro": #c0392b,
+  "exito": #27ae60,
+);
+.titulo { color: map.get($colores, "primario"); }
+
+// 7.4.6.4 Operadores (la división se hace con math.div)
+.columna { width: math.div(600px, 960px) * 100%; }   // 62.5%
+.doble   { padding: $fuente-base * 2; }             // 32px
+.texto   { content: "Hola " + "mundo"; }
+
+// 7.4.6.6 Funciones de los módulos
+.claro { background: color.mix(#3f3d8f, white, 40%); }   // 40 % del color + 60 % de blanco
+.redondo { width: math.round(10.6px); }
+
+// 7.4.6.7 Interpolación #{ }
+$lado: top;
+$nombre: "aviso";
+.borde-#{$lado} { border-#{$lado}: 2px solid; }
+.#{$nombre}-grande { font-size: 2rem; }
