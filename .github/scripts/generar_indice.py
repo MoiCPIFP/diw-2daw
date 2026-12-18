@@ -85,8 +85,21 @@ def leer_titulo(html_path: Path) -> str:
     return "" if titulo.lower() in TITULOS_GENERICOS else titulo
 
 
+def reparar_tildes(texto: str) -> str:
+    """Deshace tildes estropeadas al descomprimir un ZIP en Windows ("Instalaci├│n" → "Instalación")."""
+    for cp in ("cp437", "cp850"):
+        try:
+            arreglado = texto.encode(cp).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+        if arreglado != texto:
+            return arreglado
+    return texto
+
+
 def analizar_nombre(nombre: str, guiones: bool = True):
     """'Cap1-3-4Degradados' → ([1, 3, 4], 'Degradados')"""
+    nombre = reparar_tildes(nombre)
     m = RE_CODIGO.match(nombre)
     if not m:
         return [], limpiar_nombre(re.sub(r"^\d+[-_ ]*", "", nombre), guiones)
